@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { bestHotelsLists, getBestHotelsList } from "@/content/best-hotels";
 import { getHotel } from "@/content/hotels";
 import { authorPath } from "@/content/authors";
-import { hotelsComAffiliateLink, primaryBookingLink, type BookingLink } from "@/lib/affiliate";
+import { hotelsComAffiliateLink, primaryBookingLink, type BookingLink as BookingDestination } from "@/lib/affiliate";
+import BookingLink from "@/components/BookingLink";
 import JsonLd, {
   bestHotelsListSchema,
   breadcrumbSchema,
@@ -183,7 +184,7 @@ export default async function BestHotelsPage({
         <section className="mt-16 border-t border-line">
           {list.hotels.map((hotel) => {
             const review = hotel.reviewSlug ? getHotel(hotel.reviewSlug) : undefined;
-            const booking: BookingLink = hotel.affiliateBooking ? {
+            const booking: BookingDestination = hotel.affiliateBooking ? {
               url: hotel.affiliateBooking.url,
               network: hotel.affiliateBooking.network,
               tracked: true,
@@ -252,14 +253,16 @@ export default async function BestHotelsPage({
                         Enquire about events ↗
                       </a>
                     )}
-                    <a
+                    <BookingLink
                       href={booking.url}
-                      target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
+                      hotel={hotel.name}
+                      network={booking.network}
+                      tracked={booking.tracked}
+                      placement="best-hotels-list"
                       className="rounded-full border border-brass-deep px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-brass-deep hover:bg-brass-deep hover:text-white"
                     >
                       {hotel.affiliateBooking ? `Book with ${hotel.affiliateBooking.network}` : booking.destinationType === "search" ? "Search partner availability" : booking.destinationType === "official" ? "Check direct availability" : "Compare rates"} ↗
-                    </a>
+                    </BookingLink>
                   </div>
                 </div>
               </div>
