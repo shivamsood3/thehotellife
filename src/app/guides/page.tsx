@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesIndex() {
-  const [lead, ...rest] = guides;
+  const [lead, ...rest] = [...guides].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   return (
     <div className="pb-8">
@@ -40,7 +40,7 @@ export default function GuidesIndex() {
           </h2>
           <p className="text-base leading-relaxed text-ink-soft">{lead.excerpt}</p>
           <p className="text-xs font-medium text-ink-muted">
-            {lead.readTime} min read · {lead.date}
+            {lead.author} · {lead.readTime} min read · {lead.date}
           </p>
         </div>
       </a>

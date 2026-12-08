@@ -8,7 +8,7 @@ import {
 } from "@/components/Ads";
 
 function sponsorForPath(pathname: string): EditorialSponsorBrand | null {
-  if (/^\/hotels\/[^/]+$/.test(pathname)) return "accor";
+  if (/^\/hotels\/[^/]+$/.test(pathname)) return null;
   if (/^\/guides\/[^/]+$/.test(pathname)) return "hacoco";
   if (/^\/the-edit\/[^/]+$/.test(pathname)) return "nikhaar";
   return null;

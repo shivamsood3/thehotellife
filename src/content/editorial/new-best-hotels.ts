@@ -8,7 +8,7 @@ export const newBestHotelsLists: BestHotelsList[] = [
     destination: "New York City",
     country: "United States",
     title: "The 10 Best Hotels in New York City",
-    searchTitle: "Best Hotels in New York City (2026): Zinnia's Top 10",
+    searchTitle: "The 10 Best Hotels in New York City (2026)",
     dek: "Ten New York hotels worth choosing for the trip they create, from the hush of Tribeca to a Central Park grand dame and a downtown lobby that belongs to the city.",
     searchDescription: "The 10 best hotels in New York City for 2026, compared by neighbourhood, room character, food and drawbacks. Zinnia Thapar's luxury hotel shortlist.",
     quickAnswer: "For a first New York visit, I would choose The Plaza for an unabashed Central Park occasion or The Greenwich Hotel for a more lived-in downtown stay. Aman New York is the most complete quiet-luxury retreat, while The Carlyle is my pick for an Upper East Side evening with a sense of history. The right answer begins with the neighbourhood, not the most expensive room.",

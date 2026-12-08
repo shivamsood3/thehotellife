@@ -72,12 +72,12 @@ export default function Terms() {
         <p>
           Questions? Message us on WhatsApp at{" "}
           <a
-            href="https://wa.me/919810254606"
+            href="https://wa.me/919818199776"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-brass-deep hover:underline"
           >
-            +91 98102 54606
+            +91 98181 99776
           </a>
           .
         </p>

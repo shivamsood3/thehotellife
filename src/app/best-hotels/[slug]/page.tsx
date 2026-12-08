@@ -102,7 +102,7 @@ export default async function BestHotelsPage({
           />
           <div className="hero-scrim absolute inset-0" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 text-white sm:p-10 lg:p-14">
-            <span className="eyebrow eyebrow-hero">The THL Shortlist · Updated {list.updated}</span>
+            <span className="eyebrow eyebrow-hero">The Hotel Life Shortlist · Updated {list.updated}</span>
             <h1 className="font-display mt-3 max-w-4xl text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">
               {list.title}
             </h1>
@@ -124,7 +124,7 @@ export default async function BestHotelsPage({
           Selected by <Link href={authorPath("Zinnia Thapar")} className="font-semibold text-brass-deep hover:underline">Zinnia Thapar</Link> · Updated {list.updated}
         </p>
         <p className="mb-7 border-l-2 border-brass pl-4 text-sm leading-relaxed text-ink-soft">
-          The order weighs location, sense of place, the room decision and the compromises a guest should know before booking. A linked THL review gives our fuller account of a stay; an entry without one is a shortlist recommendation, not a published hotel review. Hotels cannot buy a place in the ranking.
+          The order weighs location, sense of place, the room decision and the compromises a guest should know before booking. A linked The Hotel Life review gives our fuller account of a stay; an entry without one is a shortlist recommendation, not a published hotel review. Hotels cannot buy a place in the ranking.
         </p>
         <div className="prose-editorial">
           {list.intro.map((paragraph) => (
@@ -232,7 +232,7 @@ export default async function BestHotelsPage({
                         href={`/hotels/${hotel.reviewSlug}`}
                         className="rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-paper hover:bg-brass-deep"
                       >
-                        Read the THL review
+                        Read The Hotel Life review
                       </Link>
                     )}
                     {!hotel.affiliateBooking && <a
@@ -253,7 +253,7 @@ export default async function BestHotelsPage({
                         Enquire about events ↗
                       </a>
                     )}
-                    <BookingLink
+                    {review?.status === "restoration" ? <p className="text-sm font-semibold">Closed for restoration</p> : <BookingLink
                       href={booking.url}
                       hotel={hotel.name}
                       network={booking.network}
@@ -262,7 +262,7 @@ export default async function BestHotelsPage({
                       className="rounded-full border border-brass-deep px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-brass-deep hover:bg-brass-deep hover:text-white"
                     >
                       {hotel.affiliateBooking ? `Book with ${hotel.affiliateBooking.network}` : booking.destinationType === "search" ? "Search partner availability" : booking.destinationType === "official" ? "Check direct availability" : "Compare rates"} ↗
-                    </BookingLink>
+                    </BookingLink>}
                   </div>
                 </div>
               </div>
@@ -308,7 +308,7 @@ export default async function BestHotelsPage({
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-paper/70">
             This list is independently selected and contains no paid placements.
             Some booking buttons use affiliate links to Hotels.com, Booking.com or IHG;
-            THL may earn a commission at no cost to you. Other official-site buttons
+            The Hotel Life may earn a commission at no cost to you. Other official-site buttons
             are untracked. Paid
             relationships never determine inclusion or rank. Hotels evolve, so confirm
             current facilities and policies directly before booking. Read <Link href="/how-we-review" className="underline underline-offset-2 hover:text-white">how we review and select hotels</Link>.

@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/the-edit", priority: 0.8 },
     { path: "/about", priority: 0.5 },
     { path: "/how-we-review", priority: 0.5 },
+    { path: "/editorial-standards", priority: 0.5 },
     { path: "/authors/zinnia-thapar", priority: 0.5 },
   ];
 

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Email The Hotel Life about editorial tips, corrections, partnerships and press.",
 };
 
-const WA = "919810254606";
+const WA = "919818199776";
 const wa = (text: string) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const email = (subject: string) => `mailto:shiv@hacococapital.com?subject=${encodeURIComponent(subject)}`;
 
@@ -87,7 +87,7 @@ export default function Contact() {
           <WhatsAppIcon />
           Chat on WhatsApp
         </a>
-        <p className="mt-4 text-xs text-ink-muted">+91 98102 54606</p>
+        <p className="mt-4 text-xs text-ink-muted">+91 98181 99776</p>
       </section>
     </div>
   );

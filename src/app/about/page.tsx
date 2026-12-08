@@ -25,7 +25,7 @@ const values = [
   },
 ];
 
-const contributors = ["Zinnia Thapar", "Shiv S", "Akash G", "AB"];
+const contributors = ["Zinnia Thapar", "Shivam Sood"];
 
 export default function About() {
   return (
@@ -102,11 +102,10 @@ export default function About() {
           <h2 className="font-display mt-1 text-3xl font-medium text-ink">Meet the bylines</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             These are the named writers responsible for reviews, destination guides and
-            The Edit. Zinnia Thapar leads the current commissioning slate, followed by
-            Shiv S, Akash G and AB.
+            The Edit. Zinnia Thapar and Shivam Sood have published work on the site.
           </p>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {contributors.map((name, index) => (
             <div id={authorAnchor(name)} key={name} className="scroll-mt-8 rounded-md border border-line bg-white p-5">
               <div className="flex items-start justify-between gap-3">

@@ -19,11 +19,11 @@ const criteria = [
   },
   {
     title: "Service",
-    body: "Warmth over stiffness, anticipation over box-ticking. We test it in small ways, with a special request, an odd hour or a problem, and see how the hotel responds.",
+    body: "Warmth, accuracy and the handling of requests or problems. A service judgement should describe the specific interaction that supports it.",
   },
   {
     title: "Food & Drink",
-    body: "Breakfast is the meal that reveals a hotel. We also assess the flagship restaurant and the bar, the room where a hotel shows its personality.",
+    body: "Breakfast, restaurants and bars should be assessed from the meals and venues the writer actually tried. A restaurant listing alone is not a dining review.",
   },
   {
     title: "The Extras",
@@ -54,15 +54,9 @@ export default function HowWeReview() {
       {/* Process */}
       <div className="mx-auto mt-12 max-w-2xl">
         <div className="prose-editorial">
-          <h2>Every review begins with personal experience</h2>
-          <p>
-            The Hotel Life publishes personal editorial accounts, not anonymous hotel
-            summaries. A review is shaped by the writer&apos;s experience of the property: how
-            arrival felt, how the room worked, where the hotel came alive and where the promise
-            fell short. Every story carries a named writer, a review date and a link back to
-            this scoring framework so that the judgement has a visible owner and a consistent
-            standard.
-          </p>
+          <h2>Experience and research have different jobs</h2>
+          <p>A named writer owns each verdict. Stay observations should be distinguished from researched hotel facts and booking advice. Publication dates are not stay dates: the publisher confirms archive stays across 2024–2026, but individual stay details are not yet documented on every page.</p>
+          <p>Our <Link href="/editorial-standards">editorial standards</Link> set out the evidence required for stay disclosures, corrections and commercial relationships. We are reviewing the archive against those standards.</p>
           <h2>We pay attention to the ordinary moments</h2>
           <p>
             The useful evidence is rarely found in a staged tour. It is in the quality of sleep,
@@ -73,15 +67,14 @@ export default function HowWeReview() {
           </p>
           <h2>Experience leads; facts are checked</h2>
           <p>
-            A personal judgement and a changeable hotel fact are different things. Before
-            publication, practical details such as room categories, restaurants, facilities,
-            access and renovation status are checked against primary hotel sources, which are
-            attached to the review where useful. Those checks support the writing; they do not
+            A personal judgement and a changeable hotel fact are different things. Practical details such as room categories, restaurants, facilities,
+            access and renovation status should be checked against primary hotel sources.
+            Where a page includes sources and a fact-check date, these identify its research basis. Those checks support the writing; they do not
             replace the experience or turn hotel marketing into our opinion.
           </p>
           <h2>Commercial relationships do not edit the verdict</h2>
           <p>
-            When a stay is hosted or complimentary, that support is disclosed on the review.
+            A hosted or complimentary stay must be disclosed on the review; archive pages without payment details should not be assumed to describe self-funded stays.
             Affiliate booking links are commercial links, not editorial evidence, and never
             alter a verdict. We do not publish undated sample rates as current prices.
             Where an overall rating appears, it is an editorial judgement out of five,

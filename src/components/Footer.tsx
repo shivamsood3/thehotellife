@@ -27,6 +27,7 @@ const COLUMNS = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "How We Review", href: "/how-we-review" },
+      { label: "Editorial Standards", href: "/editorial-standards" },
       { label: "Advertise", href: "/advertise" },
       { label: "Contact", href: "/contact" },
     ],
@@ -96,7 +97,6 @@ export default function Footer() {
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-paper">Privacy</Link>
             <Link href="/terms" className="hover:text-paper">Terms</Link>
-            <Link href="/advertise" className="hover:text-paper">Advertise With Us</Link>
           </div>
         </div>
       </div>

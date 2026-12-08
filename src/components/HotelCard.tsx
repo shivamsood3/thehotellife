@@ -63,7 +63,7 @@ export default function HotelCard({
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">{hotel.excerpt}</p>
         <p className="mt-3 text-xs font-medium text-ink-muted">
-          {hotel.priceFrom !== undefined ? <>Indicative from <span className="text-ink">${hotel.priceFrom.toLocaleString()}</span> / night</> : "Check rates for your dates"}
+          {hotel.status === "restoration" ? "Closed for restoration" : hotel.priceFrom !== undefined ? <>Indicative from <span className="text-ink">${hotel.priceFrom.toLocaleString()}</span> / night</> : "Check rates for your dates"}
         </p>
       </div>
     </Link>

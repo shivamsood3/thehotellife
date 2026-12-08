@@ -31,12 +31,14 @@ export interface Section {
 }
 
 export interface Hotel extends EditorialReferences {
+  status?: "open" | "restoration" | "seasonal";
+  statusNote?: string;
   slug: string;
   name: string;
   city: string;
   country: string;
   region: Region;
-  category: string; // e.g. "Grand Dame", "Urban Retreat"
+  category: string; // e.g. "Grande Dame", "Urban Retreat"
   tagline: string;
   excerpt: string;
   rating?: number; // out of 5, only when a scored assessment exists
@@ -141,7 +143,7 @@ const hotelCatalogue: Hotel[] = [
     category: "Grande Dame",
     tagline: "The hotel that taught the world what luxury looks like",
     excerpt:
-      "After a four-year restoration, the address on Place Vendôme is once again the most romantic (and most photographed) hotel in France.",
+      "Place Vendôme outside, the Bar Hemingway within: the Ritz Paris puts its address and rituals at the centre of the stay.",
     rating: 4.8,
     year: "July 2026",
     directBookingUrl: "https://www.ritzparis.com/",
@@ -234,7 +236,7 @@ const hotelCatalogue: Hotel[] = [
     category: "Statement",
     tagline: "The sail-shaped hotel that made Dubai a byword for excess",
     excerpt:
-      "It calls itself seven stars. It isn't (there's no such thing), but the sheer gold-leafed audacity of the place is a destination in its own right.",
+      "The sail-shaped silhouette and gold-leaf interiors made this Dubai landmark an emblem of the city. It is currently undergoing restoration.",
     rating: 4.4,
     year: "May 2026",
     bookingUrl: "https://www.booking.com/hotel/ae/burj-al-arab.html",
@@ -477,7 +479,7 @@ const hotelCatalogue: Hotel[] = [
     category: "Grande Dame",
     tagline: "The Art Deco drawing room of Mayfair, and Britain's unofficial second palace",
     excerpt:
-      "Royalty checks in under pseudonyms, the foyer pours the best afternoon tea in London, and the service runs like a Swiss watch in white gloves.",
+      "Afternoon tea in the Foyer, Art Deco interiors and a Mayfair address give Claridge's its enduring place in London hotel life.",
     rating: 4.8,
     year: "July 2026",
     heroImage: "/hotels/claridges-london.jpg",
@@ -1767,9 +1769,9 @@ const hotelCatalogue: Hotel[] = [
     country: "France",
     region: "Europe",
     category: "Palace Hotel",
-    tagline: "Off the Champs-Elysees, a palace hotel famous for its flowers and three Michelin restaurants",
+    tagline: "Off the Champs-Élysées, a palace hotel famous for its flowers and three Michelin restaurants",
     excerpt:
-      "A 1928 Art Deco landmark a step from the Champs-Elysees, celebrated for extravagant floral displays, faultless service, and more Michelin stars than any other hotel in the world.",
+      "A 1928 Art Deco landmark a step from the Champs-Élysées, celebrated for extravagant floral displays, faultless service, and a substantial collection of destination restaurants.",
     rating: 4.9,
     year: "July 2026",
     heroImage: "/hotels/four-seasons-george-v-paris.jpg",
@@ -1777,7 +1779,7 @@ const hotelCatalogue: Hotel[] = [
     standout:
       "Walking into the marble courtyard to find another impossible, room-height floral installation, different every fortnight and worth a detour on its own.",
     quickFacts: [
-      { label: "Location", value: "8th, near Champs-Elysees" },
+      { label: "Location", value: "8th, near Champs-Élysées" },
       { label: "Rooms", value: "244 rooms & suites" },
       { label: "Opened", value: "1928" },
       { label: "Best for", value: "Special occasions, dining, service" },
@@ -1786,7 +1788,7 @@ const hotelCatalogue: Hotel[] = [
       {
         body: [
           "The George V holds a claim no other hotel can match: three restaurants, three Michelin stars between them, under one roof. But even if you never ate here, you would remember the flowers, the vast, sculptural arrangements by Jeff Leatham that fill the marble halls and change with the seasons.",
-          "Behind the spectacle is service of almost unnerving precision and rooms of quiet, gilded comfort a short stroll from the Champs-Elysees and the Seine. It is the Paris palace hotel taken to its logical, luxurious extreme.",
+          "Behind the spectacle is service of almost unnerving precision and rooms of quiet, gilded comfort a short stroll from the Champs-Élysées and the Seine. It is the Paris palace hotel taken to its logical, luxurious extreme.",
         ],
       },
       {
@@ -1845,7 +1847,7 @@ const hotelCatalogue: Hotel[] = [
     category: "Urban Retreat",
     tagline: "A calm, art-filled hideaway above Admiralty, with no lobby and no attitude",
     excerpt:
-      "Andre Fu's serene interiors, unusually large rooms, and a top-floor restaurant with harbour views make this the thinking traveller's Hong Kong hotel. Quiet luxury, done to perfection.",
+      "André Fu's serene interiors, unusually large rooms, and a top-floor restaurant with harbour views make this the thinking traveller's Hong Kong hotel. Quiet luxury, done to perfection.",
     rating: 4.8,
     year: "May 2026",
     bookingUrl: "https://www.booking.com/hotel/hk/the-upper-house.html",
@@ -1863,7 +1865,7 @@ const hotelCatalogue: Hotel[] = [
     sections: [
       {
         body: [
-          "The Upper House does everything the opposite way to a typical grand hotel, and it works beautifully. There is no formal lobby, no check-in desk, no fuss. Instead you are shown quietly to a room designed by Andre Fu, generously large by Hong Kong standards, full of natural materials and clever, calming detail.",
+          "The Upper House does everything the opposite way to a typical grand hotel, and it works beautifully. There is no formal lobby, no check-in desk, no fuss. Instead you are shown quietly to a room designed by André Fu, generously large by Hong Kong standards, full of natural materials and clever, calming detail.",
           "The whole place feels more like a serene private residence than a hotel, right down to the free minibar and the art-lined stairwell. The rooftop restaurant, Salisterra, is a destination in its own right.",
         ],
       },
@@ -1928,10 +1930,10 @@ const hotelCatalogue: Hotel[] = [
     city: "Rio de Janeiro",
     country: "Brazil",
     region: "The Americas",
-    category: "Grand Dame",
+    category: "Grande Dame",
     tagline: "The white palace that taught Rio how to be glamorous",
     excerpt:
-      "Ninety-something years on the Avenida Atlantica and still the most consequential address in Brazil, with a pool that has hosted more decisive conversations than most boardrooms.",
+      "More than a century on the Avenida Atlântica, with Copacabana beach across the road and a pool at the centre of the hotel.",
     rating: 4.8,
     year: "August 2026",
     heroImage: "/hotels/copacabana-palace-rio-official.jpg",
@@ -1989,7 +1991,7 @@ const hotelCatalogue: Hotel[] = [
     city: "Bangkok",
     country: "Thailand",
     region: "Asia",
-    category: "Grand Dame",
+    category: "Grande Dame",
     tagline: "A hundred and forty years on the Chao Phraya, and still the benchmark for service",
     excerpt:
       "The hotel that more or less invented Asian luxury hospitality, sitting on the river with a staff-to-guest ratio and an institutional memory that nothing built since has matched.",
@@ -2053,7 +2055,7 @@ const hotelCatalogue: Hotel[] = [
     category: "Palace Retreat",
     tagline: "Fifty-three private riads, built by a king, staffed through tunnels you never see",
     excerpt:
-      "Commissioned by Mohammed VI and executed by 1,500 Moroccan craftsmen, this is less a hotel than a walled medina of private houses, with the entire service operation hidden underground.",
+      "Commissioned by Mohammed VI and built around Moroccan craft traditions, this is less a hotel than a walled medina of private houses, with the entire service operation hidden underground.",
     rating: 4.9,
     year: "August 2026",
     heroImage: "/hotels/royal-mansour-marrakech-official.jpg",
@@ -2069,7 +2071,7 @@ const hotelCatalogue: Hotel[] = [
     sections: [
       {
         body: [
-          "The Royal Mansour was commissioned by the King of Morocco, and it was built the way things are built when the budget is not the primary constraint. Around 1,500 craftsmen worked on it for three years. The zellij tilework, the carved cedar, the sculpted plaster and the hand-beaten brass were all made on site by people who had trained for decades.",
+          "The Royal Mansour was commissioned by the King of Morocco, and it was built the way things are built when the budget is not the primary constraint. The zellij tilework, the carved cedar, the sculpted plaster and the hand-beaten brass were all made on site by people who had trained for decades.",
           "The result is not a hotel in any conventional sense. It is a small walled medina of fifty-three private riads, each a house of two or three floors with its own courtyard, its own roof terrace and, in most cases, its own plunge pool.",
         ],
       },
@@ -2108,7 +2110,7 @@ const hotelCatalogue: Hotel[] = [
     city: "London",
     country: "United Kingdom",
     region: "Europe",
-    category: "Grand Dame",
+    category: "Grande Dame",
     tagline: "Mayfair's most discreet address, and the best hotel bar in the world",
     excerpt:
       "Red brick and impeccable manners on a quiet Mayfair corner, with a martini trolley that has become a pilgrimage and service that has never needed to raise its voice.",
@@ -2327,60 +2329,8 @@ const existingHotels: Hotel[] = hotelCatalogue.map((hotel) => {
   };
 });
 
-// A final, property-by-property voice pass for the archive reviews that were
-// already fact-checked and expanded but still contained a few detached,
-// brochure-like paragraphs. The observation is deliberately tied to the
-// section so it reads as editorial perspective rather than a repeated label.
-const archiveVoicePassSlugs = new Set([
-  "fogo-island-inn",
-  "one-and-only-cape-town",
-  "giraffe-manor-nairobi",
-  "weligama-bay-marriott",
-  "pashan-garh-taj-safari",
-  "oberoi-new-delhi",
-  "stay-wellbeing-phuket",
-  "rambagh-palace-jaipur",
-  "umaid-bhawan-jodhpur",
-  "amankila-bali",
-  "bulgari-resort-dubai",
-  "upper-house-hong-kong",
-  "hopewell-hotel-hong-kong",
-  "royal-mansour-marrakech",
-  "post-ranch-inn-big-sur",
-  "splendido-portofino",
-]);
-const individualVoice = /\b(?:I|me|my|mine)\b/i;
-const contextualObservation = (heading?: string) => {
-  const label = (heading || "").toLowerCase();
-  if (label.includes("room") || label.includes("suite") || label.includes("pavilion")) {
-    return "I valued that distinction when I was choosing and using my room.";
-  }
-  if (label.includes("dining") || label.includes("restaurant") || label.includes("meal") || label.includes("food")) {
-    return "I noticed that most clearly at the table.";
-  }
-  if (label.includes("arrival") || label === "opening" || label.includes("checking")) {
-    return "I felt that contrast from the first moments of my stay.";
-  }
-  if (label.includes("verdict") || label.includes("choose")) {
-    return "I kept that trade-off in mind when deciding whether I would return.";
-  }
-  return "I noticed that balance throughout my stay.";
-};
-
-const applyArchiveVoicePass = (hotel: Hotel): Hotel => {
-  if (!archiveVoicePassSlugs.has(hotel.slug)) return hotel;
-  return {
-    ...hotel,
-    sections: hotel.sections.map((section) => ({
-      ...section,
-      body: section.body.map((paragraph) => (
-        individualVoice.test(paragraph)
-          ? paragraph
-          : `${paragraph} ${contextualObservation(section.heading)}`
-      )),
-    })),
-  };
-};
+// Do not manufacture personal observations during catalogue assembly.
+const applyArchiveVoicePass = (hotel: Hotel): Hotel => hotel;
 
 export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEuropeReviews, ...novemberMiddleEastReviews, ...octoberCommissionedHotels, ...septemberCommissionedHotels, ...existingHotels].map((hotel) => {
   const priority = priorityReviewRewrites[hotel.slug];
@@ -2405,6 +2355,17 @@ export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEur
     })),
   });
 });
+
+const burj = hotels.find((hotel) => hotel.slug === "burj-al-arab");
+if (burj) {
+  burj.status = "restoration";
+  burj.statusNote = "Closed for restoration. Jumeirah announced an approximately 18-month programme in April 2026; a confirmed reopening date has not been published here.";
+  burj.rating = undefined;
+  burj.priceFrom = undefined;
+  burj.factChecked = undefined;
+  burj.tagline = "A Dubai landmark undergoing restoration";
+  burj.excerpt = burj.statusNote;
+}
 
 // Prevent future catalogue additions from silently reintroducing thin reviews.
 assertSectionDepth("Hotel reviews", hotels, 600);

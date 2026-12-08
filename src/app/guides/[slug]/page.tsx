@@ -153,12 +153,12 @@ export default async function GuidePage({
                           <div className="mt-1 flex items-center gap-3">
                             <Stars rating={h.rating} />
                             <span className="text-xs text-ink-muted">
-                              {h.priceFrom !== undefined ? `Indicative from $${h.priceFrom.toLocaleString()}` : "Check rates for your dates"}
+                              {h.status === "restoration" ? "Closed for restoration" : h.priceFrom !== undefined ? `Indicative from $${h.priceFrom.toLocaleString()}` : "Check rates for your dates"}
                             </span>
                           </div>
                         </div>
                       </Link>
-                      <BookingLink
+                      {h.status !== "restoration" && <BookingLink
                         href={primaryBookingLink(h).url}
                         hotel={h.slug}
                         network={primaryBookingLink(h).network}
@@ -167,7 +167,7 @@ export default async function GuidePage({
                         className="shrink-0 rounded-full border border-ink px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-paper"
                       >
                         Check availability
-                      </BookingLink>
+                      </BookingLink>}
                     </div>
                   )
               )}

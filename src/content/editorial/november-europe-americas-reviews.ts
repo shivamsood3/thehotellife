@@ -64,7 +64,7 @@ export const novemberEuropeAmericasReviews: Hotel[] = [
     city: "London",
     country: "United Kingdom",
     region: "Europe",
-    category: "Mayfair Grand Dame",
+    category: "Mayfair Grande Dame",
     tagline: "A newly refreshed London institution that still knows how to host a city",
     excerpt: "Our Dorchester London review looks beyond the renovation to the Park Lane room decision, Hyde Park access and the hotel's very public social life.",
     author: "Zinnia Thapar",

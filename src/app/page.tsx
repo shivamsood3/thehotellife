@@ -3,7 +3,6 @@ import Link from "next/link";
 import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
 import { hotels, getFeatured, regions, type Region } from "@/content/hotels";
 import HotelCard from "@/components/HotelCard";
-import NewsletterForm from "@/components/NewsletterForm";
 import JsonLd, { faqSchema } from "@/components/JsonLd";
 import { bestHotelsLists } from "@/content/best-hotels";
 
@@ -180,7 +179,8 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {regions.map((region, i) => {
-            const rHotel = hotels.find((h) => h.region === region) ?? hotels[i];
+            const regionHotels: Record<Region, string> = { Europe: "le-bristol-paris", Asia: "oberoi-udaivilas-udaipur", "The Americas": "amangiri-utah", "Middle East & Africa": "royal-mansour-marrakech" };
+            const rHotel = hotels.find((h) => h.slug === regionHotels[region]) ?? hotels[i];
             const count = hotels.filter((h) => h.region === region).length;
             return (
               <Link
@@ -286,19 +286,6 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* ============ NEWSLETTER ============ */}
-      <section className="mt-20 rounded-md border border-line bg-paper-2 px-6 py-14 text-center sm:px-12">
-        <span className="eyebrow">The Concierge</span>
-        <h2 className="font-display mx-auto mt-3 max-w-2xl text-3xl font-medium leading-tight text-ink sm:text-4xl">
-          {process.env.NEWSLETTER_ENABLED === "true"
-            ? "The best of The Hotel Life, once a month."
-            : "The Concierge is coming soon."}
-        </h2>
-        <p className="mx-auto mt-4 max-w-md text-sm text-ink-soft">
-          Join the list for our monthly edit of stays worth the airfare. No spam, ever.
-        </p>
-        <NewsletterForm tone="light" source="homepage" className="mx-auto mt-8 max-w-md" />
-      </section>
     </div>
   );
 }

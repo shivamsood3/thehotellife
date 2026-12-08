@@ -131,6 +131,7 @@ function EditorialSponsor({ brand, mobile }: { brand: EditorialSponsorBrand; mob
 export function EditorialSponsorRail({ brand }: { brand: EditorialSponsorBrand }) {
   return (
     <aside className="hidden w-[300px] shrink-0 py-10 xl:block" aria-label="Sponsored partner">
+      <p className="mb-2 text-center text-xs text-ink-muted">Advertisement</p>
       <EditorialSponsor brand={brand} mobile={false} />
     </aside>
   );
@@ -143,7 +144,8 @@ export function EditorialSponsorMobile({ brand }: { brand: EditorialSponsorBrand
       aria-label="Sponsored partner"
     >
       <div className="mx-auto w-full max-w-[360px]">
-        <EditorialSponsor brand={brand} mobile />
+        <p className="mb-2 text-center text-xs text-ink-muted">Advertisement</p>
+      <EditorialSponsor brand={brand} mobile />
       </div>
     </aside>
   );

@@ -345,7 +345,7 @@ const guideCatalogue: Guide[] = [
     title: "Barcelona Beyond the Sagrada: A Local's Rhythm",
     destination: "Barcelona, Spain",
     region: "Europe",
-    dek: "See the Gaudi landmarks, of course. But the city really opens up when you learn to eat late, walk the back streets and follow the neighbourhoods.",
+    dek: "See the Gaudí landmarks, of course. But the city really opens up when you learn to eat late, walk the back streets and follow the neighbourhoods.",
     excerpt:
       "Barcelona is more than its famous church. A guide to the barrios, the market stalls and the unhurried Mediterranean rhythm that turns a sightseeing trip into something closer to living there.",
     author: "The Hotel Life Editors",
@@ -582,7 +582,7 @@ const guideCatalogue: Guide[] = [
     title: "London in a Long Weekend",
     destination: "London",
     region: "Europe",
-    dek: "Three days in a city with four hundred years of things to do. The version that avoids the queues, the tourist restaurants and the mistake of trying to see everything.",
+    dek: "Three days in a city with two thousand years of history. The version that avoids the queues, the tourist restaurants and the mistake of trying to see everything.",
     excerpt:
       "One museum a day, dinner booked before you fly, and the neighbourhoods that actually reward a wander. A realistic plan for seventy-two hours in London.",
     author: "Shivam Sood",

@@ -151,7 +151,7 @@ export const expansionHotels: Hotel[] = [
     directBookingUrl: "https://www.aman.com/hotels/aman-new-york",
     heroImage: "https://www.aman.com/sites/default/files/styles/central_carousel_extra_large_2x/public/2026-03/Aman-New-York--USA---Accommodation--Premier-Suite-56th.webp?itok=6iR0Fb3Q",
     cardImage: "https://www.aman.com/sites/default/files/styles/central_carousel_small/public/2026-03/Aman-New-York--USA---Accommodation--Premier-Suite-56th.webp?itok=Mtds2V4u",
-    standout: "The 25,000-square-foot spa, where a pool, hammam and banya make Midtown disappear with astonishing efficiency.",
+    standout: "Its spa spans approximately 2,300 square metres (25,000 sq ft), with a pool, hammam and banya above Midtown.",
     quickFacts: [
       { label: "Location", value: "Fifth Avenue at 57th Street" },
       { label: "Rooms", value: "83 suites" },
@@ -173,7 +173,7 @@ export const expansionHotels: Hotel[] = [
         "Technology is integrated discreetly, beds are superb and external sound is almost eerily absent. The palette can feel severe on a grey day, and anyone seeking colour or a recognisably New York interior will not find it here. The city is framed as view rather than allowed into the room's personality."
       ]},
       { heading: "The spa", body: [
-        "The 25,000-square-foot wellness complex is the hotel's clearest justification. Spread over three floors, it includes a long indoor pool, treatment rooms, hammam and banya facilities. Two private Spa Houses turn bathing traditions into bookable worlds of their own.",
+        "The roughly 2,300-square-metre (25,000 sq ft) wellness complex is the hotel's clearest justification. Spread over three floors, it includes a long indoor pool, treatment rooms, hammam and banya facilities. Two private Spa Houses turn bathing traditions into bookable worlds of their own.",
         "This is not a token urban spa with four cabins beside the gym. It can occupy an entire day and materially alter a jet-lagged arrival. Access inclusions should be confirmed, because signature experiences add meaningfully to an already exceptional rate."
       ]},
       { heading: "Food and night", body: [

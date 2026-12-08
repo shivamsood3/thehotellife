@@ -114,14 +114,20 @@ export default async function HotelPage({
   const bestFor = hotel.quickFacts.find((fact) => fact.label.toLowerCase() === "best for")?.value;
   const locationDetail = hotel.quickFacts.find((fact) => ["address", "location", "setting"].includes(fact.label.toLowerCase()))?.value;
   const hotelFaq = [
-    { question: `Where is ${hotel.name}?`, answer: `${hotel.name} is in ${hotel.city}, ${hotel.country}.${locationDetail ? ` ${locationDetail}.` : ""}` },
+    { question: `Where is ${hotel.name}?`, answer: `${hotel.name} is in ${hotel.city}, ${hotel.country}.${locationDetail ? ` Its location is ${locationDetail.replace(/[.!]$/, "")}.` : ""}` },
     ...(hotel.rating !== undefined ? [{ question: `What is The Hotel Life's rating for ${hotel.name}?`, answer: `Our editors rate ${hotel.name} ${hotel.rating.toFixed(1)} out of 5 after assessing its sense of place, rooms, service, food, design and value.` }] : []),
-    { question: `Who is ${hotel.name} best for?`, answer: bestFor ? `${hotel.name} is particularly well suited to ${bestFor.toLowerCase()}.` : `${hotel.name} suits travellers looking for a distinctive luxury stay in ${hotel.city}.` },
-    { question: `How much does ${hotel.name} cost?`, answer: hotel.priceFrom !== undefined ? `Our ${hotel.year} review recorded an indicative starting rate of USD ${hotel.priceFrom.toLocaleString()} per night. Rates vary by date, room, taxes and availability; confirm a live quote before booking.` : "Check availability for your dates and room category. Request a total including taxes, meals and transfers before comparing offers." },
+    { question: `Who is ${hotel.name} best for?`, answer: bestFor ? `${hotel.name} is particularly well suited to ${bestFor.replace(/[.!]$/, "")}.` : `${hotel.name} suits travellers looking for a distinctive luxury stay in ${hotel.city}.` },
+    { question: `How much does ${hotel.name} cost?`, answer: hotel.status === "restoration" ? "The hotel is closed for restoration. Booking links are paused; check the official hotel announcement for reopening information." : hotel.priceFrom !== undefined ? `Our ${hotel.year} review recorded an indicative starting rate of USD ${hotel.priceFrom.toLocaleString()} per night. Rates vary by date, room, taxes and availability; confirm a live quote before booking.` : "Check availability for your dates and room category. Request a total including taxes, meals and transfers before comparing offers." },
   ];
 
   return (
     <article className="pb-8">
+      {hotel.status === "restoration" && <aside className="mt-8 rounded-md border border-line bg-paper-2 p-6" aria-label="Hotel status">
+        <h2 className="text-xl font-semibold">Closed for restoration</h2>
+        <p className="mt-2">{hotel.statusNote}</p>
+        <p className="mt-2">The archive below is retained for context. It should not be used to plan a current stay.</p>
+        <a className="mt-3 inline-block underline" href="https://www.jumeirah.com/en/stay/dubai/jumeirah-burj-al-arab-a-jumeirah-icon">Read Jumeirah’s current update</a>
+      </aside>}
       <JsonLd data={hotelReviewSchema(hotel)} />
       <JsonLd data={faqSchema(hotelFaq)} />
       <JsonLd
@@ -160,10 +166,10 @@ export default async function HotelPage({
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line pb-6">
         <Stars rating={hotel.rating} />
         <span className="text-sm text-ink-soft">
-          {hotel.priceFrom !== undefined ? <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</> : "Check rates for your dates"}
+          {hotel.priceFrom !== undefined ? <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</> : hotel.status === "restoration" ? "Closed for restoration" : "Check rates for your dates"}
         </span>
         <span className="text-sm text-ink-muted">
-          By <Link href={authorPath(hotel.author!)} className="font-medium text-ink hover:text-brass-deep hover:underline">{hotel.author}</Link> · Reviewed {hotel.year}
+          By <Link href={authorPath(hotel.author!)} className="font-medium text-ink hover:text-brass-deep hover:underline">{hotel.author}</Link> · Published {hotel.year}
         </span>
         <ShareWhatsApp
           url={`${SITE_URL}/hotels/${hotel.slug}`}
@@ -224,6 +230,7 @@ export default async function HotelPage({
             ))}
 
             <blockquote>{hotel.standout}</blockquote>
+            <p className="mt-8 text-sm text-ink-soft">Read our <Link href="/editorial-standards" className="underline">editorial standards and corrections policy</Link>.</p>
             <EditorialReferences relatedReading={hotel.relatedReading} sources={hotel.sources} />
 
             {hotel.factCheckSources && hotel.factCheckSources.length > 0 && (
@@ -268,6 +275,7 @@ export default async function HotelPage({
                 </div>
               ))}
             </dl>
+            {hotel.status !== "restoration" && <>
             <BookingLink
               href={booking.url}
               hotel={hotel.slug}
@@ -285,15 +293,22 @@ export default async function HotelPage({
                   no cost to you. It never affects our reviews.
                 </>
               ) : booking.network === "the hotel" ? (
-                <>Official hotel booking link. THL does not earn a commission from this booking.</>
+                <>Official hotel booking link. The Hotel Life does not earn a commission from this booking.</>
               ) : (
-                <>{booking.network} link. THL does not currently earn a commission from this booking.</>
+                <>{booking.network} link. The Hotel Life does not currently earn a commission from this booking.</>
               )}
             </p>
             {booking.destinationType === "search" && <p className="mt-2 text-center text-[0.65rem] leading-relaxed text-ink-muted">This opens a partner search. The reviewed property may not be listed or available; confirm the hotel name before booking.</p>}
             <p className="mt-2 text-center text-[0.65rem] leading-relaxed text-ink-muted">
               {hotel.priceFrom !== undefined ? "Displayed prices are editorial indications, not live quotes. Your dates, room and taxes may change the final rate." : "Check the total for your dates, including taxes and any meal or transfer charges."}
             </p>
+            </>}
+            {hotel.status === "restoration" && <div className="mt-6 space-y-3">
+              <p>Booking links are paused during restoration.</p>
+              <Link className="block underline" href="/hotels/bulgari-resort-dubai">Consider Bulgari Resort Dubai</Link>
+              <Link className="block underline" href="/guides/where-to-stay-in-dubai">Compare Dubai neighbourhoods</Link>
+              <Link className="block underline" href="/newsletter">Get our hotel updates</Link>
+            </div>}
           </div>
 
         </aside>

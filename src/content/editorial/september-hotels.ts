@@ -7,7 +7,7 @@ export const septemberHotels: Hotel[] = [
     city: "New Delhi",
     country: "India",
     region: "Asia",
-    category: "Capital Grand Dame",
+    category: "Capital Grande Dame",
     tagline: "Delhi history told through Deco geometry, high ceilings and eight gardened acres",
     excerpt: "The Imperial is New Delhi's great historical hotel: a 1936 landmark on Janpath with a formidable art collection, mature gardens and the rare confidence to let the building speak first.",
     rating: 4.7,

@@ -25,7 +25,7 @@ export default function GuideCard({ guide }: { guide: Guide }) {
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">{guide.dek}</p>
         <p className="mt-3 text-xs font-medium text-ink-muted">
-          {guide.readTime} min read · {guide.date}
+          {guide.author} · {guide.readTime} min read · {guide.date}
         </p>
       </div>
     </Link>

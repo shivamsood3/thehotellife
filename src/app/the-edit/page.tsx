@@ -28,7 +28,7 @@ const collections: { title: string; blurb: string; slugs: string[] }[] = [
   {
     title: "Where to Honeymoon",
     blurb:
-      "Rooms and views engineered for romance, from a floating palace in Udaipur to a jungle island in the Baa Atoll.",
+      "Rooms and views engineered for romance, from a lakeside palace in Udaipur to a jungle island in the Baa Atoll.",
     slugs: ["oberoi-udaivilas-udaipur", "soneva-fushi-maldives", "belmond-hotel-caruso", "la-mamounia"],
   },
   {
@@ -94,7 +94,7 @@ export default function TheEdit() {
               {articles[0].excerpt}
             </p>
             <p className="mt-4 text-xs uppercase tracking-widest text-ink-muted">
-              {articles[0].author} · {articles[0].readTime} min read
+              {articles[0].author} · {articles[0].readTime} min read · {articles[0].date}
             </p>
           </div>
         </Link>
@@ -117,7 +117,7 @@ export default function TheEdit() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{a.excerpt}</p>
               <p className="mt-3 text-xs uppercase tracking-widest text-ink-muted">
-                {a.readTime} min read
+                {a.author} · {a.readTime} min read · {a.date}
               </p>
             </Link>
           ))}
