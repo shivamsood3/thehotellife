@@ -67,21 +67,75 @@ export const priorityReviewRewrites: Record<string, Section[]> = {
       "I would return to Rosewood São Paulo for the cultural setting, the art and the way a serious city hotel can still feel rooted in its address. I would choose the building and outlook carefully, make the hotel part of the city plan rather than its substitute, and leave time for the gardens. Its luxury is most convincing when it points me outward. I would not judge it by how completely it insulates me from São Paulo; I would judge it by how confidently it sends me back into the city and how welcome the return feels. That is the right test for a city hotel: not whether I can avoid the place I came to see, but whether the hotel helps me see it better. I would give the stay enough time for the property to reveal its quieter details, especially the art and the restored buildings that are easy to miss on a first pass. I would also ask the concierge to make one recommendation beyond the obvious circuit, because the hotel earns its place when it opens a door into the city rather than simply providing a beautiful room in it." ] },
   ],
   "aman-new-york": [
-    { body: [
-      "I enter Aman New York from Midtown and feel the city volume fall away before I have reached the room. The hotel occupies the Crown Building near Central Park, and the achievement is not that it hides New York entirely; it gives me a private interior from which to return to it. The lobby, the pale materials and the unusually quiet routes through the building make the stay feel more like a residence than a conventional Manhattan hotel.",
-      "I book it when privacy and wellness are part of the trip, not when I want a buzzy lobby. Aman New York is expensive even by Manhattan standards, and the value is concentrated in space, service and the three-floor spa. I ask what I will actually use before I treat the rate as justified." ] },
-    { heading: "I choose a suite by the life I want inside it", body: [
-      "Aman offers suites and larger Homes rather than a long ladder of standard rooms. I ask about light, sound, view and the route to the spa before choosing. A suite can be a calm base for a couple; a Home makes sense when I want a living room, more separation and the feeling of a private apartment in the city.",
-      "The design is deliberately restrained, with timber, stone and enough space for the room to feel like an address rather than a hotel box. I appreciate that the interiors do not compete with Central Park or the city outside. The trade-off is that the calm can feel almost sealed if I am looking for New York energy at every turn." ] },
-    { heading: "The spa is the reason to schedule less", body: [
-      "I protect a half-day for Aman Spa. The official hotel description lists more than 2,300 square metres of wellness space, including treatment rooms, a hammam and banya sauna, and the scale is unusual for a city hotel. I book one treatment and leave time for the facilities rather than stacking an appointment on top of a sightseeing day.",
-      "The spa's privacy rules are part of its appeal: phones and filming are prohibited in and around the treatment areas. I like the discipline. It means the space feels genuinely separate from the city and from the performance of documenting every moment." ] },
-    { heading: "Midtown is the useful contradiction", body: [
-      "I can walk to Central Park, Fifth Avenue and theatres, then return to a hotel that feels almost monastic. That contrast gives Aman New York its purpose. I do not need a car for every outing, but I do need to accept that the hotel is in a busy part of Manhattan. The quiet is designed, not geographic.",
-      "The dining and jazz spaces make the house self-contained, but I still leave for the city. I would reserve the dinner that matters and use the house car when it genuinely saves time; otherwise the best way to understand the address is to walk out and let the street re-enter the day." ] },
-    { heading: "The verdict", body: [
-      "I would return to Aman New York when I want a Manhattan stay with the emotional space of a retreat. I would choose the suite by how much time I plan to spend inside, reserve the spa before arrival and leave the hotel's calm often enough to remember where I am. The price is not softened by the location. It is explained only when the privacy, service and wellness programme are genuinely useful to me. I would not book it as a generic luxury base; I would book it for a particular kind of New York day, where the city is close enough to explore and quiet enough to set down at night. That is a narrow promise, but the hotel keeps it with unusual consistency. I would rather have that precision than another lobby full of distractions." ] },
-  ],
+  {
+    "body": [
+      "My first question about Aman New York is how much of the trip I would actually spend in it.",
+      "Morning appointments, an afternoon at a museum, dinner downtown: there are plenty of New York itineraries that leave little time for a hotel. Aman asks you to make room. Its suites, pool and spa deserve more than the hour between getting dressed and going out again.",
+      "The address is the Crown Building at Fifth Avenue and 57th Street. For a trip centred on Midtown and Central Park, that is useful geography. If most of your reservations are in Tribeca or the West Village, consider whether you really want to keep returning uptown."
+    ]
+  },
+  {
+    "heading": "The suite decision",
+    "body": [
+      "The 75-square-metre Premier Sanctuary Suite sits on the top guestroom floors. The Premier Suite, facing 56th Street, offers floor-to-ceiling windows and 80 to 83 square metres. Choose between them according to what matters more: the Sanctuary’s position higher in the building or the window arrangement facing 56th Street.",
+      "Those distinctions are more useful than treating the room categories as a ladder you should climb as far as your budget allows. For two people on a short visit, I would settle the light, outlook and layout before buying additional space."
+    ]
+  },
+  {
+    "heading": "What it costs",
+    "body": [
+      "For two adults staying from 12 to 14 January 2027, Aman quoted a king-bed Premier Sanctuary Suite at $4,000 a night on its Standard Daily Rate, before tax. The two-night total was $9,201, including $1,201 in taxes and fees.",
+      "The Premier Suite Stay package, requiring at least two nights, came to $8,949 for the same dates. It included breakfast, a $300 credit for food, drinks or the spa, and round-trip airport transfers. On this quote, the package cost $252 less than the standard rate before counting the credit or transfers. That makes the offer worth checking even if you had intended to book the simplest rate.",
+      "These are USD quotes captured from aman.com on 8 December 2026 at 8pm IST, not prices paid for a past stay. Rates and availability change with dates and demand."
+    ]
+  },
+  {
+    "heading": "What the room includes",
+    "body": [
+      "Daily breakfast at Arva or in your suite is included for every stay as a credit of up to $100 per registered guest, excluding alcohol. Access to the indoor pool, fitness centre, Cold Plunge Terrace, sauna and steam room is also included.",
+      "Massages and other treatments cost extra. The private Hammam and Banya Spa Houses are separate bookings, not the shared sauna and steam facilities included with your room. Someone swimming each morning and using the shared facilities has a different reason to book Aman from someone arriving for one massage. Include the treatments you actually want when comparing the total."
+    ]
+  },
+  {
+    "heading": "Leave a few dinners open",
+    "body": [
+      "Arva serves Italian food, Akari specialises in Japanese cooking, and the subterranean Jazz Club makes staying in an easy decision after a long flight. I would still leave several dinners uncommitted: booking every meal in the building risks making a very particular city feel like a very comfortable building. The Garden Terrace is restricted to hotel guests and Aman Club Founders, so confirm before inviting friends."
+    ]
+  },
+  {
+    "heading": "The alternatives I would compare",
+    "body": [
+      "For an Upper East Side stay built around evenings at Bemelmans Bar or Café Carlyle, I would look at The Carlyle. Its appeal is tied to those particular rooms and their music. That is a different reason to choose a hotel from Aman’s emphasis on private space and wellness.",
+      "For a downtown itinerary, The Greenwich is the more relevant comparison. Its Tribeca address avoids making Midtown your daily starting point, while Shibui Spa and an indoor pool mean you can still build swimming and treatments into the trip.",
+      "Prices move with dates, so compare the room you would actually book at each, with breakfast, taxes and treatments included."
+    ],
+    "links": [
+      {
+        "label": "Read our Carlyle review",
+        "url": "/hotels/the-carlyle-new-york"
+      },
+      {
+        "label": "The Greenwich in our New York shortlist",
+        "url": "/best-hotels/new-york#hotel-3"
+      }
+    ]
+  },
+  {
+    "heading": "Not for",
+    "body": [],
+    "bullets": [
+      "A trip concentrated in Tribeca, SoHo and the West Village, if you want to minimise journeys back to Midtown.",
+      "A schedule that leaves no time for the pool or spa: without them, you’re paying Aman rates for a Midtown bed.",
+      "Anyone expecting the room price to include treatments or a private Hammam or Banya session."
+    ]
+  },
+  {
+    "heading": "The verdict",
+    "body": [
+      "Write the itinerary first. If it has room for a swim, a slow breakfast and an afternoon upstairs, Aman’s facilities have a purpose. If every day starts early and ends late, spend less on the room and keep the difference for New York."
+    ]
+  }
+],
   "passalacqua": [
     { body: [
       "I arrive at Passalacqua to find Lake Como behaving like a private garden. The hotel occupies a historic villa above the water, and the setting has an intimacy that larger lake palaces struggle to create. I do not choose it for a standard luxury checklist. I choose it for the feeling of moving through rooms, terraces and gardens that have been arranged as a house rather than a resort.",

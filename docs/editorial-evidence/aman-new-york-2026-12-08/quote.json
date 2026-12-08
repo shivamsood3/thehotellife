@@ -1,0 +1,20 @@
+{
+  "source": "Publisher-supplied screenshots of aman.com booking engine",
+  "capturedAt": "2026-12-08T20:00:00+05:30",
+  "arrival": "2027-01-12",
+  "departure": "2027-01-14",
+  "adults": 2,
+  "room": "Premier Sanctuary Suite, king bed",
+  "currency": "USD",
+  "standard": {
+    "nightlyBeforeTax": 4000,
+    "total": 9201,
+    "taxesAndFees": 1201
+  },
+  "premierSuiteStay": {
+    "nightlyBeforeTax": 3890,
+    "total": 8949,
+    "taxesAndFees": 1169
+  },
+  "note": "Totals are as displayed by booking engine. Rounded nightly inclusive displays are not exact halves of the displayed totals."
+}

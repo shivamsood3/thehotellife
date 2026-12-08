@@ -187,7 +187,7 @@ export default async function HotelPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-3 text-xs text-ink-muted">
-            <span>Editorial review by <Link href={authorPath(hotel.author!)} className="font-semibold text-brass-deep hover:underline">{hotel.author}</Link></span>
+            <span>{hotel.assessment ? "Editorial assessment by " : "Editorial review by "}<Link href={authorPath(hotel.author!)} className="font-semibold text-brass-deep hover:underline">{hotel.author}</Link></span>
             <span aria-hidden="true">·</span>
             <Link href="/how-we-review" className="font-semibold text-brass-deep hover:underline">
               Read our review methodology
@@ -208,6 +208,8 @@ export default async function HotelPage({
                 {section.body.map((p, j) => (
                   <p key={j}>{p}</p>
                 ))}
+                {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+                {section.links && <ul>{section.links.map((link) => <li key={link.url}><Link href={link.url}>{link.label}</Link></li>)}</ul>}
                 {section.image && (
                   <figure className="my-10 not-prose">
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md sm:aspect-[3/2]">
@@ -229,7 +231,7 @@ export default async function HotelPage({
               </div>
             ))}
 
-            <blockquote>{hotel.standout}</blockquote>
+            {!hotel.assessment && <blockquote>{hotel.standout}</blockquote>}
             <p className="mt-8 text-sm text-ink-soft">Read our <Link href="/editorial-standards" className="underline">editorial standards and corrections policy</Link>.</p>
             <EditorialReferences relatedReading={hotel.relatedReading} sources={hotel.sources} />
 
@@ -237,7 +239,7 @@ export default async function HotelPage({
               <aside className="not-prose mt-12 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
                 <p className="font-semibold text-ink">How this review was checked</p>
                 <p className="mt-2">
-                  Changeable hotel details were checked against the primary sources below.
+                  {hotel.factCheckNote ?? "Changeable hotel details were checked against the primary sources below."}
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                   {hotel.factCheckSources.map((source) => (

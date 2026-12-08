@@ -26,11 +26,15 @@ export type Region = "Europe" | "Asia" | "The Americas" | "Middle East & Africa"
 export interface Section {
   heading?: string;
   body: string[]; // paragraphs
+  bullets?: string[];
+  links?: { label: string; url: string }[];
   /** Optional inline photograph rendered after this section's body. */
   image?: { src: string; alt?: string; caption?: string };
 }
 
 export interface Hotel extends EditorialReferences {
+  assessment?: boolean;
+  factCheckNote?: string;
   status?: "open" | "restoration" | "seasonal";
   statusNote?: string;
   slug: string;
@@ -2355,6 +2359,30 @@ export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEur
     })),
   });
 });
+
+const aman = hotels.find((hotel) => hotel.slug === "aman-new-york");
+if (aman) {
+  aman.assessment = true;
+  aman.rating = undefined;
+  aman.priceFrom = undefined;
+  aman.updated = "December 8, 2026";
+  aman.factChecked = "December 8, 2026";
+  aman.tagline = "Generous suites and a three-floor spa argue for a slower New York trip. Book it only if you’ll use them";
+  aman.excerpt = "Aman New York assessed: suite choices, breakfast credit, spa inclusions and a dated January 2027 quote, with Carlyle and Greenwich alternatives.";
+  aman.standout = "Write the itinerary first. If it has room for a swim, a slow breakfast and an afternoon upstairs, Aman’s facilities have a purpose.";
+  aman.factCheckNote = "Accommodation and dining details were checked against Aman’s official pages. The publisher supplied four booking-engine screenshots captured on 8 December 2026 at 8pm IST for two adults, 12–14 January 2027. These establish quoted rates and breakfast terms, not a past stay. Aman’s accommodation page says top two guestroom floors; its booking engine says top three. This assessment therefore uses top guestroom floors.";
+  aman.factCheckSources = [
+    { label: "Aman: suites and stay inclusions", url: "https://www.aman.com/hotels/aman-new-york/suites" },
+    { label: "Aman: booking engine and rate plans", url: "https://www.aman.com/book/aman-new-york" },
+    { label: "Aman: dining", url: "https://www.aman.com/hotels/aman-new-york/dining" },
+    { label: "Aman: Garden Terrace access", url: "https://www.aman.com/hotels/aman-new-york/dining/garden-terrace" },
+    { label: "Aman: published spa menu", url: "https://www.aman.com/sites/default/files/2024-08/Aman_New_York_Spa_Menu.pdf" },
+    { label: "The Carlyle: dining and bars", url: "https://www.rosewoodhotels.com/en/the-carlyle-new-york/dining" },
+    { label: "The Greenwich: pool and gym", url: "https://www.thegreenwichhotel.com/pool-gym/" },
+  ];
+  aman.sources = undefined;
+  aman.quickFacts = aman.quickFacts.map((fact) => fact.label === "Best for" ? { ...fact, value: "Midtown stays with time for the spa" } : fact);
+}
 
 const burj = hotels.find((hotel) => hotel.slug === "burj-al-arab");
 if (burj) {
