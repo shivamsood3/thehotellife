@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#253c40"/><stop offset="1" stop-color="#13252a"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".25"/></filter></defs>
+<rect width="1800" height="1100" fill="url(#bg)"/>
+<path d="M0 190H1800M0 550H1800M0 910H1800" stroke="#496067" opacity=".22"/>
+<circle cx="1500" cy="150" r="340" fill="#4a1d34" opacity=".5"/>
+<g stroke="#c5aa79" fill="none" stroke-width="3" opacity=".65"><path d="M450 490Q450 630 900 630M900 490V630M1350 490Q1350 630 900 630M900 630V740"/></g>
+<g filter="url(#shadow)">
+<g transform="translate(300 160) rotate(-7 150 180)"><rect width="300" height="340" rx="9" fill="#f4eee3"/><rect width="300" height="12" rx="4" fill="#ba9b64"/><path d="M45 75H150M45 125H255M45 145H220M45 165H240M45 235H180M45 255H220" stroke="#a7a097" stroke-width="8"/><circle cx="238" cy="260" r="24" fill="#4a1d34"/><path d="m225 260 9 9 17-20" fill="none" stroke="#fff" stroke-width="3"/></g>
+<g transform="translate(750 125)"><rect width="300" height="340" rx="9" fill="#f4eee3"/><rect width="300" height="12" rx="4" fill="#0085a0"/><path d="M45 75H150M45 125H255M45 145H220M45 165H240M45 235H180M45 255H220" stroke="#a7a097" stroke-width="8"/><circle cx="238" cy="260" r="24" fill="#4a1d34"/><path d="m225 260 9 9 17-20" fill="none" stroke="#fff" stroke-width="3"/></g>
+<g transform="translate(1200 160) rotate(7 150 180)"><rect width="300" height="340" rx="9" fill="#f4eee3"/><rect width="300" height="12" rx="4" fill="#92576b"/><path d="M45 75H150M45 125H255M45 145H220M45 165H240M45 235H180M45 255H220" stroke="#a7a097" stroke-width="8"/><circle cx="238" cy="260" r="24" fill="#4a1d34"/><path d="m225 260 9 9 17-20" fill="none" stroke="#fff" stroke-width="3"/></g>
+<g transform="translate(900 755) rotate(-20)"><circle r="65" fill="none" stroke="#c5aa79" stroke-width="19"/><path d="M60 0H240V35H210V15H180V35H150V0" fill="#c5aa79"/><rect x="-165" y="-57" width="90" height="114" rx="14" fill="#4a1d34"/><circle cx="-119" cy="-26" r="9" fill="#c5aa79"/><circle cx="-119" cy="24" r="8" fill="#00a4c2"/></g>
+</g></svg>
