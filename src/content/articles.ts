@@ -15,6 +15,7 @@ import { earlyArrivalEdit } from "./editorial/early-arrival-edit";
 import { editEditorialEnrichments } from "./editorial/edit-editorial-enrichments";
 import { weeklyEditNovember23 } from "./editorial/weekly-edit-november-23";
 import { weeklyEditNovember30 } from "./editorial/weekly-edit-november-30";
+import { weeklyEditDecember21 } from "./editorial/weekly-edit-december-21";
 import { weeklyEditDecember14 } from "./editorial/weekly-edit-december-14";
 import { weeklyEditDecember07 } from "./editorial/weekly-edit-december-07";
 
@@ -402,6 +403,7 @@ const existingArticles: Article[] = articleCatalogue.map((article) => {
 });
 
 export const articles: Article[] = [
+  ...weeklyEditDecember21,
   ...weeklyEditDecember14,
   ...weeklyEditDecember07,
   ...weeklyEditNovember30,
