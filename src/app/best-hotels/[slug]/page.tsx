@@ -153,7 +153,7 @@ export default async function BestHotelsPage({
       </div>
 
       <div className="mt-16 grid gap-x-16 lg:mt-24 lg:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-24">
-        <nav aria-label="The list at a glance" className="lg:sticky lg:top-8 lg:self-start">
+        <nav aria-label="The list at a glance" className="lg:sticky lg:top-[calc(var(--nav-offset)+2rem)] lg:transition-[top] lg:duration-300 lg:self-start">
           <h2 className="font-semibold text-ink">The list at a glance</h2>
           <ol className="mt-4 columns-1 gap-x-8 sm:columns-2 lg:columns-1">
             {list.hotels.map((hotel) => (

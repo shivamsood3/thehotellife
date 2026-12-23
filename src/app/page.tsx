@@ -73,7 +73,7 @@ export default function Home() {
       {/* Words sit directly on the film. The shade is neutral black, never a
           brand colour, and only strong enough to keep white text readable
           when the film cuts to bright sky. */}
-      <section className="bleed relative flex h-[calc(100svh-4.5rem)] max-h-[54rem] min-h-[34rem] items-center justify-center overflow-hidden bg-black lg:min-h-[38rem]">
+      <section data-nav-hero className="bleed relative flex h-[calc(100svh-var(--nav-height)+var(--nav-over))] pt-(--nav-over) max-h-[54rem] min-h-[34rem] items-center justify-center overflow-hidden bg-black lg:min-h-[38rem]">
         <HeroBackgroundVideo />
         <div
           aria-hidden="true"

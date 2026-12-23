@@ -88,7 +88,7 @@ export default function StoryPage({
       <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_300px] xl:gap-16">
         <div className="hidden lg:block">
           {chapters.length > 2 && (
-            <nav aria-label="In this story" className="sticky top-8">
+            <nav aria-label="In this story" className="sticky top-[calc(var(--nav-offset)+2rem)] transition-[top] duration-300">
               <p className="font-semibold text-ink">In this story</p>
               <ul className="mt-3 space-y-2.5">
                 {chapters.map((chapter) => (
@@ -134,7 +134,7 @@ export default function StoryPage({
         </div>
 
         <div className="hidden xl:block">
-          <div className="sticky top-0"><EditorialSponsorRail brand={sponsor} /></div>
+          <div className="sticky top-(--nav-offset) transition-[top] duration-300"><EditorialSponsorRail brand={sponsor} /></div>
         </div>
       </div>
 

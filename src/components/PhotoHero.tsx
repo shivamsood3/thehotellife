@@ -14,6 +14,7 @@ export default function PhotoHero({
   objectPosition,
   size = "tall",
   framed = false,
+  underNav = true,
   children,
 }: {
   image: string;
@@ -21,6 +22,8 @@ export default function PhotoHero({
   objectPosition?: string;
   size?: "tall" | "short";
   framed?: boolean;
+  /** False when something sits between the nav bar and this photograph. */
+  underNav?: boolean;
   children: React.ReactNode;
 }) {
   const style = objectPosition ? { objectPosition } : undefined;
@@ -38,10 +41,11 @@ export default function PhotoHero({
 
   return (
     <header
-      className={`bleed relative flex items-center justify-center overflow-hidden bg-[#6a605d] text-white ${
+      data-nav-hero={underNav ? "" : undefined}
+      className={`bleed relative flex items-center justify-center overflow-hidden bg-[#6a605d] text-white ${underNav ? "pt-(--nav-over)" : ""} ${
         size === "tall"
-          ? "min-h-[min(38rem,calc(100svh-4.5rem))] lg:min-h-[min(50rem,calc(100svh-4.5rem))]"
-          : "min-h-[26rem] lg:min-h-[32rem]"
+          ? "min-h-[min(38rem,calc(100svh-var(--nav-height)+var(--nav-over)))] lg:min-h-[min(50rem,calc(100svh-var(--nav-height)+var(--nav-over)))]"
+          : "min-h-[calc(26rem+var(--nav-over))] lg:min-h-[calc(32rem+var(--nav-over))]"
       }`}
     >
       <Image src={image} alt={alt} fill preload className="object-cover" style={style} sizes="100vw" />

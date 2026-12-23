@@ -156,6 +156,7 @@ export default async function HotelPage({
         alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
         objectPosition={hotel.heroObjectPosition}
         framed={SMALL_PHOTOS.has(hotel.slug)}
+        underNav={hotel.status !== "restoration"}
       >
         <p className="text-lg">
           {hotel.city}, {hotel.country}
@@ -320,7 +321,7 @@ export default async function HotelPage({
         </div>
 
         {/* Sidebar */}
-        <aside className="lg:sticky lg:top-8 lg:order-first lg:self-start">
+        <aside className="lg:sticky lg:top-[calc(var(--nav-offset)+2rem)] lg:transition-[top] lg:duration-300 lg:order-first lg:self-start">
           <div>
             {hotel.sections.some((section) => section.heading) && (
               <nav aria-label="In this review" className="mb-8 hidden lg:block">

@@ -6,6 +6,12 @@ export default function PWARegistration() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
+    // Development reuses file names, so an offline copy would show old styles.
+    if (process.env.NODE_ENV !== "production") {
+      navigator.serviceWorker.getRegistrations().then((all) => all.forEach((item) => item.unregister()));
+      return;
+    }
+
     const register = () => {
       navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
         // Installation remains optional; a registration failure must never

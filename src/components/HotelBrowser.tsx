@@ -41,7 +41,7 @@ function Browser({ hotels, regions, params }: { hotels: BrowserHotel[]; regions:
 
   return (
     <div>
-      <div className="bleed bleed-pad z-30 border-b border-line bg-paper py-4 lg:sticky lg:top-0">
+      <div className="bleed bleed-pad z-30 border-b border-line bg-paper py-4 lg:sticky lg:top-(--nav-offset) lg:transition-[top] lg:duration-300">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="-mx-4 max-w-[100vw] overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
             <div className="flex w-max gap-2" role="group" aria-label="Region">
