@@ -7,7 +7,7 @@ export const parisReviews = [
     excerpt: "Cheval Blanc Paris reviewed: 72 rooms above the Seine, a 30-metre pool, Plénitude, and why confirming the view matters more than climbing a category.",
     facts: ["Address: 8 Quai du Louvre, Paris 1er", "Rooms: 72, of which 46 are suites", "Pool: 30 metres, indoors", "Best for: A modern stay on the river"],
     standout: "Almost every room looks at the Seine. Make sure that yours is one of them, in writing.",
-    url: "https://www.chevalblanc.com/en/maison/paris/", published: true,
+    url: "https://www.chevalblanc.com/en/maison/paris/", bookingUrl: "https://www.booking.com/hotel/fr/cheval-blanc-paris.html", published: true,
     sources: [["Cheval Blanc Paris: official website", "https://www.chevalblanc.com/en/maison/paris/"], ["LVMH: the opening of Cheval Blanc Paris", "https://www.lvmh.com/news-documents/news/cheval-blanc-paris-unveils-new-contemporary-haven-in-the-french-capital/"], ["Forbes Travel Guide: Cheval Blanc Paris", "https://forbestravelguide.com/hotels/paris-france/cheval-blanc-paris"], ["Gault&Millau: Cheval Blanc Paris", "https://fr.gaultmillau.com/en/hotels/cheval-blanc-paris"]],
     text: `
 ## The short answer

@@ -7,7 +7,7 @@ export const mumbaiReviews = [
     excerpt: "The St. Regis Mumbai reviewed: high-floor rooms from about 45 square metres, butler service, the Palladium mall next door, and whether Lower Parel suits your trip.",
     facts: ["Address: 462 Senapati Bapat Marg, Lower Parel", "Rooms: 395, including residences", "Sizes: About 45 square metres to start", "Best for: Business, shopping and nights out"],
     standout: "The higher you sleep, the better it gets. Ask for a high floor facing the sea before you consider paying for a suite.",
-    url: "https://www.marriott.com/en-us/hotels/bomxr-the-st-regis-mumbai/overview/", published: true,
+    url: "https://www.marriott.com/en-us/hotels/bomxr-the-st-regis-mumbai/overview/", hotelsUrl: "https://www.hotels.com/ho415171/", published: true,
     sources: [["Marriott: The St. Regis Mumbai", "https://www.marriott.com/en-us/hotels/bomxr-the-st-regis-mumbai/overview/"], ["The St. Regis Mumbai: fact sheet", "https://marriott.com/marriottassets/marriott/BOMXR/PDF/BOMXR_The_St_Regis_Mumbai_Fact_Sheet.pdf"]],
     text: `
 ## The short answer
@@ -142,7 +142,7 @@ Reserve an ocean room, as high as possible, for two or three nights. Get up at s
     excerpt: "Abode Bombay reviewed: a boutique hotel in a 1910 building behind the Taj, which rooms have private bathrooms, what is not included and why travellers love it.",
     facts: ["Address: Lansdowne House, Colaba", "Rooms: About 20", "Building: 1910", "Best for: Independent travellers"],
     standout: "Some of the cheapest rooms share bathrooms. The website says so, and people still miss it. Check the category.",
-    url: "https://www.abodeboutiquehotels.com/", published: true,
+    url: "https://www.abodeboutiquehotels.com/", bookingUrl: "https://www.booking.com/hotel/in/regency-inn-pvt-ltd.html", published: true,
     sources: [["Abode: official website", "https://www.abodeboutiquehotels.com/"], ["MICHELIN Guide: Abode Bombay", "https://guide.michelin.com/en/hotels-stays/mumbai/abode-bombay-11313"], ["Outlook Traveller: Abode", "https://www.outlookindia.com/traveller/hotels/abodebudget-hotels-in-mumbai/"], ["Time Out: Abode Bombay", "https://www.timeout.com/mumbai/hotels/abode-bombay"]],
     text: `
 ## The short answer
@@ -209,7 +209,7 @@ Reserve a pool-view room for the first or last night of your trip. Have dinner a
     excerpt: "President, Mumbai reviewed: rooms from 26 square metres in Cuffe Parade, harbour or sea views, Thai Pavilion and Trattoria, and the case for the 17th-floor club.",
     facts: ["Address: 90 Cuffe Parade", "Rooms: Superior rooms of 26 square metres", "Times: Check-in 2pm, checkout noon", "Best for: Food lovers on a second visit"],
     standout: "Book a harbour or sea view on a high floor. In a compact room, what is outside the window counts as extra space.",
-    url: "https://www.seleqtionshotels.com/en-in/hotels/president-mumbai/",
+    url: "https://www.seleqtionshotels.com/en-in/hotels/president-mumbai/", hotelsUrl: "https://www.hotels.com/ho151698/",
     sources: [["President, Mumbai: official website", "https://www.seleqtionshotels.com/en-in/hotels/president-mumbai/"]],
     text: `
 ## The short answer

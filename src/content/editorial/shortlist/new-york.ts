@@ -35,7 +35,7 @@ It is not the best value for someone who will be out from eight until midnight, 
     excerpt: "The Fifth Avenue Hotel reviewed: how the 1907 Mansion differs from the glass Tower, which room sizes to expect, and what the butler and maxibar really include.",
     facts: ["Address: 250 Fifth Avenue, NoMad", "Rooms: 103 rooms and 45 suites", "Buildings: 1907 Mansion and 24-storey Tower", "Best for: Design with a sense of humour"],
     standout: "The Mansion and the Tower are run as two different stays. The word 'Mansion' in the room name is the one to look for.",
-    url: "https://www.thefifthavenuehotel.com/",
+    url: "https://www.thefifthavenuehotel.com/", hotelsUrl: "https://www.hotels.com/ho3088124960/",
     sources: [["The Fifth Avenue Hotel: home page", "https://www.thefifthavenuehotel.com/"]],
     text: `
 ## The short answer
@@ -121,7 +121,7 @@ It rewards guests who leave in the morning and come back late. That is not a cri
     excerpt: "Crosby Street Hotel reviewed: Kit Kemp's 86 rooms, the guests-only garden and honesty bar, the free Champagne hour, and how it compares with its SoHo rivals.",
     facts: ["Address: 79 Crosby Street, SoHo", "Rooms: 86, across 11 floors", "Included: Champagne and canapés, 5pm to 6pm", "Best for: Design lovers who like company"],
     standout: "The guests-only drawing room and sculpture garden are the reason to choose this over a prettier room elsewhere.",
-    url: "https://www.firmdalehotels.com/hotels/new-york/crosby-street-hotel/",
+    url: "https://www.firmdalehotels.com/hotels/new-york/crosby-street-hotel/", bookingUrl: "https://www.booking.com/hotel/us/crosby-street.html",
     sources: [["Crosby Street Hotel: official page", "https://www.firmdalehotels.com/hotels/new-york/crosby-street-hotel/"]],
     text: `
 ## The short answer

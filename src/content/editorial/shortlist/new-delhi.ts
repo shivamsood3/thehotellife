@@ -7,7 +7,7 @@ export const newDelhiReviews = [
     excerpt: "Taj Mahal, New Delhi reviewed: the renovated rooms on Mansingh Road, House of Ming, Machan and Rick's, which side to ask for, and why the location is so useful.",
     facts: ["Address: 1 Mansingh Road", "Rooms: 213, including suites and residences", "Renovation: Completed in stages by 2022", "Best for: First visits and people with meetings"],
     standout: "Ask for the side facing Lutyens' Delhi. In a city this flat and green, a high room gives you a view of the whole capital.",
-    url: "https://www.tajhotels.com/en-in/hotels/taj-mahal-new-delhi", published: true,
+    url: "https://www.tajhotels.com/en-in/hotels/taj-mahal-new-delhi", hotelsUrl: "https://www.hotels.com/ho198400/", published: true,
     sources: [["Taj Mahal, New Delhi: official website", "https://www.tajhotels.com/en-in/hotels/taj-mahal-new-delhi"], ["Taj Mahal, New Delhi: rooms and suites", "https://www.tajhotels.com/en-in/hotels/taj-mahal-new-delhi/rooms-and-suite"]],
     text: `
 ## The short answer
@@ -143,7 +143,7 @@ For your actual visit to Delhi, move to the centre. The hotel has given you 401 
     excerpt: "Roseate House New Delhi reviewed: 216 rooms in Aerocity, Kheer and DEL, the rooftop pool and Upstage cinema, and how it compares with the Andaz nearby.",
     facts: ["Address: Asset 10, Aerocity", "Rooms: 216, including 15 suites", "Distance: 4.5 km from the airport", "Best for: Polished layovers"],
     standout: "The rooftop infinity pool is the place to be on the evening before a flight. Aircraft drift past, and none of them is yours yet.",
-    url: "https://www.roseatehotels.com/newdelhi/roseatehouse/",
+    url: "https://www.roseatehotels.com/newdelhi/roseatehouse/", hotelsUrl: "https://www.hotels.com/ho509568/",
     sources: [["Roseate House: home page", "https://www.roseatehotels.com/newdelhi/roseatehouse/"], ["Roseate House: frequently asked questions", "https://www.roseatehotels.com/newdelhi/roseatehouse/faq/"], ["Roseate House: dining", "https://www.roseatehotels.com/newdelhi/roseatehouse/dine/"]],
     text: `
 ## The short answer

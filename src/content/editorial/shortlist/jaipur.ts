@@ -73,7 +73,7 @@ Take two nights, ask for a room with a veranda and pack something bright. In Jai
     excerpt: "Samode Haveli, Jaipur reviewed: 50 rooms in a mansion of some 200 years, the Sheesh Mahal suites, the painted dining hall and why this location is worth it.",
     facts: ["Address: Gangapole, inside the walled city", "Rooms: 50, over three sections", "Built: More than two centuries ago", "Best for: History, courtyards and bazaars"],
     standout: "The two Sheesh Mahal suites have original mirror work and frescoes. Even if you sleep elsewhere, ask to see one.",
-    url: "https://samode.com/haveli/",
+    url: "https://samode.com/haveli/", hotelsUrl: "https://www.hotels.com/ho449893/",
     sources: [["Samode: the haveli", "https://samode.com/haveli/"], ["Samode: our legacy", "https://samode.com/our-legacy/"], ["Mr & Mrs Smith: Samode Haveli", "https://mrandmrssmith.com/luxury-hotels/samode-haveli"]],
     text: `
 ## The short answer
@@ -105,7 +105,7 @@ Book two or three nights, then drive out to Samode Palace for one more. If anybo
     excerpt: "The Raj Palace, Jaipur reviewed: a 1727 mansion with museum suites, what the 70 rooms are really like, the best location for Amber, and who will find it too much.",
     facts: ["Address: Zorawar Singh Gate, Amer Road", "Built: 1727, for the rulers of Chomu", "Rooms: About 70, from 350 square feet", "Best for: Maximalists"],
     standout: "Ask for the tour of the museum and the grandest suites. It is the quickest way to understand what you have checked into.",
-    url: "https://www.rajpalace.com/",
+    url: "https://www.rajpalace.com/", hotelsUrl: "https://www.hotels.com/ho3286568512/",
     sources: [["The Raj Palace: home page", "https://www.rajpalace.com/"], ["The Raj Palace: frequently asked questions", "https://www.rajpalace.com/faq"], ["The Raj Palace: rooms", "https://www.rajpalace.com/rooms"]],
     text: `
 ## The short answer

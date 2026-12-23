@@ -168,7 +168,7 @@ Reserve a garden villa for the children or a sea-facing room for yourselves, com
     excerpt: "Taj Bekal Resort & Spa reviewed: 26 acres between the backwaters and Kappil Beach, villas with plunge pools, the spa, and the truth about getting there.",
     facts: ["Address: Kappil Beach, Bekal, Kasaragod, Kerala", "Rooms: About 75 rooms and villas", "Grounds: 26 acres", "Best for: Ayurveda, quiet and long marriages"],
     standout: "It lies on both the backwater and the beach. Most resorts in Kerala give you one and a photograph of the other.",
-    url: "https://www.tajhotels.com/en-in/hotels/taj-bekal-kerala", published: true,
+    url: "https://www.tajhotels.com/en-in/hotels/taj-bekal-kerala", hotelsUrl: "https://www.hotels.com/ho397813/", published: true,
     sources: [["Taj Bekal: official website", "https://www.tajhotels.com/en-in/hotels/taj-bekal-kerala"], ["Taj Holidays: Bekal", "https://www.tajhotels.com/en-in/taj-holidays/destinations/bekal-packages/"]],
     text: `
 ## The short answer

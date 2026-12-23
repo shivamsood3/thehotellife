@@ -137,7 +137,7 @@ Stay two nights, take a suite near the pool and let them cook for you. Then go o
     excerpt: "Daspan House, Jodhpur reviewed: 24 rooms in a restored residence, Old Loco bar and restaurant, and who should pick it over the old city's havelis.",
     facts: ["Address: Old Loco Road, Ratanada", "Rooms: 24", "Building: Around 100 years old", "Best for: Couples who like a good bar"],
     standout: "Old Loco is the social heart of the house. Have a drink there even if you are staying elsewhere.",
-    url: "https://www.daspanhouse.com/",
+    url: "https://www.daspanhouse.com/", bookingUrl: "https://www.booking.com/hotel/in/daspan-house.html",
     sources: [["Daspan House: home page", "https://www.daspanhouse.com/"], ["Daspan House: stay", "https://www.daspanhouse.com/stay"], ["Daspan House: experiences", "https://www.daspanhouse.com/experiences"]],
     text: `
 ## The short answer
@@ -235,7 +235,7 @@ I would book a pool-facing room for two nights in the middle of a long journey. 
     excerpt: "Pal Haveli, Jodhpur reviewed: 21 rooms in a family haveli beside Gulab Sagar, dinner at Indique, and what to expect from noise, stairs and arriving by car.",
     facts: ["Address: Gulab Sagar, near the clock tower", "Rooms: 21 rooms and suites", "Rooftop: Indique restaurant", "Best for: Being in the middle of old Jodhpur"],
     standout: "Book a table at Indique for sunset on the day you arrive. The fort, the lake and the clock tower are all in view.",
-    url: "https://www.palhaveli.com/",
+    url: "https://www.palhaveli.com/", bookingUrl: "https://www.booking.com/hotel/in/pal-haveli-jodhpur.html",
     sources: [["Pal Haveli: home page", "https://www.palhaveli.com/"], ["Pal Haveli: Indique restaurant", "https://www.palhaveli.com/indiquerestaurant"], ["Audley Travel: Pal Haveli", "https://www.audleytravel.com/india/accommodation/pal-haveli"]],
     text: `
 ## The short answer

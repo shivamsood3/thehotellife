@@ -40,7 +40,7 @@ Take a ground-floor room by a lagoon, or a pool suite if the year has been kind 
     excerpt: "Cabo Serai, Goa reviewed: eight cottages and three tents on 15 wooded acres at Cabo de Rama, the bird walks, the steep path and who will love the isolation.",
     facts: ["Address: Cabo de Rama, South Goa", "Rooms: Eight cottages and three tents", "Grounds: 15 acres of native trees", "Best for: Nature, silence and couples"],
     standout: "Every cottage has a deck facing the sea through the treetops. That deck is where you will spend your holiday.",
-    url: "https://www.caboserai.com/",
+    url: "https://www.caboserai.com/", bookingUrl: "https://www.booking.com/hotel/in/cabo-serai.html",
     sources: [["Cabo Serai: home page", "https://www.caboserai.com/"], ["Cabo Serai: stay", "https://www.caboserai.com/stay"], ["Cabo Serai: our story", "https://www.caboserai.com/our-story"]],
     text: `
 ## The short answer
@@ -74,7 +74,7 @@ Go for three nights or more, in a cottage, with somebody you like. Do the bird w
     excerpt: "Alila Diwa Goa reviewed: the main resort or the Diwa Club, the infinity pool over the rice fields, Spice Studio, and how close you are to Gonsua Beach.",
     facts: ["Address: Adao Waddo, Majorda, South Goa", "Rooms: Diwa Club rooms from 66 square metres", "Beach: Gonsua, a short walk or shuttle away", "Best for: Couples and calm families"],
     standout: "The Diwa Club is a hotel within the hotel, with larger rooms and its own pool. Compare the two prices before you book either.",
-    url: "https://www.hyatt.com/alila-hotels-and-resorts/en-US/goial-alila-diwa-goa", published: true,
+    url: "https://www.hyatt.com/alila-hotels-and-resorts/en-US/goial-alila-diwa-goa", hotelsUrl: "https://www.hotels.com/ho344023/", published: true,
     sources: [["Hyatt: Alila Diwa Goa", "https://www.hyatt.com/en-US/hotel/india/alila-diwa-goa/goial"], ["Hyatt: Alila Diwa Goa dining", "https://www.hyatt.com/en-US/hotel/india/alila-diwa-goa/goial/Dining"]],
     text: `
 ## The short answer
@@ -107,7 +107,7 @@ Choose the Diwa Club for a couple's break, or a field-facing room for a family. 
     excerpt: "ITC Grand Goa reviewed: 246 rooms in 45 acres on Arossim Beach, the lagoon pool, Kaya Kalp spa, which rooms to request and how it handles weddings.",
     facts: ["Address: Arossim Beach, Cansaulim, South Goa", "Rooms: 246", "Grounds: 45 acres", "Best for: Families who want beach and facilities"],
     standout: "The spa covers 36,000 square feet with 16 suites. On a rainy day in Goa, that is the best address in the state.",
-    url: "https://www.itchotels.com/in/en/itcgrandgoa-goa", published: true,
+    url: "https://www.itchotels.com/in/en/itcgrandgoa-goa", hotelsUrl: "https://www.hotels.com/ho986079936/", published: true,
     sources: [["ITC Grand Goa: official website", "https://www.itchotels.com/in/en/itcgrandgoa-goa"], ["Hospitality Net: ITC Grand Goa Resort & Spa", "https://www.hospitalitynet.org/announcement/41002010/itc-grand-goa-resort-and-spa.html"]],
     text: `
 ## The short answer

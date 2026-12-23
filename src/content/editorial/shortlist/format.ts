@@ -41,6 +41,8 @@ export interface ShortlistReview {
   published?: true;
   chain?: Hotel["chain"];
   hotelsUrl?: string;
+  /** Used only when the hotel has no Hotels.com page. */
+  bookingUrl?: string;
   /** "## Heading" lines, each followed by one paragraph per line. */
   text: string;
 }
@@ -83,6 +85,7 @@ export const shortlistReview = (entry: ShortlistReview): Hotel => {
     chain: entry.chain,
     chainUrl: entry.chain && entry.url,
     hotelsUrl: entry.hotelsUrl,
+    bookingUrl: entry.bookingUrl,
     quickFacts: entry.facts.map((fact) => {
       const at = fact.indexOf(": ");
       return { label: fact.slice(0, at), value: fact.slice(at + 2) };
