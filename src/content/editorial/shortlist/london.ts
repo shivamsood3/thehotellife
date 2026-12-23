@@ -124,7 +124,7 @@ Travellers who measure hotels by their facilities will find longer lists elsewhe
     excerpt: "The Londoner reviewed: 350 rooms on Leicester Square, sizes from 24 square metres, the guest-only Residence, two cinemas and how to sleep well above the crowds.",
     facts: ["Address: 38 Leicester Square, WC2H", "Rooms: 350, from 24 square metres", "For guests: The Residence lounges", "Best for: Theatre weekends"],
     standout: "The Residence, three lounges for hotel guests only, is what makes a hotel on Leicester Square bearable at six in the evening.",
-    url: "https://www.thelondoner.com/",
+    url: "https://www.thelondoner.com/", hotelsUrl: "https://www.hotels.com/ho1468658720/",
     sources: [["The Londoner: home page", "https://www.thelondoner.com/"]],
     text: `
 ## The short answer

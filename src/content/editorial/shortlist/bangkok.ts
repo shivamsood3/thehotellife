@@ -7,7 +7,7 @@ export const bangkokReviews = [
     excerpt: "Four Seasons Hotel Bangkok at Chao Phraya River reviewed: the courtyards, river-view rooms, BKK Social Club, Yu Ting Yuan and how it differs from Capella next door.",
     facts: ["Address: 300/1 Charoen Krung Road", "Rooms: 299, including 17 suites", "Opened: December 2020", "Best for: Food, art and the river"],
     standout: "The public spaces are the best in modern Bangkok. Do not spend the whole budget on the bedroom.",
-    url: "https://www.fourseasons.com/bangkok/", published: true,
+    url: "https://www.fourseasons.com/bangkok/", hotelsUrl: "https://www.hotels.com/ho1168242624/", published: true,
     sources: [["Four Seasons Bangkok: hotel facts", "https://press.fourseasons.com/bangkok/hotel-facts"], ["MICHELIN Guide: Four Seasons Bangkok", "https://guide.michelin.com/us/en/hotels-stays/bangkok/four-seasons-bangkok-13358"]],
     text: `
 ## The short answer
@@ -39,7 +39,7 @@ If you leave saying that it was peaceful, you probably went on a Monday. If you 
     excerpt: "The Siam in Bangkok reviewed: Bill Bensley's suites and pool villas in Dusit, the river boat, the spa and boxing ring, and why the distance is the point.",
     facts: ["Address: Thanon Khao, Dusit", "Size: Fewer than 40 suites and villas", "Suites: From about 80 square metres", "Best for: A second visit, or a honeymoon"],
     standout: "A boat, not a taxi, is the right way to arrive. Ask the hotel about the shuttle timetable before you land.",
-    url: "https://www.thesiamhotel.com/",
+    url: "https://www.thesiamhotel.com/", hotelsUrl: "https://www.hotels.com/ho394997/",
     sources: [["The Siam: home page", "https://www.thesiamhotel.com/"], ["The Siam: dining", "https://www.thesiamhotel.com/dining/"], ["South China Morning Post: The Siam", "https://www.scmp.com/magazines/post-magazine/article/1034799/hot-spots-siam-bangkok"]],
     text: `
 ## The short answer
@@ -72,7 +72,7 @@ Stay for three nights and plan very little. See the palace early, by boat. Have 
     excerpt: "The Sukhothai Bangkok reviewed: the 1991 design that still looks fresh, the Club Wing, Celadon and La Scala, and why it is the calmest address on Sathorn Road.",
     facts: ["Address: 13/3 South Sathorn Road", "Rooms: 210", "Pool: 25 metres, outdoors", "Best for: Calm in the business district"],
     standout: "The walk from the gate to the lobby, past still water and brick towers, is the best arrival in central Bangkok.",
-    url: "https://bangkok.sukhothai.com/en/",
+    url: "https://bangkok.sukhothai.com/en/", hotelsUrl: "https://www.hotels.com/ho127957/",
     sources: [["The Sukhothai Bangkok: home page", "https://bangkok.sukhothai.com/en/"], ["The Sukhothai Bangkok: dining", "https://bangkok.sukhothai.com/en/dining/"], ["MICHELIN Guide: The Sukhothai Bangkok", "https://guide.michelin.com/en/hotels-stays/bangkok/the-sukhothai-bangkok-281"]],
     text: `
 ## The short answer
@@ -104,7 +104,7 @@ Take a Club room if you can, a garden room if not. Have dinner at Celadon on the
     excerpt: "Rosewood Bangkok reviewed: the wai-shaped tower, rooms from about 42 square metres, houses with plunge pools, Lennon's vinyl bar and what you give up by leaving the river.",
     facts: ["Address: 1041/38 Ploenchit Road", "Rooms: 159, including suites and houses", "Pool: 20 metres, salt water", "Best for: Shopping, dining and short stays"],
     standout: "The Skytrain is a few steps away. In Bangkok that is worth more than any car the hotel could send.",
-    url: "https://www.rosewoodhotels.com/en/bangkok",
+    url: "https://www.rosewoodhotels.com/en/bangkok", hotelsUrl: "https://www.hotels.com/ho940392192/",
     sources: [["Rosewood Bangkok: home page", "https://www.rosewoodhotels.com/en/bangkok"], ["Rosewood Bangkok: frequently asked questions", "https://www.rosewoodhotels.com/en/bangkok/faq"], ["Business Traveller: Rosewood Bangkok opens", "https://www.businesstraveller.com/business-travel/2019/03/12/rosewood-bangkok-given-march-31-opening-date/"]],
     text: `
 ## The short answer
@@ -201,7 +201,7 @@ Take an ordinary room on a high floor, book Ojo for sunset and Mott 32 for the d
     excerpt: "137 Pillars Suites & Residences Bangkok reviewed: suites from 70 square metres, the rooftop pool reserved for suite guests, Nimitr and the quiet of Sukhumvit Soi 39.",
     facts: ["Address: 59/1 Soi Sukhumvit 39", "Suites: 34, from 70 square metres", "Pools: A suite-only rooftop pool and one on level 27", "Best for: Stays of four nights or more"],
     standout: "The word to look for is 'Suite'. It is what gets you to the rooftop pool.",
-    url: "https://137pillarshotels.com/en/bangkok/", published: true,
+    url: "https://137pillarshotels.com/en/bangkok/", hotelsUrl: "https://www.hotels.com/ho617799/", published: true,
     sources: [["137 Pillars Bangkok: official website", "https://137pillarshotels.com/en/bangkok/"], ["Forbes Travel Guide: 137 Pillars Suites & Residences Bangkok", "https://forbestravelguide.com/hotels/bangkok-thailand/137-pillars-suites-residences-bangkok"], ["MICHELIN Guide: 137 Pillars Suites & Residences Bangkok", "https://guide.michelin.com/en/hotels-stays/bangkok/137-pillars-suites-residences-bangkok-9162"]],
     text: `
 ## The short answer

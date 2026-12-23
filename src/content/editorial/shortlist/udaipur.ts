@@ -7,7 +7,7 @@ export const udaipurReviews = [
     excerpt: "RAAS Devigarh reviewed: 39 white-marble suites in an 18th-century palace above Delwara, how garden, palace and Aravalli suites differ, and why to stay two nights.",
     facts: ["Address: Delwara, about 45 minutes from Udaipur airport", "Rooms: 39 suites", "Sizes: 500 to 810 square feet", "Best for: A quiet second act after the lake"],
     standout: "The palace gives you history on the outside and calm within. Pick an Aravalli-facing suite if you can.",
-    url: "https://www.raashotels.com/devigarh/",
+    url: "https://www.raashotels.com/devigarh/", hotelsUrl: "https://www.hotels.com/ho386555/",
     sources: [["RAAS Devigarh: home page", "https://www.raashotels.com/devigarh/"], ["RAAS Devigarh: dining", "https://www.raashotels.com/devigarh/dining/"], ["RAAS Devigarh: wellness", "https://www.raashotels.com/devigarh/wellness/"]],
     text: `
 ## The short answer
@@ -40,7 +40,7 @@ Book an Aravalli suite for two nights, walk to the temples before breakfast and 
     excerpt: "Raffles Udaipur reviewed: 21 acres on Udaisagar Lake, rooms on the island and the shore, ten places to eat and drink, and why it is not a base for the old city.",
     facts: ["Address: Udaisagar Lake, 20 minutes from the airport", "Rooms: 137", "Setting: A 21-acre private island, by boat", "Best for: Staying put in style"],
     standout: "This is Udaisagar, not Pichola. Once you have accepted that, it is one of the best resorts in Rajasthan.",
-    url: "https://www.raffles.com/udaipur/",
+    url: "https://www.raffles.com/udaipur/", hotelsUrl: "https://www.hotels.com/ho2142869056/",
     sources: [["Raffles Udaipur: home page", "https://www.raffles.com/udaipur/"], ["Raffles Udaipur: about the hotel", "https://www.raffles.com/udaipur/about/"], ["Raffles Udaipur: dining", "https://www.raffles.com/udaipur/dining/"]],
     text: `
 ## The short answer
@@ -104,7 +104,7 @@ Stay two nights in a palace suite if you can, take the first table on the terrac
     excerpt: "Trident Udaipur reviewed: big gardens near Lake Pichola, connecting family space, the heated pool, and why it may be the best-value stay in the city.",
     facts: ["Address: Haridasji Ki Magri, by Lake Pichola", "Rooms: 137 rooms and four suites", "Grounds: 43 acres", "Best for: Families and long weekends"],
     standout: "For the price of one lake-view room at a palace, a family can often stay here for several nights. Check your dates.",
-    url: "https://www.tridenthotels.com/hotels-in-udaipur/", published: true,
+    url: "https://www.tridenthotels.com/hotels-in-udaipur/", hotelsUrl: "https://www.hotels.com/ho185970/", published: true,
     sources: [["Trident Udaipur: official website", "https://www.tridenthotels.com/hotels-in-udaipur/"], ["Audley Travel: Trident, Udaipur", "https://www.audleytravel.com/india/accommodation/trident"]],
     text: `
 ## The short answer
@@ -137,7 +137,7 @@ Book a pool-view room for three or four nights. Then go and have one drink in a 
     excerpt: "Bujera Fort near Udaipur reviewed: a new-built fort with an old soul, cloister rooms, the cottage with its plunge pool, no televisions and an excellent garden.",
     facts: ["Address: Bujera village, outside Udaipur", "Rooms: About 14 rooms and suites", "Television: One, in the library", "Best for: Readers, gardeners and small groups"],
     standout: "It feels like a private house because it was designed as one. Choose it for the company of a garden and a library.",
-    url: "https://www.bujerafort.com/",
+    url: "https://www.bujerafort.com/", hotelsUrl: "https://www.hotels.com/ho1565009408/",
     sources: [["Bujera Fort: home page", "https://www.bujerafort.com/"], ["Bujera Fort: accommodation", "https://www.bujerafort.com/accommodation.html"], ["Audley Travel: Bujera Fort", "https://www.audleytravel.com/india/accommodation/bujera-fort"]],
     text: `
 ## The short answer
@@ -204,7 +204,7 @@ Come between September and February, with people you like. Take a hill-facing ro
     excerpt: "The LaLiT Laxmi Vilas Palace Udaipur reviewed: a hilltop heritage hotel by Fateh Sagar, how to choose the right wing, and what you gain by skipping Pichola.",
     facts: ["Address: Opposite Fateh Sagar Lake", "Built: 1911, as a royal guest house", "View: Fateh Sagar and the hills", "Best for: Palace character at a gentler price"],
     standout: "The original palace wing has the character. Ask for it by name, and ask for the lake side.",
-    url: "https://www.thelalit.com/the-lalit-udaipur/",
+    url: "https://www.thelalit.com/the-lalit-udaipur/", hotelsUrl: "https://www.hotels.com/ho184719/",
     sources: [["The LaLiT Laxmi Vilas Palace Udaipur: home page", "https://www.thelalit.com/the-lalit-udaipur/"], ["The LaLiT Udaipur: suites and rooms", "https://www.thelalit.com/the-lalit-udaipur/suites-and-rooms"], ["The LaLiT Udaipur: location", "https://www.thelalit.com/the-lalit-udaipur/location"]],
     text: `
 ## The short answer

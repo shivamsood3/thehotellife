@@ -9,7 +9,7 @@ export const indiaCelebrationReviews = [
     excerpt: "The Leela Palace Udaipur reviewed: lake-view rooms, arrival by boat, the Royal Suite and spa, plus what couples planning a wedding should ask about space.",
     facts: ["Address: Lake Pichola, Udaipur", "Arrival: By boat from the hotel's jetty", "Suites: Duplex with plunge pool, 1,270 square feet", "Best for: Honeymoons and lake views"],
     standout: "From here you look at the City Palace and the Lake Palace together. Neither of them can offer you that.",
-    url: "https://www.theleela.com/the-leela-palace-udaipur",
+    url: "https://www.theleela.com/the-leela-palace-udaipur", hotelsUrl: "https://www.hotels.com/ho332613/",
     sources: [["The Leela Palace Udaipur: home page", "https://www.theleela.com/the-leela-palace-udaipur"], ["The Leela Palace Udaipur: frequently asked questions", "https://www.theleela.com/the-leela-palace-udaipur/faqs"]],
     text: `
 ## The short answer
@@ -72,7 +72,7 @@ There are more restful hotels in India, and there are certainly cheaper ones. I 
     excerpt: "Alila Fort Bishangarh reviewed: what it is like to stay in a 236-year-old fort, how the rooms differ, Amarsar and Nazaara, and practical advice for weddings.",
     facts: ["Location: Near Shahpura, off the Jaipur to Delhi road", "Building: A fort of about 236 years", "Dining: Amarsar and Nazaara", "Best for: A two-night pause between cities"],
     standout: "The fort's walls were built for muskets, so windows are small in places. Ask about light as well as size.",
-    url: "https://www.hyatt.com/alila-hotels-and-resorts/en-US/jaial-alila-fort-bishangarh", published: true,
+    url: "https://www.hyatt.com/alila-hotels-and-resorts/en-US/jaial-alila-fort-bishangarh", hotelsUrl: "https://www.hotels.com/ho670335/", published: true,
     sources: [["Hyatt: Alila Fort Bishangarh", "https://www.hyatt.com/en-US/hotel/india/alila-fort-bishangarh/jaial"], ["MICHELIN Guide: Alila Fort Bishangarh", "https://guide.michelin.com/en/hotels-stays/jaipur/alila-fort-bishangarh-jaipur-12356"]],
     text: `
 ## The short answer
@@ -135,7 +135,7 @@ Then go home and be insufferable about it. Everyone who has stayed here is.`,
     excerpt: "Taj Exotica Resort & Spa, Goa reviewed: the Benaulim beachfront, villas with garden or plunge pool, the nine-hole golf course and how it handles weddings.",
     facts: ["Address: Calwaddo, Benaulim, South Goa", "Rooms: About 140, including villas", "Grounds: 56 acres", "Best for: Families and calm beach days"],
     standout: "A ground-floor villa lets children walk from bed to garden to pool. It is a better use of money than a higher sea view.",
-    url: "https://www.tajhotels.com/en-in/hotels/taj-exotica-goa", published: true,
+    url: "https://www.tajhotels.com/en-in/hotels/taj-exotica-goa", hotelsUrl: "https://www.hotels.com/ho239602/", published: true,
     sources: [["Taj Exotica Goa: official website", "https://www.tajhotels.com/en-in/taj/taj-exotica-goa/amp/"], ["MICHELIN Guide: Taj Exotica Resort & Spa, Goa", "https://guide.michelin.com/th/en/hotels-stays/goa/taj-exotica-resort-spa-goa-8844"]],
     text: `
 ## The short answer

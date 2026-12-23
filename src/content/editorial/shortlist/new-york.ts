@@ -63,7 +63,7 @@ The one unhappy outcome is booking a small Tower room while picturing the palazz
     excerpt: "The Mark reviewed: room sizes from 400 square feet, park glimpses, Jean-Georges until late, and why the address matters more than the celebrity guest list.",
     facts: ["Address: Madison Avenue at East 77th Street", "Rooms: From about 400 square feet", "Dining: Jean-Georges and Caviar Kaspia", "Best for: Museums and Central Park"],
     standout: "A 400-square-foot starting point is generous for Manhattan. Spend on size before you spend on a partial glimpse of the park.",
-    url: "https://www.themarkhotel.com/",
+    url: "https://www.themarkhotel.com/", hotelsUrl: "https://www.hotels.com/ho117020/",
     sources: [["The Mark: home page", "https://www.themarkhotel.com/"]],
     text: `
 ## The short answer
@@ -92,7 +92,7 @@ It costs a great deal. It also removes most of the friction from a certain kind 
     excerpt: "The Mercer reviewed: loft rooms on Prince Street or over a quiet courtyard, the gym that is not in the building, and what a small independent hotel does well.",
     facts: ["Address: Mercer and Prince Streets, SoHo", "Rooms: 73", "Included: Minibar snacks and soft drinks", "Best for: A second or third New York trip"],
     standout: "The smallest courtyard room may give the best night's sleep in the building. The big windows on the street give the best mornings.",
-    url: "https://mercerhotel.com/",
+    url: "https://mercerhotel.com/", hotelsUrl: "https://www.hotels.com/ho538644/",
     sources: [["The Mercer: home page", "https://mercerhotel.com/"]],
     text: `
 ## The short answer
@@ -150,7 +150,7 @@ Book it for a couple or a pair of friends who like colour and conversation. Ask 
     excerpt: "The Beekman reviewed: the nine-storey 1883 atrium, Tom Colicchio and Daniel Boulud downstairs, suite sizes, and what the Financial District is like after six.",
     facts: ["Address: 123 Nassau Street, Lower Manhattan", "Building: 1883, nine-storey atrium", "Dining: Temple Court and Le Gratin", "Best for: Architecture and lower Manhattan"],
     standout: "The atrium is free to admire with a drink in the Bar Room. Book the bedroom on its own merits.",
-    url: "https://www.thebeekman.com/",
+    url: "https://www.thebeekman.com/", hotelsUrl: "https://www.hotels.com/ho387499936/",
     sources: [["The Beekman: home page", "https://www.thebeekman.com/"]],
     text: `
 ## The short answer

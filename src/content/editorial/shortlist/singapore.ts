@@ -7,7 +7,7 @@ export const singaporeReviews = [
     excerpt: "Capella Singapore reviewed: when Sentosa makes sense, the choice between a room and a villa with its own pool, and why the 1880s bungalows matter.",
     facts: ["Address: 1 The Knolls, Sentosa Island", "Grounds: 30 acres", "Villas: 38, with plunge pools", "Best for: Resort days at the end of a long trip"],
     standout: "A one-bedroom villa with a plunge pool turns a city stopover into a holiday. It is the reason to come this far.",
-    url: "https://capellahotels.com/en/capella-singapore", published: true,
+    url: "https://capellahotels.com/en/capella-singapore", hotelsUrl: "https://www.hotels.com/ho309000/", published: true,
     sources: [["Capella Singapore: before your stay", "https://www.capellahotels.com/en/capella-singapore/be-in-the-know-before-your-stay"], ["MICHELIN Guide: Capella Singapore", "https://guide.michelin.com/en/hotels-stays/singapore/capella-singapore-3821"]],
     text: `
 ## The short answer
@@ -98,7 +98,7 @@ Choose the room carefully, eat at Po, have a drink under the pulleys and spend a
     excerpt: "The Singapore EDITION reviewed: 204 rooms on Cuscaden Road, the 43-metre rooftop pool, FYSH by Josh Niland, Punch Room and who should pick another hotel.",
     facts: ["Address: 38 Cuscaden Road", "Rooms: 204, from 38 square metres", "Pool: 43 metres, on the roof", "Best for: Shopping, bars and grown-up weekends"],
     standout: "A 43-metre rooftop pool is a serious thing to have near Orchard Road. Go at seven in the morning and you may have it to yourself.",
-    url: "https://www.marriott.com/en-us/hotels/sineb-the-singapore-edition/", published: true,
+    url: "https://www.marriott.com/en-us/hotels/sineb-the-singapore-edition/", hotelsUrl: "https://www.hotels.com/ho3154051392/", published: true,
     sources: [["Marriott: The Singapore EDITION", "https://www.marriott.com/en-us/hotels/sineb-the-singapore-edition/"], ["Marriott News Center: EDITION opens in Singapore", "https://news.marriott.com/news/2023/11/09/edition-redefines-luxury-with-its-first-southeast-asia-hotel-in-singapore"]],
     text: `
 ## The short answer
@@ -161,7 +161,7 @@ Book a bay room for up to three nights, or a sea room for longer. Have dim sum o
     excerpt: "PARKROYAL COLLECTION Pickering reviewed: 15,000 square metres of greenery, the level-five pool, compact rooms and why the Chinatown location is half the appeal.",
     facts: ["Address: 3 Upper Pickering Street", "Greenery: 15,000 square metres", "Rooms: From about 28 square metres", "Best for: Architecture on a sensible budget"],
     standout: "The birdcage cabanas over the pool terrace are the photograph everyone takes. The planted corridors are the detail to notice.",
-    url: "https://www.panpacific.com/en/hotels-and-resorts/pr-collection-pickering.html",
+    url: "https://www.panpacific.com/en/hotels-and-resorts/pr-collection-pickering.html", hotelsUrl: "https://www.hotels.com/ho421327/",
     sources: [["PARKROYAL COLLECTION Pickering: home page", "https://www.panpacific.com/en/hotels-and-resorts/pr-collection-pickering.html"], ["PARKROYAL COLLECTION Pickering: rooms", "https://www.panpacific.com/en/hotels-and-resorts/pr-collection-pickering/rooms.html"], ["PARKROYAL COLLECTION Pickering: facilities", "https://www.panpacific.com/en/hotels-and-resorts/pr-collection-pickering/facilities.html"]],
     text: `
 ## The short answer
@@ -193,7 +193,7 @@ Take a room with a garden view on a high floor. Swim early, have lunch across th
     excerpt: "Artyzen Singapore reviewed: 142 rooms with balconies near Orchard Road, the 25-metre cantilevered rooftop pool, and how it compares with the EDITION nearby.",
     facts: ["Address: 9 Cuscaden Road", "Rooms: 142, with balconies", "Pool: 25 metres, on the roof", "Best for: Space and greenery near Orchard Road"],
     standout: "A private balcony is rare in this part of the city. Here it comes as standard, and it changes the feel of a stay.",
-    url: "https://www.artyzen.com/en/hotels/artyzen-singapore",
+    url: "https://www.artyzen.com/en/hotels/artyzen-singapore", hotelsUrl: "https://www.hotels.com/ho2956928864/",
     sources: [["Artyzen Singapore: home page", "https://www.artyzen.com/en/hotels/artyzen-singapore"], ["Artyzen Singapore: rooms", "https://www.artyzen.com/en/hotels/artyzen-singapore/rooms/"], ["Artyzen Singapore: dining", "https://www.artyzen.com/en/hotels/artyzen-singapore/dining/"]],
     text: `
 ## The short answer
@@ -225,7 +225,7 @@ Ask for the green side and a high floor. Have coffee on the balcony at seven, be
     excerpt: "The Barracks Hotel Sentosa reviewed: 39-square-metre heritage rooms, suites up to 118, the 30-metre pool and how it compares with staying in the city.",
     facts: ["Address: 2 Gunner Lane, Sentosa", "Rooms: 39 square metres; suites 79 to 118", "Pool: 30-metre lap pool", "Best for: Heritage with Sentosa at the door"],
     standout: "Guests can also use the pool and gym at the neighbouring Oasia Resort, which makes a small hotel feel much larger.",
-    url: "https://www.thebarrackshotel.com.sg/",
+    url: "https://www.thebarrackshotel.com.sg/", hotelsUrl: "https://www.hotels.com/ho1180714464/",
     sources: [["The Barracks Hotel Sentosa: home page", "https://www.thebarrackshotel.com.sg/"], ["The Barracks Hotel Sentosa: rooms", "https://www.thebarrackshotel.com.sg/en/rooms"], ["The Barracks Hotel Sentosa: location", "https://www.thebarrackshotel.com.sg/en/location"]],
     text: `
 ## The short answer

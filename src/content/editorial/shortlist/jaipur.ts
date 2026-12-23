@@ -7,7 +7,7 @@ export const jaipurReviews = [
     excerpt: "Raffles Jaipur reviewed: 50 rooms with balconies in Kukas, two MICHELIN Keys, the rooftop pool and Amber on the doorstep, plus the drawbacks of being 20 km out.",
     facts: ["Address: Kukas, north of Amber", "Rooms: 50, all with a balcony or terrace", "Recognition: Two MICHELIN Keys, 2026", "Best for: Couples who want indulgence"],
     standout: "At Amber Fort's opening time you can be first through the gate and back in the pool before the coaches arrive.",
-    url: "https://www.raffles.com/jaipur/",
+    url: "https://www.raffles.com/jaipur/", hotelsUrl: "https://www.hotels.com/ho3364839840/",
     sources: [["Raffles Jaipur: home page", "https://www.raffles.com/jaipur/"]],
     text: `
 ## The short answer
@@ -41,7 +41,7 @@ Take a terrace room facing the hills for two nights, with one early start for Am
     excerpt: "Rajmahal Palace RAAS, Jaipur reviewed: 14 rooms and apartments in a 1729 royal residence, the famous wallpapers, the pool, and why to ask about each room.",
     facts: ["Address: Sardar Patel Marg, C-Scheme", "Built: 1729", "Rooms: About 14 rooms, suites and apartments", "Best for: Glamour in the middle of the city"],
     standout: "The rooms were named after people who stayed in them. Ask who slept in yours. It is usually a good story.",
-    url: "https://www.raashotels.com/rajmahal-palace/",
+    url: "https://www.raashotels.com/rajmahal-palace/", hotelsUrl: "https://www.hotels.com/ho528831/",
     sources: [["Rajmahal Palace RAAS: home page", "https://www.raashotels.com/rajmahal-palace/"], ["Rajmahal Palace RAAS: dining", "https://www.raashotels.com/rajmahal-palace/dining/"], ["Rajmahal Palace RAAS: experiences", "https://www.raashotels.com/rajmahal-palace/experiences/"]],
     text: `
 ## The short answer

@@ -7,7 +7,7 @@ export const jodhpurReviews = [
     excerpt: "RAAS Jodhpur reviewed: Mehrangarh views, garden rooms or heritage suites, dinner at Darikhana, and what to know about arriving through the old city.",
     facts: ["Address: Tunwar ji ka Jhalra, Makrana Mohalla", "Rooms: About 40", "Sizes: From 481 square feet", "Best for: Mehrangarh and the walled city"],
     standout: "Ask for a fort view by name. It is the difference between a very good hotel and one that you will talk about for years.",
-    url: "https://www.raashotels.com/jodhpur/",
+    url: "https://www.raashotels.com/jodhpur/", hotelsUrl: "https://www.hotels.com/ho489350/",
     sources: [["RAAS Jodhpur: home page", "https://www.raashotels.com/jodhpur/"], ["RAAS Jodhpur: dining", "https://www.raashotels.com/jodhpur/dining/"], ["RAAS Jodhpur: experiences", "https://www.raashotels.com/jodhpur/experiences/"]],
     text: `
 ## The short answer
@@ -39,7 +39,7 @@ Take a fort-view room for two nights, three if you can. Have dinner upstairs at 
     excerpt: "Mihir Garh reviewed: nine suites of 1,700 square feet in the desert near Rohet, plunge pool or rooftop jacuzzi, riding, village visits and how many nights to stay.",
     facts: ["Address: Khandi village, near Rohet", "Rooms: Nine suites", "Sizes: More than 1,700 square feet", "Best for: Riders, honeymoons and doing nothing"],
     standout: "Ground-floor suites have plunge pools and courtyards. Upper ones have terraces with jacuzzis. Decide which you will use.",
-    url: "https://www.houseofrohet.com/mihir-garh.html",
+    url: "https://www.houseofrohet.com/mihir-garh.html", hotelsUrl: "https://www.hotels.com/ho566256/",
     sources: [["House of Rohet: Mihir Garh", "https://www.houseofrohet.com/mihir-garh.html"]],
     text: `
 ## The short answer
@@ -105,7 +105,7 @@ Choose the room with care, spend an afternoon by the pool and hire the oldest ca
     excerpt: "The Rohet House, Jodhpur reviewed: a family home of eight rooms and suites, the Krishna frescoes, the pool and garden, and why it suits friends travelling together.",
     facts: ["Address: PWD Colony, Jodhpur", "Rooms: Two rooms and six suites", "Origins: A family home since 1969", "Best for: Small groups and slow mornings"],
     standout: "Take the whole house if you can fill it. Eight bedrooms, a pool and a garden make an ideal family reunion.",
-    url: "https://www.houseofrohet.com/rohet-house.html",
+    url: "https://www.houseofrohet.com/rohet-house.html", hotelsUrl: "https://www.hotels.com/ho1549557760/",
     sources: [["House of Rohet: The Rohet House", "https://www.houseofrohet.com/rohet-house.html"]],
     text: `
 ## The short answer
@@ -169,7 +169,7 @@ Two nights here would suit most people. Take a courtyard room away from the bar,
     excerpt: "Ratan Vilas, Jodhpur reviewed: courtyard rooms and suites in a 1920 family villa, the pool and lawns, easy access and honest value away from the old city.",
     facts: ["Address: Loco Shed Road, Ratanada", "Built: 1920", "Distances: Airport 4 km, station 2.5 km", "Best for: Quiet heritage at a fair price"],
     standout: "The courtyard rooms are the ones to book. They have the shade, the silence and the best of the old stone.",
-    url: "https://www.ratanvilas.com/",
+    url: "https://www.ratanvilas.com/", hotelsUrl: "https://www.hotels.com/ho1149138848/",
     sources: [["Ratan Vilas: home page", "https://www.ratanvilas.com/"], ["Ratan Vilas: frequently asked questions", "https://www.ratanvilas.com/faqs/"], ["Ratan Vilas: our story", "https://www.ratanvilas.com/our-story/"]],
     text: `
 ## The short answer

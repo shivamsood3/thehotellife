@@ -66,7 +66,7 @@ Until everything is confirmed open, book flexibly and ask direct questions. If y
     excerpt: "Four Seasons Hotel Hong Kong reviewed: four pools, Caprice and Lung King Heen, rooms from about 45 square metres, and why arriving here is so painless.",
     facts: ["Address: 8 Finance Street, Central", "Rooms: 399, including 54 suites", "Pools: Four, on the sixth floor", "Best for: Short trips where time matters"],
     standout: "The Airport Express stops underneath the complex. On a two-night trip, that is worth more than a prettier lobby.",
-    url: "https://www.fourseasons.com/hongkong/", published: true,
+    url: "https://www.fourseasons.com/hongkong/", hotelsUrl: "https://www.hotels.com/ho232125/", published: true,
     sources: [["Four Seasons Hong Kong: hotel facts", "https://press.fourseasons.com/hongkong/hotel-facts"], ["Four Seasons Hong Kong: official website", "https://www.fourseasons.com/hongkong/"]],
     text: `
 ## The short answer
@@ -126,7 +126,7 @@ Book a harbour category, have dim sum downstairs, take the ferry at sunset and b
     excerpt: "The Murray, Hong Kong reviewed: the 1969 tower Foster + Partners turned into a hotel, those angled windows, room sizes from 38 square metres and the park next door.",
     facts: ["Address: 22 Cotton Tree Drive, Central", "Building: 1969, converted by Foster + Partners", "Rooms: From 38 to 100 square metres and up", "Best for: Architecture and Central on foot"],
     standout: "Skip straight to a room of 47 or 50 square metres. The windows are the best feature, and they deserve space in front of them.",
-    url: "https://www.niccolohotels.com/en/the-murray-hong-kong",
+    url: "https://www.niccolohotels.com/en/the-murray-hong-kong", hotelsUrl: "https://www.hotels.com/ho641319936/",
     sources: [["The Murray: home page", "https://www.niccolohotels.com/en/the-murray-hong-kong"], ["The Murray: frequently asked questions", "https://www.niccolohotels.com/en/the-murray-hong-kong/faqs"], ["The Murray: dining", "https://www.niccolohotels.com/en/the-murray-hong-kong/dining"]],
     text: `
 ## The short answer
@@ -155,7 +155,7 @@ It is less suited to anyone who wants a grand harbour panorama or a big family p
     excerpt: "The Hari Hong Kong reviewed: rooms from 25 square metres, the corner rooms worth asking for, Lucciola and Zoku, and why Wan Chai is such a useful base.",
     facts: ["Address: 330 Lockhart Road, Wan Chai", "Rooms: From 25 square metres", "Dining: Lucciola (Italian) and Zoku (Japanese)", "Best for: Eating and exploring the Island"],
     standout: "The corner rooms are 30 square metres with windows on two sides. Ask the price before you accept the standard.",
-    url: "https://www.thehari.com/hong-kong/",
+    url: "https://www.thehari.com/hong-kong/", hotelsUrl: "https://www.hotels.com/ho1848584544/",
     sources: [["The Hari Hong Kong: home page", "https://www.thehari.com/hong-kong/"], ["The Hari Hong Kong: rooms", "https://www.thehari.com/hong-kong/rooms/"], ["The Hari Hong Kong: eat and drink", "https://www.thehari.com/hong-kong/the-hari-hotel-hong-kong-eat-drink/"]],
     text: `
 ## The short answer

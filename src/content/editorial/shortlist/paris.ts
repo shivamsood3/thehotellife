@@ -94,7 +94,7 @@ Spend the money on the view rather than on a larger category at the back. You ca
     excerpt: "Bulgari Hotel Paris reviewed: 76 rooms, 42 square metres to start, a 25-metre pool and Niko Romito's restaurant, plus who will miss the old Paris style.",
     facts: ["Address: 30 Avenue George V, Paris 8e", "Rooms: 76 rooms and suites", "Pool: 25 metres, indoors", "Best for: Modern design and a serious spa"],
     standout: "The spa covers about 1,300 square metres for only 76 rooms. That ratio is the hotel's strongest argument.",
-    url: "https://www.bulgarihotels.com/en_US/paris", published: true,
+    url: "https://www.bulgarihotels.com/en_US/paris", hotelsUrl: "https://www.hotels.com/ho2325053184/", published: true,
     sources: [["Bulgari Hotel Paris: official website", "https://www.bulgarihotels.com/en_US/paris"], ["LVMH: Bulgari Hotel Paris", "https://www.lvmh.com/news-documents/news/bulgari-hotel-paris-an-oasis-of-elegance-and-sophistication/"], ["Forbes Travel Guide: Bulgari Hotel Paris", "https://forbestravelguide.com/hotels/paris-france/bulgari-hotel-paris"], ["L'Hôtellerie Restauration: Bulgari Paris (in French)", "https://www.lhotellerie-restauration.fr/QR/RTR870206"]],
     text: `
 ## The short answer
