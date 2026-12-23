@@ -28,12 +28,20 @@ export function Stars({ rating }: { rating?: number }) {
   );
 }
 
+/** Only what a card shows, so client pages can receive it without the full review. */
+export type HotelCardData = Pick<
+  Hotel,
+  "slug" | "name" | "city" | "country" | "cardImage" | "imageAlt" | "rating" | "excerpt" | "status" | "priceFrom"
+>;
+
 export default function HotelCard({
   hotel,
   size = "md",
+  heading: Heading = "h3",
 }: {
-  hotel: Hotel;
+  hotel: HotelCardData;
   size?: "sm" | "md" | "lg";
+  heading?: "h2" | "h3";
 }) {
   const aspect = size === "lg" ? "aspect-[4/5]" : size === "sm" ? "aspect-[3/2]" : "aspect-[4/3]";
 
@@ -45,7 +53,7 @@ export default function HotelCard({
           alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
       </div>
       <div className="pt-4">
@@ -55,9 +63,9 @@ export default function HotelCard({
           </span>
           <Stars rating={hotel.rating} />
         </div>
-        <h3 className="font-display mt-1 text-2xl leading-[1.08] text-ink transition-colors group-hover:text-brass-deep">
+        <Heading className="font-display mt-1 text-2xl leading-[1.08] text-ink transition-colors group-hover:text-brass-deep">
           <Title>{hotel.name}</Title>
-        </h3>
+        </Heading>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">{hotel.excerpt}</p>
         {(hotel.status === "restoration" || hotel.priceFrom !== undefined) && (
           <p className="mt-3 text-xs font-medium text-ink-muted">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import PhotoHero from "@/components/PhotoHero";
 import NewsletterForm from "@/components/NewsletterForm";
 
 const newsletterLive = process.env.NEWSLETTER_ENABLED === "true";
@@ -31,38 +31,26 @@ const perks = [
 export default function Newsletter() {
   return (
     <div className="pb-8">
-      <section className="mt-6 grid overflow-hidden bg-ink text-paper lg:grid-cols-2">
-        <div className="relative min-h-[280px] lg:min-h-full">
-          <Image
-            src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80"
-            alt="The Concierge newsletter"
-            fill
-            preload
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-        <div className="flex flex-col justify-center gap-5 p-8 sm:p-12 lg:p-16">
-          <span className="eyebrow">The Concierge</span>
-          <h1 className="font-display text-4xl font-medium leading-tight sm:text-5xl">
-            {newsletterLive ? "The best of The Hotel Life, once a month." : "The Concierge is coming soon."}
-          </h1>
-          <p className="text-base leading-relaxed text-paper/70">
-            {newsletterLive
-              ? "Join discerning travellers who trust The Hotel Life to find the stays worth the airfare. Free, monthly, and worth opening."
-              : "Join the list for our forthcoming monthly edit of remarkable hotels, guides and travel stories. We’ll write when the first issue is ready."}
-          </p>
-          <NewsletterForm tone="dark" source="newsletter-hero" className="max-w-md" />
-          <p className="text-xs text-paper/40">No spam. Unsubscribe anytime.</p>
-        </div>
-      </section>
+      <PhotoHero image="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2000&q=80" alt="A resort pool among palm trees">
+        <p className="text-lg">The Concierge</p>
+        <h1 className="font-display mt-3 text-5xl leading-[0.96] font-semibold tracking-[-0.035em] sm:text-7xl">
+          {newsletterLive ? "The best of The Hotel Life, once a month." : "The Concierge is coming soon."}
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed">
+          {newsletterLive
+            ? "Join discerning travellers who trust The Hotel Life to find the stays worth the airfare. Free, monthly, and worth opening."
+            : "Join the list for our forthcoming monthly edit of remarkable hotels, guides and travel stories. We\u2019ll write when the first issue is ready."}
+        </p>
+        <NewsletterForm source="newsletter-hero" className="mx-auto mt-8 max-w-md text-left" />
+        <p className="mt-4 text-sm">No spam. Unsubscribe anytime.</p>
+      </PhotoHero>
 
       <section className="mt-16">
-        <div className="mx-auto grid max-w-4xl gap-10 sm:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-3 lg:gap-16">
           {perks.map((p) => (
             <div key={p.title}>
-              <h3 className="font-display text-xl font-medium text-ink">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              <h2 className="font-display text-2xl leading-tight font-semibold text-ink">{p.title}</h2>
+              <p className="mt-3 leading-relaxed text-ink-soft">{p.body}</p>
             </div>
           ))}
         </div>

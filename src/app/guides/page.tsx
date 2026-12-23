@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { guides } from "@/content/guides";
+import PageHeader from "@/components/PageHeader";
+import PhotoTile from "@/components/PhotoTile";
 import GuideCard from "@/components/GuideCard";
 
 export const metadata: Metadata = {
@@ -15,39 +16,29 @@ export default function GuidesIndex() {
 
   return (
     <div className="pb-8">
-      <header className="mt-10 max-w-2xl">
-        <span className="eyebrow">Field Notes</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
-          Travel Guides
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+      <PageHeader light="Travel" bold="guides">
+        <p>
           The practical companion to our hotel reviews: how to go, when to go, and how to
           have the great destinations of the world on your own terms.
         </p>
-      </header>
+      </PageHeader>
 
-      <div className="rule-brass mt-8 w-full" />
+      <div className="bleed mt-12">
+        <PhotoTile
+          href={`/guides/${lead.slug}`}
+          image={lead.heroImage}
+          alt={lead.imageAlt ?? `Travel guide to ${lead.destination}`}
+          title={lead.title}
+          note={lead.dek}
+          className="min-h-[28rem] px-4 lg:min-h-[40rem]"
+          large
+          sizes="100vw"
+        />
+      </div>
 
-      {/* Featured lead guide */}
-      <a href={`/guides/${lead.slug}`} className="card-zoom group mt-10 grid gap-8 overflow-hidden bg-white lg:grid-cols-2">
-        <div className="relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
-          <Image src={lead.cardImage} alt={lead.imageAlt ?? `Travel guide to ${lead.destination}`} fill preload className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-        </div>
-        <div className="flex flex-col justify-center gap-4 p-8 lg:p-12">
-          <span className="eyebrow">{lead.destination}</span>
-          <h2 className="font-display text-3xl font-medium leading-tight text-ink group-hover:text-brass-deep sm:text-4xl">
-            {lead.title}
-          </h2>
-          <p className="text-base leading-relaxed text-ink-soft">{lead.excerpt}</p>
-          <p className="text-xs font-medium text-ink-muted">
-            {lead.author} · {lead.readTime} min read · {lead.date}
-          </p>
-        </div>
-      </a>
-
-      <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
         {rest.map((g) => (
-          <GuideCard key={g.slug} guide={g} />
+          <GuideCard key={g.slug} guide={g} heading="h2" />
         ))}
       </div>
     </div>

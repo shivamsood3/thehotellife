@@ -8,7 +8,6 @@ import { Stars } from "@/components/HotelCard";
 import { primaryBookingLink } from "@/lib/affiliate";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
 import BookingLink from "@/components/BookingLink";
-import SplitHero from "@/components/SplitHero";
 import EditorialReferences from "@/components/EditorialReferences";
 import JsonLd, { articleSchema, breadcrumbSchema, editorialDateToISO } from "@/components/JsonLd";
 
@@ -72,13 +71,24 @@ export default async function GuidePage({
         ])}
       />
       {/* Hero */}
-      <SplitHero contained tone="sky" image={guide.heroImage} alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`}>
-        <p className="font-medium text-ink-soft">{guide.destination}</p>
-        <h1 className="font-display mt-3 text-4xl font-semibold leading-[1] tracking-[-0.03em] sm:text-5xl">
+      <header className="pt-10 text-center lg:pt-16">
+        <p className="text-lg text-ink-soft">{guide.destination}</p>
+        <h1 className="font-display mx-auto mt-3 max-w-4xl text-4xl leading-[1] font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
           {guide.title}
         </h1>
-        <p className="mt-5 text-lg leading-snug">{guide.dek}</p>
-      </SplitHero>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance text-ink-soft sm:text-xl">{guide.dek}</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm text-ink-soft">
+          <span>
+            By <span className="font-semibold text-ink">{guide.author}</span>
+          </span>
+          <span>{guide.updated ? `Updated ${guide.updated}` : guide.date}</span>
+          <span>{guide.readTime} min read</span>
+          <ShareWhatsApp url={`${SITE_URL}/guides/${guide.slug}`} title={guide.title} />
+        </div>
+      </header>
+      <div className="relative -mx-4 mt-8 aspect-[4/3] overflow-hidden bg-paper-2 sm:-mx-6 sm:aspect-[16/9] lg:mx-0 lg:mt-12">
+        <Image src={guide.heroImage} alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`} fill preload className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" />
+      </div>
 
       {guide.imageCredit && guide.imageCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -86,20 +96,9 @@ export default async function GuidePage({
         </p>
       )}
 
-      {/* Byline */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line pb-6 text-sm text-ink-muted">
-        <span>By {guide.author}</span>
-        <span>{guide.readTime} min read</span>
-        <span>{guide.updated ? `Updated ${guide.updated}` : guide.date}</span>
-        <ShareWhatsApp
-          url={`${SITE_URL}/guides/${guide.slug}`}
-          title={guide.title}
-          className="sm:ml-auto"
-        />
-      </div>
 
       {/* Body */}
-      <div className="mx-auto mt-10 max-w-2xl">
+      <div className="mx-auto mt-8 max-w-2xl">
 
         {guide.slug === "where-to-stay-in-singapore" && (
           <p className="mt-5 text-sm leading-relaxed text-ink-soft">
@@ -121,9 +120,9 @@ export default async function GuidePage({
         <EditorialReferences sources={guide.sources} relatedReading={guide.relatedReading} />
         {/* Where to stay - links into hotel reviews */}
         {stayHotels.length > 0 && (
-          <div className="mt-14 border border-line bg-white p-6 sm:p-8">
-            <span className="eyebrow">Where to Stay</span>
-            <div className="mt-5 space-y-5">
+          <div className="mt-16">
+            <h2 className="font-display text-4xl leading-none tracking-[-0.03em] text-ink sm:text-5xl"><span className="font-light">Where </span><span className="font-semibold">to stay</span></h2>
+            <div className="mt-8 space-y-6 border-t border-line pt-6">
               {stayHotels.map(
                 (h) =>
                   h && (
@@ -135,14 +134,14 @@ export default async function GuidePage({
                         href={`/hotels/${h.slug}`}
                         className="group flex min-w-0 flex-1 gap-4"
                       >
-                        <div className="relative h-20 w-24 shrink-0 overflow-hidden">
-                          <Image src={h.cardImage} alt={h.imageAlt ?? `${h.name} in ${h.city}`} fill className="object-cover" sizes="96px" />
+                        <div className="relative h-24 w-28 shrink-0 overflow-hidden sm:h-28 sm:w-40">
+                          <Image src={h.cardImage} alt={h.imageAlt ?? `${h.name} in ${h.city}`} fill className="object-cover" sizes="160px" />
                         </div>
                         <div className="min-w-0">
-                          <span className="eyebrow text-ink-muted">
+                          <span className="text-sm text-ink-soft">
                             {h.city}, {h.country}
                           </span>
-                          <h3 className="font-display text-lg font-medium text-ink group-hover:text-brass-deep">
+                          <h3 className="font-display text-xl font-semibold leading-tight text-ink group-hover:text-brass-deep">
                             {h.name}
                           </h3>
                           <div className="mt-1 flex items-center gap-3">
@@ -175,11 +174,6 @@ export default async function GuidePage({
         )}
       </div>
 
-      <div className="mt-16 text-center">
-        <Link href="/guides" className="text-sm font-semibold text-brass-deep hover:underline">
-          ← All guides
-        </Link>
-      </div>
     </article>
   );
 }

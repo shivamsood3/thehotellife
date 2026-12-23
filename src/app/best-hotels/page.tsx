@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { bestHotelsLists } from "@/content/best-hotels";
+import PageHeader from "@/components/PageHeader";
+import PhotoTile from "@/components/PhotoTile";
+import { cityEntries } from "@/lib/cities";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -27,67 +29,36 @@ export default function BestHotelsIndex() {
         ])}
       />
 
-      <header className="mt-10 max-w-3xl">
-        <span className="eyebrow">The Shortlists</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
-          The best hotels, with reasons
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+      <PageHeader light="The best hotels," bold="with reasons">
+        <p>
           Not an inventory of every five-star address. These are tightly edited,
-          regularly checked destination lists that explain which hotel is right
-          for which trip—and the compromises worth knowing before you book.
+          regularly checked lists that explain which hotel is right for which
+          trip, and the compromises worth knowing before you book.
         </p>
-      </header>
+      </PageHeader>
 
-      <div className="rule-brass mt-8 w-full" />
-
-      <section className="mt-10 grid gap-8 md:grid-cols-2">
-        {bestHotelsLists.map((list) => (
-          <Link
-            key={list.slug}
-            href={`/best-hotels/${list.slug}`}
-            className="card-zoom group overflow-hidden bg-white"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={list.heroImage}
-                alt={list.heroAlt ?? `The best hotels in ${list.destination}, ${list.country}`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            <div className="p-6 sm:p-8">
-              <h2 className="font-display text-3xl font-semibold leading-none text-ink group-hover:text-brass-deep">
-                {list.cardTitle ?? `10 Best Hotels in ${list.destination}`}
-              </h2>
-              <p className="mt-2 text-sm text-ink-soft">Updated {list.updated}</p>
-              <p className="mt-4 leading-relaxed text-ink-soft">{list.dek}</p>
-              <span className="mt-5 inline-block text-sm font-semibold text-brass-deep">
-                Read the complete list →
-              </span>
-            </div>
-          </Link>
+      <section className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        {cityEntries.map((city) => (
+          <PhotoTile key={city.slug} href={`/best-hotels/${city.slug}`} image={city.image} alt={city.alt} title={city.city} titlePrefix="10 best hotels in" note={city.country === city.city ? undefined : city.country} sizes="(max-width: 1024px) 50vw, 33vw" />
+        ))}
+        {bestHotelsLists.filter((list) => list.theme).map((list) => (
+          <PhotoTile key={list.slug} href={`/best-hotels/${list.slug}`} image={list.heroImage} alt={list.heroAlt ?? list.title} title={list.cardTitle ?? list.title} className="col-span-2 aspect-[4/3] sm:aspect-[5/2] lg:col-span-3" large sizes="100vw" />
         ))}
       </section>
 
-      <section className="mt-14 border border-line bg-paper-2 p-7 sm:p-10">
-        <span className="eyebrow">Our standard</span>
-        <h2 className="font-display mt-2 text-2xl font-medium text-ink">
-          Editorial judgement, never paid placement
+      <section className="mx-auto mt-20 max-w-3xl text-center lg:mt-28">
+        <h2 className="font-display text-4xl leading-none tracking-[-0.03em] text-ink sm:text-5xl">
+          <span className="font-light">Never </span><span className="font-semibold">a paid placement</span>
         </h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+        <p className="mt-5 text-lg leading-relaxed text-ink-soft">
           Hotels cannot buy a position on these lists. Selection considers sense
           of place, rooms, service, food, design, location and value within the
           hotel&apos;s own category. Each entry includes a caveat because the best
           hotel in a destination is not automatically the best hotel for every
           traveller.
         </p>
-        <Link
-          href="/how-we-review"
-          className="mt-5 inline-block text-sm font-semibold text-brass-deep hover:underline"
-        >
-          Read how we review →
+        <Link href="/how-we-review" className="mt-6 inline-block font-semibold text-ink underline underline-offset-4 hover:text-brass-deep">
+          Read how we review
         </Link>
       </section>
     </div>

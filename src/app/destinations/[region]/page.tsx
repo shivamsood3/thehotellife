@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { destinations, getDestination } from "@/content/destinations";
 import { hotels } from "@/content/hotels";
 import { getGuidesByRegion } from "@/content/guides";
-import SplitHero from "@/components/SplitHero";
+import PhotoHero from "@/components/PhotoHero";
+import SectionHeading from "@/components/SectionHeading";
 import Title from "@/components/Title";
 import HotelCard from "@/components/HotelCard";
 import GuideCard from "@/components/GuideCard";
@@ -44,12 +44,12 @@ export default async function RegionPage({
   return (
     <div className="pb-8">
       {/* Hero */}
-      <SplitHero tone="rose" image={dest.heroImage} alt={`Hotels and places to stay across ${dest.name}`}>
-        <h1 className="font-display text-5xl leading-[0.94] tracking-[-0.035em] sm:text-7xl">
+      <PhotoHero image={dest.heroImage} alt={`Hotels and places to stay across ${dest.name}`}>
+        <h1 className="font-display text-6xl leading-[0.94] tracking-[-0.035em] sm:text-8xl">
           <Title>{dest.name}</Title>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">{dest.dek}</p>
-      </SplitHero>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-snug text-balance sm:text-xl">{dest.dek}</p>
+      </PhotoHero>
 
       {/* Intro */}
       <div className="mx-auto mt-10 max-w-2xl">
@@ -63,13 +63,8 @@ export default async function RegionPage({
 
       {/* Hotels in region */}
       <section className="mt-16">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">The Collection</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Hotels in {dest.name}
-          </h2>
-        </div>
-        <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading light="Hotels in" bold={dest.name} href="/hotels" link="All reviews" />
+        <div className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {regionHotels.map((h) => (
             <HotelCard key={h.slug} hotel={h} />
           ))}
@@ -79,13 +74,8 @@ export default async function RegionPage({
       {/* Guides in region */}
       {regionGuides.length > 0 && (
         <section className="mt-20">
-          <div className="border-b border-line pb-4">
-            <span className="eyebrow">Field Notes</span>
-            <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-              {dest.name} Guides
-            </h2>
-          </div>
-          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading light={dest.name} bold="guides" href="/guides" link="All guides" />
+          <div className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {regionGuides.map((g) => (
               <GuideCard key={g.slug} guide={g} />
             ))}
@@ -93,11 +83,6 @@ export default async function RegionPage({
         </section>
       )}
 
-      <div className="mt-16 text-center">
-        <Link href="/destinations" className="text-sm font-semibold text-brass-deep hover:underline">
-          ← All destinations
-        </Link>
-      </div>
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import PhotoHero from "@/components/PhotoHero";
+import SectionHeading from "@/components/SectionHeading";
 import Image from "next/image";
 import Link from "next/link";
-import { authorAnchor, authorProfiles } from "@/content/authors";
+import { authorAnchor, authorProfiles, type HotelEditorialAuthor } from "@/content/authors";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -25,31 +27,17 @@ const values = [
   },
 ];
 
-const contributors = ["Zinnia Thapar", "Shivam Sood", "Akash G"];
+const contributors: HotelEditorialAuthor[] = ["Zinnia Thapar", "Shivam Sood", "Akash G"];
 
 export default function About() {
   return (
     <div className="pb-8">
-      {/* Hero */}
-      <div className="relative mt-6 overflow-hidden">
-        <div className="relative aspect-[16/9] w-full sm:aspect-[16/6]">
-          <Image
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=80"
-            alt="The Hotel Life"
-            fill
-            preload
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="eyebrow">Our Story</span>
-            <h1 className="font-display mt-2 max-w-3xl text-4xl font-medium leading-tight text-white sm:text-5xl">
-              We stay so you don&apos;t have to guess.
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PhotoHero image="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=80" alt="Loungers around a hotel pool at dusk, beside a wooden house with a steep shingled roof">
+        <h1 className="font-display text-5xl leading-[0.96] tracking-[-0.035em] sm:text-7xl lg:text-8xl">
+          <span className="block font-light">We stay so you</span>
+          <span className="block font-semibold">don&apos;t have to guess.</span>
+        </h1>
+      </PhotoHero>
 
       {/* Intro */}
       <div className="mx-auto mt-12 max-w-2xl">
@@ -81,65 +69,51 @@ export default function About() {
       </div>
 
       {/* Values */}
-      <section className="mt-16 bg-ink px-6 py-14 text-paper sm:px-12">
-        <div className="mx-auto max-w-4xl">
-          <span className="eyebrow">What we stand for</span>
-          <div className="mt-8 grid gap-10 sm:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.title}>
-                <h3 className="font-display text-xl font-medium text-paper">{v.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/70">{v.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contributors */}
-      <section className="mx-auto mt-16 max-w-4xl">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Editorial accountability</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">Meet the bylines</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-            These are the named writers responsible for reviews, destination guides and
-            The Edit. Zinnia Thapar, Shivam Sood and Akash G have published work on the site.
-          </p>
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {contributors.map((name, index) => (
-            <div id={authorAnchor(name)} key={name} className="scroll-mt-8 border border-line bg-white p-5">
-              <div className="flex items-start justify-between gap-3">
-                <span className="text-sm font-semibold text-brass-deep">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {name === "Zinnia Thapar" && authorProfiles[name]?.image && (
-                  <Image
-                    src={authorProfiles[name]!.image!}
-                    alt={authorProfiles[name]!.imageAlt!}
-                    width={48}
-                    height={48}
-                    className="rounded-full object-cover"
-                  />
-                )}
-              </div>
-              <p className="font-display mt-5 text-xl font-medium text-ink">{name}</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                Reviews, guides and editorial features
-              </p>
-              {name === "Zinnia Thapar" && authorProfiles[name] && (
-                <Link href={`/authors/${authorProfiles[name]!.slug}`} className="mt-4 inline-block text-xs font-semibold text-brass-deep hover:underline">
-                  Read profile →
-                </Link>
-              )}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading light="What we" bold="stand for" />
+        <div className="mt-8 grid gap-10 border-t border-line pt-8 sm:grid-cols-3 lg:gap-16">
+          {values.map((v) => (
+            <div key={v.title}>
+              <h3 className="font-display text-2xl leading-tight font-semibold text-ink">{v.title}</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{v.body}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* Contributors */}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading light="Meet" bold="the writers" />
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          These are the named writers responsible for reviews, destination guides and
+          The Edit. Zinnia Thapar, Shivam Sood and Akash G have published work on the site.
+        </p>
+        <ul className="mt-8 divide-y divide-line border-y border-line">
+          {contributors.map((name) => {
+            const profile = authorProfiles[name];
+            return (
+              <li id={authorAnchor(name)} key={name} className="flex scroll-mt-8 items-center gap-5 py-6">
+                {profile?.image && (
+                  <Image src={profile.image} alt={profile.imageAlt ?? name} width={72} height={72} className="h-18 w-18 rounded-full object-cover" />
+                )}
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-ink sm:text-3xl">{name}</h3>
+                  <p className="mt-1 text-ink-soft">{profile?.role ?? "Reviews, guides and editorial features"}</p>
+                </div>
+                {profile && (
+                  <Link href={`/authors/${profile.slug}`} className="ml-auto shrink-0 font-semibold text-ink underline underline-offset-4 hover:text-brass-deep">
+                    Read profile
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* CTA */}
       <section className="mx-auto mt-16 max-w-2xl text-center">
-        <span className="eyebrow">Read on</span>
-        <h2 className="font-display mt-3 text-3xl font-medium text-ink">
+        <h2 className="font-display text-3xl leading-tight font-semibold text-ink sm:text-4xl">
           Want to know exactly how we score a hotel?
         </h2>
         <p className="mt-4 text-base text-ink-soft">
@@ -150,7 +124,7 @@ export default function About() {
           href="/how-we-review"
           className="mt-6 inline-block rounded-full border border-ink px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
         >
-          How We Review →
+          How we review
         </Link>
       </section>
     </div>

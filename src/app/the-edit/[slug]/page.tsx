@@ -1,12 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { articles, getArticle } from "@/content/articles";
 import { getHotel } from "@/content/hotels";
 import HotelCard from "@/components/HotelCard";
+import SectionHeading from "@/components/SectionHeading";
+import StoryCard from "@/components/StoryCard";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
-import SplitHero from "@/components/SplitHero";
 import EditorialReferences from "@/components/EditorialReferences";
 import JsonLd, { articleSchema, breadcrumbSchema, editorialDateToISO } from "@/components/JsonLd";
 
@@ -78,13 +78,24 @@ export default async function ArticlePage({
         ])}
       />
       {/* Hero */}
-      <SplitHero contained tone="apricot" image={article.heroImage} alt={article.imageAlt ?? article.title}>
-        <p className="font-medium text-ink-soft">{article.kicker}</p>
-        <h1 className="font-display mt-3 text-4xl font-semibold leading-[1] tracking-[-0.03em] sm:text-5xl">
+      <header className="pt-10 text-center lg:pt-16">
+        <p className="text-lg text-ink-soft">{article.kicker}</p>
+        <h1 className="font-display mx-auto mt-3 max-w-4xl text-4xl leading-[1] font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
           {article.title}
         </h1>
-        <p className="mt-5 text-lg leading-snug">{article.dek}</p>
-      </SplitHero>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance text-ink-soft sm:text-xl">{article.dek}</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm text-ink-soft">
+          <span>
+            By <span className="font-semibold text-ink">{article.author}</span>
+          </span>
+          <span>{article.updated ? `Updated ${article.updated}` : article.date}</span>
+          <span>{article.readTime} min read</span>
+          <ShareWhatsApp url={`${SITE_URL}/the-edit/${article.slug}`} title={article.title} />
+        </div>
+      </header>
+      <div className="relative -mx-4 mt-8 aspect-[4/3] overflow-hidden bg-paper-2 sm:-mx-6 sm:aspect-[16/9] lg:mx-0 lg:mt-12">
+        <Image src={article.heroImage} alt={article.imageAlt ?? article.title} fill preload className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" />
+      </div>
 
       {article.imageCredit && article.imageCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -92,20 +103,9 @@ export default async function ArticlePage({
         </p>
       )}
 
-      {/* Byline */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line pb-6 text-sm text-ink-muted">
-        <span>By {article.author}</span>
-        <span>{article.readTime} min read</span>
-        <span>{article.updated ? `Updated ${article.updated}` : article.date}</span>
-        <ShareWhatsApp
-          url={`${SITE_URL}/the-edit/${article.slug}`}
-          title={article.title}
-          className="sm:ml-auto"
-        />
-      </div>
 
       {/* Body */}
-      <div className="mx-auto mt-10 max-w-2xl">
+      <div className="mx-auto mt-8 max-w-2xl">
 
         <div className="prose-editorial mt-8">
           {article.sections.map((section, i) => (
@@ -123,52 +123,23 @@ export default async function ArticlePage({
       {/* Hotels referenced */}
       {related.length > 0 && (
         <section className="mt-20">
-          <div className="border-b border-line pb-4">
-            <span className="eyebrow">Mentioned in This Piece</span>
-            <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-              Hotels Worth a Look
-            </h2>
-          </div>
+          <SectionHeading light="Hotels" bold="worth a look" />
           <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((h) => h && <HotelCard key={h.slug} hotel={h} size="sm" />)}
+            {related.map((h) => h && <HotelCard key={h.slug} hotel={h} />)}
           </div>
         </section>
       )}
 
       {/* More reading */}
       <section className="mt-20">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Keep Reading</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            More from The Edit
-          </h2>
-        </div>
+        <SectionHeading light="More from" bold="The Edit" href="/the-edit" link="All stories" />
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           {more.map((a) => (
-            <Link key={a.slug} href={`/the-edit/${a.slug}`} className="card-zoom group">
-              <div className="relative aspect-[3/2] overflow-hidden">
-                <Image
-                  src={a.cardImage}
-                  alt={a.imageAlt ?? a.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <span className="eyebrow mt-4 block">{a.kicker}</span>
-              <h3 className="font-display mt-1 text-xl font-medium leading-snug text-ink group-hover:text-brass-deep">
-                {a.title}
-              </h3>
-            </Link>
+            <StoryCard key={a.slug} story={{ href: `/the-edit/${a.slug}`, title: a.title, label: a.kicker, image: a.cardImage, alt: a.imageAlt ?? a.title }} />
           ))}
         </div>
       </section>
 
-      <div className="mt-16 text-center">
-        <Link href="/the-edit" className="text-sm font-semibold text-brass-deep hover:underline">
-          ← Back to The Edit
-        </Link>
-      </div>
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -9,15 +10,11 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <div className="mx-auto max-w-2xl pb-8">
-      <header className="mt-10">
-        <span className="eyebrow">Legal</span>
-        <h1 className="font-display mt-2 text-4xl font-medium text-ink">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-ink-muted">Last updated: October 2026</p>
-      </header>
+      <PageHeader light="Privacy" bold="policy">
+        <p>Last updated: October 2026</p>
+      </PageHeader>
 
-      <div className="rule-brass mt-6 w-full" />
-
-      <div className="prose-editorial mt-8">
+      <div className="prose-editorial mt-12">
         <p>
           The Hotel Life, published by Hacoco Capital (&ldquo;we&rdquo;, &ldquo;us&rdquo;), respects your privacy. This
           policy explains what we collect when you visit thehotellife.com, why, and the

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import SectionHeading from "@/components/SectionHeading";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -38,18 +40,12 @@ const criteria = [
 export default function HowWeReview() {
   return (
     <div className="pb-8">
-      <header className="mt-10 max-w-2xl">
-        <span className="eyebrow">Our Methodology</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
-          How We Review
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+      <PageHeader light="How we" bold="review">
+        <p>
           We consider the same six questions in every hotel review. Some reviews carry
           an overall rating; the written verdict remains the clearest account of why.
         </p>
-      </header>
-
-      <div className="rule-brass mt-8 w-full" />
+      </PageHeader>
 
       {/* Process */}
       <div className="mx-auto mt-12 max-w-2xl">
@@ -86,20 +82,15 @@ export default function HowWeReview() {
       </div>
 
       {/* Scoring */}
-      <section className="mt-14">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">The Score</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Six questions behind each verdict
-          </h2>
-        </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading light="Six questions" bold="behind each verdict" />
+        <div className="mt-8 grid gap-x-16 border-t border-line sm:grid-cols-2">
           {criteria.map((c) => (
-            <div key={c.title} className="border border-line bg-white p-6">
+            <div key={c.title} className="border-b border-line py-8">
               <div className="flex items-baseline justify-between">
-                <h3 className="font-display text-xl font-medium text-ink">{c.title}</h3>
+                <h3 className="font-display text-2xl font-semibold text-ink">{c.title}</h3>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.body}</p>
+              <p className="mt-3 leading-relaxed text-ink-soft">{c.body}</p>
             </div>
           ))}
         </div>
@@ -114,7 +105,7 @@ export default function HowWeReview() {
           href="/hotels"
           className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brass-deep"
         >
-          See the reviews →
+          See the reviews
         </Link>
       </section>
     </div>

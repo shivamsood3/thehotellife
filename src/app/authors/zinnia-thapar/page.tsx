@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import SectionHeading from "@/components/SectionHeading";
 import HotelCard from "@/components/HotelCard";
 import JsonLd, { authorProfileSchema, breadcrumbSchema } from "@/components/JsonLd";
 import { authorProfiles } from "@/content/authors";
@@ -46,8 +47,8 @@ export default function ZinniaThaparProfile() {
         ])}
       />
 
-      <header className="mx-auto mt-12 max-w-3xl border-b border-line pb-10 text-center">
-        <div className="relative mx-auto h-32 w-32 overflow-hidden rounded-full border-4 border-white bg-ink shadow-lg sm:h-36 sm:w-36">
+      <header className="mx-auto mt-12 max-w-3xl text-center">
+        <div className="relative mx-auto h-32 w-32 overflow-hidden rounded-full bg-paper-2 sm:h-36 sm:w-36">
           <Image
             src={profile.image!}
             alt={profile.imageAlt!}
@@ -57,11 +58,10 @@ export default function ZinniaThaparProfile() {
             sizes="144px"
           />
         </div>
-        <span className="eyebrow mt-7 inline-block">Editorial profile</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
+        <h1 className="font-display mt-7 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           {profile.name}
         </h1>
-        <p className="mt-3 text-sm font-semibold text-brass-deep">
+        <p className="mt-3 text-lg text-ink-soft">
           {profile.role}
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -77,18 +77,15 @@ export default function ZinniaThaparProfile() {
         </a>
       </header>
 
-      <section className="mt-14">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Selected work</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Hotel reviews by Zinnia Thapar
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+      <section className="mt-20">
+        <div>
+          <SectionHeading light="Reviews by" bold="Zinnia Thapar" />
+          <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             {reviews.length} personally written hotel reviews currently carry Zinnia&apos;s byline.
           </p>
         </div>
         <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((hotel) => <HotelCard key={hotel.slug} hotel={hotel} size="sm" />)}
+          {reviews.map((hotel) => <HotelCard key={hotel.slug} hotel={hotel} />)}
         </div>
       </section>
 

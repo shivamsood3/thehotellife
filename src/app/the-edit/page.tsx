@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { hotels } from "@/content/hotels";
 import { articles } from "@/content/articles";
 import { collections } from "@/content/collections";
 import HotelCard from "@/components/HotelCard";
+import PageHeader from "@/components/PageHeader";
+import PhotoTile from "@/components/PhotoTile";
+import StoryCard from "@/components/StoryCard";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/the-edit" },
@@ -14,113 +15,64 @@ export const metadata: Metadata = {
 };
 
 export default function TheEdit() {
+  const [lead, ...rest] = articles;
+
   return (
     <div className="pb-8">
-      <header className="mt-10 max-w-2xl">
-        <span className="eyebrow">Curated by our editors</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
-          The Edit
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-          Our most opinionated lists: the hotels we&apos;d send you to for a specific
-          reason, whether that&apos;s a once-in-a-lifetime pool or a honeymoon you&apos;ll
-          never stop talking about.
+      <PageHeader light="The" bold="Edit">
+        <p>
+          Our most opinionated writing: essays, advice and the hotels we&apos;d send you
+          to for a specific reason, from a once-in-a-lifetime pool to a honeymoon
+          you&apos;ll never stop talking about.
         </p>
-      </header>
+      </PageHeader>
 
-      <div className="rule-brass mt-8 w-full" />
+      <nav aria-label="Hotel collections" className="mt-8 flex flex-wrap justify-center gap-2">
+        {collections.map((col) => (
+          <a key={col.id} href={`#${col.id}`} className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink">
+            {col.label}
+          </a>
+        ))}
+      </nav>
 
-      {/* ===== ESSAYS & SERVICE PIECES ===== */}
-      <section className="mt-14">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Reading</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Essays and Advice
-          </h2>
-        </div>
-
-        {/* lead story */}
-        <Link
-          href={`/the-edit/${articles[0].slug}`}
-          className="card-zoom group mt-8 grid gap-8 lg:grid-cols-2"
-        >
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src={articles[0].cardImage}
-              alt={articles[0].imageAlt ?? articles[0].title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
-          <div className="flex flex-col justify-center">
-            <span className="eyebrow">{articles[0].kicker}</span>
-            <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-ink group-hover:text-brass-deep sm:text-4xl">
-              {articles[0].title}
-            </h3>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              {articles[0].excerpt}
-            </p>
-            <p className="mt-4 text-sm text-ink-muted">
-              {articles[0].author} · {articles[0].readTime} min read · {articles[0].date}
-            </p>
-          </div>
-        </Link>
-
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.slice(1).map((a) => (
-            <Link key={a.slug} href={`/the-edit/${a.slug}`} className="card-zoom group">
-              <div className="relative aspect-[3/2] overflow-hidden">
-                <Image
-                  src={a.cardImage}
-                  alt={a.imageAlt ?? a.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <span className="eyebrow mt-4 block">{a.kicker}</span>
-              <h3 className="font-display mt-1 text-xl font-medium leading-snug text-ink group-hover:text-brass-deep">
-                {a.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{a.excerpt}</p>
-              <p className="mt-3 text-sm text-ink-muted">
-                {a.author} · {a.readTime} min read · {a.date}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <div className="rule-brass mt-20 w-full" />
-
-      <div className="mt-14">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Collections</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            The Lists
-          </h2>
-        </div>
+      <div className="bleed mt-12">
+        <PhotoTile
+          href={`/the-edit/${lead.slug}`}
+          image={lead.heroImage}
+          alt={lead.imageAlt ?? lead.title}
+          title={lead.title}
+          note={lead.dek}
+          className="min-h-[28rem] px-4 lg:min-h-[40rem]"
+          large
+          sizes="100vw"
+        />
       </div>
 
-      <div className="mt-12 space-y-20">
-        {collections.map((col) => {
-          const list = col.slugs
-            .map((s) => hotels.find((h) => h.slug === s))
-            .filter(Boolean);
-          return (
-            <div key={col.title} id={col.id} className="scroll-mt-8">
-              <div className="max-w-2xl">
-                <h2 className="font-display text-3xl font-medium text-ink">{col.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-ink-soft">{col.blurb}</p>
-              </div>
-              <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-                {list.map((h) => h && <HotelCard key={h.slug} hotel={h} size="sm" />)}
-              </div>
+      <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        {rest.map((a) => (
+          <StoryCard
+            key={a.slug}
+            heading="h2"
+            story={{ href: `/the-edit/${a.slug}`, title: a.title, label: a.kicker, image: a.cardImage, alt: a.imageAlt ?? a.title, meta: `${a.author}, ${a.readTime} min read` }}
+          />
+        ))}
+      </div>
 
+      <div className="mt-24 space-y-24 lg:mt-32 lg:space-y-32">
+        {collections.map((col) => (
+          <section key={col.id} id={col.id} className="scroll-mt-10">
+            <div className="grid items-end gap-x-12 gap-y-4 lg:grid-cols-[1.2fr_1fr]">
+              <h2 className="font-display text-4xl leading-none font-semibold tracking-[-0.03em] text-ink sm:text-6xl">{col.title}</h2>
+              <p className="text-lg leading-relaxed text-ink-soft">{col.blurb}</p>
             </div>
-          );
-        })}
+            <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {col.slugs.map((slug) => {
+                const hotel = hotels.find((item) => item.slug === slug);
+                return hotel ? <HotelCard key={slug} hotel={hotel} size="lg" /> : null;
+              })}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
@@ -9,15 +10,11 @@ export const metadata: Metadata = {
 export default function Terms() {
   return (
     <div className="mx-auto max-w-2xl pb-8">
-      <header className="mt-10">
-        <span className="eyebrow">Legal</span>
-        <h1 className="font-display mt-2 text-4xl font-medium text-ink">Terms of Use</h1>
-        <p className="mt-3 text-sm text-ink-muted">Last updated: August 2026</p>
-      </header>
+      <PageHeader light="Terms" bold="of use">
+        <p>Last updated: August 2026</p>
+      </PageHeader>
 
-      <div className="rule-brass mt-6 w-full" />
-
-      <div className="prose-editorial mt-8">
+      <div className="prose-editorial mt-12">
         <p>
           Welcome to The Hotel Life. By accessing or using thehotellife.com, you agree to
           these terms. If you don&apos;t agree, please don&apos;t use the site.

@@ -17,16 +17,14 @@ export default async function NewsletterThankYou({
 
   return (
     <div className="flex min-h-[62vh] items-center justify-center py-14 sm:py-20">
-      <section className="w-full max-w-2xl overflow-hidden border border-line bg-white text-center shadow-[0_24px_80px_rgba(74,29,52,0.08)]">
-        <div className="h-2 bg-gradient-to-r from-cyan via-plum to-orange" />
-        <div className="px-6 py-12 sm:px-12 sm:py-16">
+      <section className="w-full max-w-3xl text-center">
+        <div>
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cyan/10 text-cyan-deep" aria-hidden="true">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
               <path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <span className="eyebrow mt-7 block">The Concierge</span>
-          <h1 className="font-display mt-3 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+          <h1 className="font-display mt-8 text-5xl leading-[0.96] font-semibold tracking-[-0.035em] text-ink sm:text-7xl">
             {existing ? "You’re already on the list." : newsletterLive ? "Your monthly reading is sorted." : "You’re on the list."}
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ink-soft">

@@ -5,7 +5,9 @@ import { bestHotelsLists, getBestHotelsList, listedHotelId } from "@/content/bes
 import { getHotel } from "@/content/hotels";
 import { authorPath } from "@/content/authors";
 import { hotelsComAffiliateLink, primaryBookingLink, type BookingLink as BookingDestination } from "@/lib/affiliate";
-import SplitHero from "@/components/SplitHero";
+import Image from "next/image";
+import PhotoHero from "@/components/PhotoHero";
+import Title from "@/components/Title";
 import BookingLink from "@/components/BookingLink";
 import JsonLd, {
   bestHotelsListSchema,
@@ -90,13 +92,12 @@ export default async function BestHotelsPage({
         ])}
       />
 
-      <SplitHero tone="rose" image={list.heroImage} alt={list.heroAlt ?? `The best hotels in ${list.destination}, ${list.country}`}>
-        <p className="font-medium text-ink-soft">Updated {list.updated}</p>
-        <h1 className="font-display mt-3 text-4xl font-semibold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+      <PhotoHero image={list.heroImage} alt={list.heroAlt ?? `The best hotels in ${list.destination}, ${list.country}`}>
+        <h1 className="font-display text-5xl leading-[0.96] font-semibold tracking-[-0.035em] sm:text-7xl lg:text-8xl">
           {list.title}
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-snug text-ink-soft">{list.dek}</p>
-      </SplitHero>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-snug text-balance sm:text-xl">{list.dek}</p>
+      </PhotoHero>
 
       {list.heroCredit && list.heroCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -104,11 +105,11 @@ export default async function BestHotelsPage({
         </p>
       )}
 
-      <div className="mx-auto mt-12 max-w-4xl">
+      <div className="mx-auto mt-12 max-w-3xl">
         <p className="mb-7 text-sm text-ink-muted">
           Selected by <Link href={authorPath("Zinnia Thapar")} className="font-semibold text-brass-deep hover:underline">Zinnia Thapar</Link> · Updated {list.updated}
         </p>
-        <p className="mb-7 border-l-2 border-brass pl-4 text-sm leading-relaxed text-ink-soft">
+        <p className="mb-7 text-sm leading-relaxed text-ink-soft">
           The order weighs location, sense of place, the room decision and the compromises a guest should know before booking. A linked The Hotel Life review gives our fuller account of a stay; an entry without one is a shortlist recommendation, not a published hotel review. Hotels cannot buy a place in the ranking.
         </p>
         <div className="prose-editorial">
@@ -118,11 +119,11 @@ export default async function BestHotelsPage({
         </div>
 
         {list.quickAnswer && (
-          <section className="mt-9 border-l-2 border-brass bg-paper-2 px-6 py-5 sm:px-8">
-            <h2 className="font-display text-2xl font-medium text-ink">
+          <section className="mt-10">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               {list.slug === "goa" ? "The best Goa resorts—or a smaller hotel?" : "The short answer"}
             </h2>
-            <p className="mt-3 leading-relaxed text-ink-soft">{list.quickAnswer}</p>
+            <p className="mt-4 text-xl leading-relaxed font-light text-ink">{list.quickAnswer}</p>
           </section>
         )}
 
@@ -132,41 +133,40 @@ export default async function BestHotelsPage({
           </p>
         )}
 
-        <aside className="mt-10 border border-line bg-paper-2 p-6 sm:p-8">
-          <h2 className="eyebrow">The list at a glance</h2>
-          <ol className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {list.hotels.map((hotel) => (
-              <li key={hotel.rank}>
-                <a
-                  href={`#hotel-${hotel.rank}`}
-                  className="flex gap-3 text-sm text-ink-soft hover:text-brass-deep"
-                >
-                  <span className="font-semibold text-brass-deep">{hotel.rank}.</span>
-                  <span><span className="font-medium text-ink">{hotel.name}</span><span className="block text-xs text-ink-muted">{hotel.bestFor}</span></span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </aside>
 
         <section className="mt-14">
-          <span className="eyebrow">{list.theme ? "Plan the celebration" : "Plan the stay"}</span>
-          <h2 className="font-display mt-2 text-3xl font-medium text-ink">
+          <h2 className="font-display text-3xl font-semibold text-ink">
             {list.theme ? "Before choosing your wedding hotel" : "Before choosing your hotel"}
           </h2>
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 divide-y divide-line border-y border-line">
             {list.planning.map((item) => (
-              <div key={item.heading} className="border border-line bg-white p-6">
-                <h3 className="font-display text-xl font-medium leading-snug text-ink">
+              <div key={item.heading} className="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[14rem_1fr]">
+                <h3 className="text-lg leading-snug font-semibold text-ink">
                   {item.heading}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                <p className="leading-relaxed text-ink-soft">{item.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="mt-16 border-t border-line">
+      </div>
+
+      <div className="mt-16 grid gap-x-16 lg:mt-24 lg:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-24">
+        <nav aria-label="The list at a glance" className="lg:sticky lg:top-8 lg:self-start">
+          <h2 className="font-semibold text-ink">The list at a glance</h2>
+          <ol className="mt-4 columns-1 gap-x-8 sm:columns-2 lg:columns-1">
+            {list.hotels.map((hotel) => (
+              <li key={hotel.rank} className="break-inside-avoid">
+                <a href={`#hotel-${hotel.rank}`} className="flex gap-3 py-1.5 leading-snug text-ink-soft hover:text-ink">
+                  <span className="w-5 shrink-0 text-right font-semibold text-ink">{hotel.rank}</span>
+                  {hotel.name}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="mt-14 min-w-0 space-y-20 lg:mt-0 lg:space-y-28">
           {list.hotels.map((hotel) => {
             const review = hotel.reviewSlug ? getHotel(hotel.reviewSlug) : undefined;
             const booking: BookingDestination = hotel.affiliateBooking ? {
@@ -183,30 +183,31 @@ export default async function BestHotelsPage({
             <section
               key={hotel.rank}
               id={`hotel-${hotel.rank}`}
-              className="scroll-mt-28 border-b border-line py-12"
+              className="scroll-mt-10"
             >
-              <div className="grid gap-5 sm:grid-cols-[4.5rem_1fr]">
-                <div className="font-display text-6xl font-light leading-none tracking-[-0.05em] text-ink">
+              {review && (
+                <Link href={`/hotels/${review.slug}`} tabIndex={-1} aria-hidden="true" className="card-zoom relative mb-7 block aspect-[4/3] overflow-hidden bg-paper-2 sm:aspect-[16/9]">
+                  <Image src={review.heroImage} alt="" fill className="object-cover" style={review.heroObjectPosition ? { objectPosition: review.heroObjectPosition } : undefined} sizes="(max-width: 1024px) 100vw, 900px" />
+                </Link>
+              )}
+              <div className="grid grid-cols-[3.5rem_1fr] gap-x-4 sm:grid-cols-[7rem_1fr] sm:gap-x-6">
+                <div className="font-display text-6xl leading-[0.85] font-light tracking-[-0.06em] text-ink sm:text-8xl">
                   {hotel.rank}
                 </div>
                 <div>
-                  <span className="eyebrow">{hotel.location}</span>
-                  <h2 className="font-display mt-2 text-3xl font-medium text-ink sm:text-4xl">
-                    {hotel.name}
+                  <h2 className="font-display text-3xl leading-none text-ink sm:text-5xl">
+                    <Title>{hotel.name}</Title>
                   </h2>
-                  <div className="mt-4 flex flex-wrap gap-2 text-sm text-ink-muted">
-                    <span className="rounded-full border border-line px-3 py-1.5">
-                      Best for: {hotel.bestFor}
-                    </span>
-                    <span className="rounded-full border border-line px-3 py-1.5">
-                      {hotel.style}
-                    </span>
-                  </div>
-                  <p className="mt-6 text-[1.05rem] leading-8 text-ink-soft">
+                  <p className="mt-2 text-ink-soft">{hotel.location}</p>
+                  <p className="text-ink-soft">{hotel.style}</p>
+                </div>
+                <div className="col-span-2 max-w-[44rem] sm:col-span-1 sm:col-start-2">
+                  <p className="mt-5 text-xl leading-snug font-semibold text-ink">{hotel.bestFor}</p>
+                  <p className="mt-3 text-lg leading-relaxed text-ink-soft">
                     {hotel.description}
                   </p>
-                  <div className="mt-6 border-l-2 border-brass pl-5">
-                    <p className="text-sm leading-relaxed text-ink-soft">
+                  <div className="mt-5 border-t border-line pt-5">
+                    <p className="leading-relaxed text-ink-soft">
                       <strong className="font-semibold text-ink">Know before booking:</strong>{" "}
                       {hotel.caveat}
                     </p>
@@ -253,17 +254,19 @@ export default async function BestHotelsPage({
               </div>
             </section>
           );})}
-        </section>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-3xl">
 
         <section className="mt-16">
-          <span className="eyebrow">Questions, answered</span>
-          <h2 className="font-display mt-2 text-3xl font-medium text-ink">
+          <h2 className="font-display text-3xl font-semibold text-ink">
             {list.theme ? "Planning a destination wedding in India" : `Choosing a hotel in ${list.destination}`}
           </h2>
           <dl className="mt-8 divide-y divide-line border-y border-line">
             {list.faq.map((item) => (
               <div key={item.question} className="py-7">
-                <dt className="font-display text-xl font-medium text-ink">
+                <dt className="text-xl font-semibold text-ink">
                   {item.question}
                 </dt>
                 <dd className="mt-3 leading-relaxed text-ink-soft">{item.answer}</dd>
@@ -288,23 +291,17 @@ export default async function BestHotelsPage({
           </nav>
         )}
 
-        <div className="mt-12 bg-ink p-7 text-paper sm:p-9">
-          <p className="eyebrow text-paper/50">Editorial note</p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-paper/70">
+        <div className="mt-12">
+          <p className="text-sm leading-relaxed text-ink-soft">
             This list is independently selected and contains no paid placements.
             Some booking buttons use affiliate links to Hotels.com, Booking.com or IHG;
             The Hotel Life may earn a commission at no cost to you. Other official-site buttons
             are untracked. Paid
             relationships never determine inclusion or rank. Hotels evolve, so confirm
-            current facilities and policies directly before booking. Read <Link href="/how-we-review" className="underline underline-offset-2 hover:text-white">how we review and select hotels</Link>.
+            current facilities and policies directly before booking. Read <Link href="/how-we-review" className="underline underline-offset-2 hover:text-ink">how we review and select hotels</Link>.
           </p>
         </div>
 
-        <div className="mt-14 text-center">
-          <Link href="/best-hotels" className="text-sm font-semibold text-brass-deep hover:underline">
-            ← All best-hotel lists
-          </Link>
-        </div>
       </div>
     </article>
   );

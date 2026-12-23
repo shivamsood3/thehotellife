@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import SectionHeading from "@/components/SectionHeading";
 import { hotels } from "@/content/hotels";
 import { guides } from "@/content/guides";
 import { bestHotelsLists } from "@/content/best-hotels";
@@ -63,60 +65,44 @@ const formats = [
 export default function Advertise() {
   return (
     <div className="pb-8">
-      {/* Hero */}
-      <section className="mt-6 bg-ink px-6 py-16 text-paper sm:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow">Partner With Us</span>
-          <h1 className="font-display mt-3 text-4xl font-medium leading-tight sm:text-5xl">
-            Reach travellers at the moment they&apos;re deciding where to spend.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-paper/70">
-            The Hotel Life reaches an affluent, high-intent audience actively planning
-            luxury travel, and trusting us to tell them where to go.
-          </p>
-        </div>
+      <PageHeader light="Reach travellers as they decide" bold="where to spend">
+        <p>
+          The Hotel Life reaches an affluent, high-intent audience actively planning
+          luxury travel, and trusting us to tell them where to go.
+        </p>
+      </PageHeader>
 
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="font-display text-3xl font-medium text-brass-deep sm:text-4xl">
-                {s.value}
-              </div>
-              <div className="mt-1 text-sm text-paper/50">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <dl className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-8 border-y border-line py-10 sm:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse text-center">
+            <dt className="mt-2 text-sm text-ink-soft">{s.label}</dt>
+            <dd className="font-display text-5xl leading-none font-light tracking-[-0.04em] text-ink sm:text-6xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Formats */}
-      <section className="mt-16">
-        <div className="max-w-2xl">
-          <span className="eyebrow">The Media Kit</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Formats &amp; Placements
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            From high-impact sitewide takeovers to native, contextual display. All rates are
-            indicative, and we&apos;ll build a package around your campaign.
-          </p>
-        </div>
+      <section className="mt-20">
+        <SectionHeading light="Formats and" bold="placements" />
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          From high-impact sitewide takeovers to native, contextual display. All rates are
+          indicative, and we&apos;ll build a package around your campaign.
+        </p>
 
-        <div className="mt-10 space-y-4">
+        <div className="mt-8 divide-y divide-line border-y border-line">
           {formats.map((f) => (
             <div
               key={f.name}
-              className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-[1.4fr_2fr_auto] sm:items-center sm:gap-8 sm:p-8"
+              className="grid gap-4 py-8 sm:grid-cols-[1.4fr_2fr_9rem] sm:gap-10"
             >
               <div>
-                <h3 className="font-display text-xl font-medium text-ink">{f.name}</h3>
-                <p className="mt-1 text-sm text-brass-deep">
+                <h3 className="font-display text-2xl leading-tight font-semibold text-ink">{f.name}</h3>
+                <p className="mt-2 text-sm text-ink-soft">
                   {f.partner}
                 </p>
-                <p className="mt-2 text-xs text-ink-muted">{f.spec}</p>
+                <p className="mt-1 text-sm text-ink-soft">{f.spec}</p>
               </div>
-              <p className="text-sm leading-relaxed text-ink-soft">{f.body}</p>
+              <p className="leading-relaxed text-ink-soft">{f.body}</p>
               <div className="text-sm font-semibold text-ink sm:text-right">{f.price}</div>
             </div>
           ))}
@@ -124,9 +110,8 @@ export default function Advertise() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto mt-16 max-w-2xl border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
-        <span className="eyebrow">Let&apos;s talk</span>
-        <h2 className="font-display mt-3 text-3xl font-medium text-ink">
+      <section className="mx-auto mt-20 max-w-2xl text-center">
+        <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
           Request the full media kit
         </h2>
         <p className="mx-auto mt-4 max-w-md text-sm text-ink-soft">

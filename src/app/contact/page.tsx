@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -40,24 +41,18 @@ const channels = [
 export default function Contact() {
   return (
     <div className="pb-8">
-      <header className="mt-10 max-w-2xl">
-        <span className="eyebrow">Say Hello</span>
-        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
-          Contact
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+      <PageHeader light="Say" bold="hello">
+        <p>
           The Hotel Life is published by Hacoco Capital. Email us about a story,
           a correction or a partnership, and we&apos;ll get back to you as soon as we can.
         </p>
-      </header>
+      </PageHeader>
 
-      <div className="rule-brass mt-8 w-full" />
-
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3 lg:gap-16">
         {channels.map((c) => (
-          <div key={c.title} className="border border-line bg-white p-7">
-            <h2 className="font-display text-xl font-medium text-ink">{c.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.body}</p>
+          <div key={c.title}>
+            <h2 className="font-display text-2xl leading-tight font-semibold text-ink">{c.title}</h2>
+            <p className="mt-3 leading-relaxed text-ink-soft">{c.body}</p>
             <a
               href={email(c.subject)}
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brass-deep hover:underline"
@@ -69,9 +64,8 @@ export default function Contact() {
       </div>
 
       {/* WhatsApp CTA */}
-      <section className="mx-auto mt-16 max-w-2xl border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
-        <span className="eyebrow">One tap away</span>
-        <h2 className="font-display mt-3 text-3xl font-medium text-ink">
+      <section className="mx-auto mt-20 max-w-2xl text-center">
+        <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
           Prefer to send a quick message?
         </h2>
         <p className="mx-auto mt-4 max-w-md text-sm text-ink-soft">

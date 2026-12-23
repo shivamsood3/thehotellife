@@ -9,7 +9,8 @@ import ShareWhatsApp from "@/components/ShareWhatsApp";
 import BookingLink from "@/components/BookingLink";
 import JsonLd, { hotelReviewSchema, breadcrumbSchema, faqSchema, editorialDateToISO } from "@/components/JsonLd";
 import { authorPath } from "@/content/authors";
-import SplitHero from "@/components/SplitHero";
+import SectionHeading from "@/components/SectionHeading";
+import PhotoHero from "@/components/PhotoHero";
 import Title from "@/components/Title";
 import EditorialReferences from "@/components/EditorialReferences";
 import { bestHotelsLists } from "@/content/best-hotels";
@@ -99,6 +100,15 @@ export async function generateMetadata({
   };
 }
 
+/** Photographs under 1,100px wide, shown framed so they are never stretched. */
+const SMALL_PHOTOS = new Set([
+  "giraffe-manor-nairobi",
+  "ahilya-by-the-sea",
+  "stay-wellbeing-phuket",
+  "khyber-himalayan-gulmarg",
+  "pashan-garh-taj-safari",
+]);
+
 export default async function HotelPage({
   params,
 }: {
@@ -125,7 +135,7 @@ export default async function HotelPage({
 
   return (
     <article className="pb-8">
-      {hotel.status === "restoration" && <aside className="mt-8 border border-line bg-paper-2 p-6" aria-label="Hotel status">
+      {hotel.status === "restoration" && <aside className="my-8 border border-line bg-paper-2 p-6" aria-label="Hotel status">
         <h2 className="text-xl font-semibold">Closed for restoration</h2>
         <p className="mt-2">{hotel.statusNote}</p>
         <p className="mt-2">The archive below is retained for context. It should not be used to plan a current stay.</p>
@@ -141,47 +151,48 @@ export default async function HotelPage({
         ])}
       />
       {/* ===== HERO ===== */}
-      <SplitHero
-        tone="plum"
+      <PhotoHero
         image={hotel.heroImage}
         alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
         objectPosition={hotel.heroObjectPosition}
+        framed={SMALL_PHOTOS.has(hotel.slug)}
       >
-        {hotel.rating !== undefined && (
-          <p aria-label={`${hotel.rating} out of 5`} className="mb-auto hidden pb-10 font-display text-8xl font-light leading-none tracking-[-0.05em] lg:block">
-            {hotel.rating.toFixed(1)}
-            <span className="text-3xl tracking-normal text-paper/60"> / 5</span>
-          </p>
-        )}
-        <p className="text-paper/75">
+        <p className="text-lg">
           {hotel.city}, {hotel.country}
-          {hotel.rating !== undefined && <span className="lg:hidden"> · {hotel.rating.toFixed(1)} out of 5</span>}
         </p>
-        <h1 className="font-display mt-2 text-5xl leading-[0.94] tracking-[-0.035em] sm:text-7xl">
+        <h1 className="font-display mt-3 text-5xl leading-[0.96] tracking-[-0.035em] sm:text-7xl lg:text-8xl">
           <Title>{hotel.name}</Title>
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-snug text-paper/85 sm:text-xl">{hotel.tagline}.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance sm:text-xl">{hotel.tagline}.</p>
         {hotel.status !== "restoration" ? (
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-8">
             <BookingLink
               href={booking.url}
               hotel={hotel.slug}
               network={booking.network}
               tracked={booking.tracked}
               placement="review-header"
-              className="block w-full rounded-full bg-orange px-8 py-4 text-center font-semibold text-ink transition-colors hover:bg-apricot sm:w-auto"
+              className="inline-block rounded-full bg-orange px-9 py-4 font-semibold text-ink transition-colors hover:bg-apricot"
             >
               {bookingLabel}
             </BookingLink>
-            <p className="w-full text-center text-sm text-paper/75 sm:w-auto sm:text-left">
+            <p className="mt-3 text-sm">
               {booking.tracked ? `${booking.network} partner link. We may earn a commission.` : `Opens ${booking.network === "the hotel" ? "the hotel\u2019s own site" : booking.network}.`}
             </p>
           </div>
         ) : <p className="mt-7 font-semibold">Closed for restoration</p>}
-      </SplitHero>
+      </PhotoHero>
 
       {/* ===== FACTS ===== */}
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-b border-line py-8 lg:grid-cols-4 lg:gap-x-10 lg:py-10">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-line py-8 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-10 lg:py-12">
+        {hotel.rating !== undefined && (
+          <div className="col-span-2 sm:col-span-3 lg:shrink-0">
+            <dt className="text-sm text-ink-soft">Our rating</dt>
+            <dd className="font-display mt-1 text-6xl leading-none font-light tracking-[-0.05em] text-ink">
+              {hotel.rating.toFixed(1)}<span className="text-xl tracking-normal text-ink-soft"> out of 5</span>
+            </dd>
+          </div>
+        )}
         {hotel.quickFacts.map((fact) => (
           <div key={fact.label}>
             <dt className="text-sm text-ink-soft">{fact.label}</dt>
@@ -377,7 +388,7 @@ export default async function HotelPage({
       </section>
 
       {shortlist && (
-        <aside className="mx-auto mt-12 max-w-3xl border border-line bg-paper-2 p-6 sm:p-8">
+        <aside className="mx-auto mt-14 max-w-3xl">
           <h2 className="font-display text-3xl text-ink">
             Is {hotel.name} the right stay for your trip?
           </h2>
@@ -393,21 +404,14 @@ export default async function HotelPage({
 
       {/* ===== RELATED ===== */}
       <section className="mt-20">
-        <div>
-          <h2 className="font-display text-4xl leading-none tracking-[-0.03em] text-ink sm:text-6xl"><span className="font-light">You may </span><span className="font-semibold">also like</span></h2>
-        </div>
+        <SectionHeading light="You may" bold="also like" href="/hotels" link="All reviews" />
         <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((h) => (
-            <HotelCard key={h.slug} hotel={h} size="sm" />
+            <HotelCard key={h.slug} hotel={h} />
           ))}
         </div>
       </section>
 
-      <div className="mt-16 text-center">
-        <Link href="/hotels" className="text-sm font-semibold text-brass-deep hover:underline">
-          ← Back to all hotels
-        </Link>
-      </div>
     </article>
   );
 }

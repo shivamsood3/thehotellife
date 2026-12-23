@@ -3,10 +3,11 @@ import Link from "next/link";
 import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
 import { hotels, getFeatured, regions, type Region } from "@/content/hotels";
 import JsonLd, { faqSchema } from "@/components/JsonLd";
-import { bestHotelsLists } from "@/content/best-hotels";
+import { cityEntries } from "@/lib/cities";
 import { articles } from "@/content/articles";
 import { collections } from "@/content/collections";
 import CityIndex from "@/components/CityIndex";
+import SectionHeading from "@/components/SectionHeading";
 import Title from "@/components/Title";
 
 import type { Metadata } from "next";
@@ -48,21 +49,6 @@ const REGION_PATHS: Record<Region, string> = {
   "Middle East & Africa": "/destinations/mea",
 };
 
-const CITY_RANKING_IMAGES: Record<string, string> = {
-  "new-york": "/cities/new-york.jpg",
-  paris: "/cities/paris.jpg",
-  london: "/cities/london.jpg",
-  "hong-kong": "/cities/hong-kong.jpg",
-  singapore: "/cities/singapore.jpg",
-  bangkok: "/cities/bangkok.jpg",
-  udaipur: "/cities/udaipur.jpg",
-  jodhpur: "/cities/jodhpur.jpg",
-  jaipur: "/cities/jaipur.jpg",
-  goa: "/cities/goa.jpg",
-  "new-delhi": "/cities/new-delhi.jpg",
-  mumbai: "/cities/mumbai.jpg",
-};
-
 const bySlug = (slug: string) => hotels.find((hotel) => hotel.slug === slug);
 
 /** Suggestions for the finder: every city we review, once. */
@@ -78,15 +64,6 @@ export default function Home() {
     .filter((hotel) => hotel.slug !== leadHotel.slug && hotel.slug !== editorPick.slug)
     .slice(0, 4);
   const [leadStory, ...moreStories] = articles.slice(0, 4);
-  const cities = bestHotelsLists
-    .filter((list) => !list.theme)
-    .map((list) => ({
-      slug: list.slug,
-      city: list.destination,
-      country: list.country,
-      image: CITY_RANKING_IMAGES[list.slug] ?? list.heroImage,
-      alt: list.heroAlt ?? `${list.destination}, ${list.country}`,
-    }));
 
   return (
     <div>
@@ -271,7 +248,7 @@ export default function Home() {
           shortens the crawl path and passes them homepage authority. */}
       <section className="mt-20 lg:mt-32">
         <SectionHeading light="Ten best," bold="city by city" href="/best-hotels" link="All rankings" />
-        <CityIndex cities={cities} />
+        <CityIndex cities={cityEntries} />
         <p className="mt-10 max-w-3xl text-lg leading-relaxed text-ink-soft">
           Planning a celebration? See our{" "}
           <Link href="/best-hotels/destination-wedding-hotels-india" className="font-semibold text-ink underline decoration-1 underline-offset-4 hover:text-brass-deep">
@@ -349,20 +326,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-function SectionHeading({ light, bold, href, link }: { light: string; bold: string; href: string; link: string }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <h2 className="font-display text-4xl leading-none tracking-[-0.03em] text-ink sm:text-6xl">
-        <span className="font-light">{light} </span>
-        <span className="font-semibold">{bold}</span>
-      </h2>
-      <Link href={href} className="font-semibold text-ink underline decoration-1 underline-offset-4 hover:text-brass-deep">
-        {link}
-      </Link>
     </div>
   );
 }

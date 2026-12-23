@@ -143,6 +143,12 @@ body {
     text-wrap: balance;
   }
 
+  .pill-select {
+    appearance: none;
+    background: var(--paper) right 1.1rem center / 12px 8px no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%234A1D34' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
   /* Edge-to-edge band inside the centred page column. */
   .bleed {
     width: 100vw;

@@ -1,35 +1,28 @@
 import type { Metadata } from "next";
-import Search, { type SearchItem } from "@/components/Search";
-import { bestHotelsLists } from "@/content/best-hotels";
-
-const rankings: SearchItem[] = bestHotelsLists.map((list) => ({
-  type: "Ranking",
-  title: list.title,
-  sub: `${list.destination} · Ranked list`,
-  href: `/best-hotels/${list.slug}`,
-  haystack: `${list.title} ${list.destination}`.toLowerCase(),
-}));
+import Search from "@/components/Search";
+import { searchData } from "@/lib/search-index";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search The Hotel Life's reviews and guides by hotel, city, country or region.",
+  description: "Search The Hotel Life's reviews, ranked city lists, guides and stories by hotel, city, country or reason to travel.",
   robots: { index: false },
 };
 
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   const { q } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] : q) ?? "";
 
   return (
-    <div className="mx-auto max-w-2xl py-12 sm:py-16">
-      <header className="mb-8">
-        <span className="eyebrow">Find your stay</span>
-        <h1 className="font-display mt-2 text-4xl font-medium text-ink sm:text-5xl">Search</h1>
-      </header>
-      <Search initialQuery={q ?? ""} rankings={rankings} />
+    <div className="pt-10 pb-8 lg:pt-14">
+      <h1 className="font-display mb-7 text-center text-4xl leading-none tracking-[-0.035em] text-ink sm:text-6xl">
+        <span className="font-light">Where </span>
+        <span className="font-semibold">to next?</span>
+      </h1>
+      <Search initialQuery={query} data={searchData} />
     </div>
   );
 }
