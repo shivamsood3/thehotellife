@@ -8,7 +8,14 @@ export default function PWARegistration() {
 
     // Development reuses file names, so an offline copy would show old styles.
     if (process.env.NODE_ENV !== "production") {
-      navigator.serviceWorker.getRegistrations().then((all) => all.forEach((item) => item.unregister()));
+      const wasControlled = Boolean(navigator.serviceWorker.controller);
+      const clear = async () => {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((item) => item.unregister()));
+        await Promise.all((await caches.keys()).map((key) => caches.delete(key)));
+        if (wasControlled) window.location.reload();
+      };
+      clear().catch(() => {});
       return;
     }
 
