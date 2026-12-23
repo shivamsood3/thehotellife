@@ -442,3 +442,23 @@ assertRankedListDepth(bestHotelsLists, 1_500);
 
 export const getBestHotelsList = (slug: string) =>
   bestHotelsLists.find((list) => list.slug === slug);
+
+/**
+ * Stable id for a listed hotel in the click records: the review slug when there
+ * is one, so list and review clicks add up together, otherwise the name as a
+ * slug. Never the rank, which changes whenever a list is reordered.
+ */
+export const listedHotelId = (hotel: Pick<BestHotelEntry, "name" | "reviewSlug">): string =>
+  hotel.reviewSlug ??
+  hotel.name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 80);
+
+const listedHotelIds = new Set(bestHotelsLists.flatMap((list) => list.hotels.map(listedHotelId)));
+
+export const isListedHotelId = (id: string): boolean => listedHotelIds.has(id);

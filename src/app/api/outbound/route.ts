@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { recordClick } from "@/lib/affiliate-clicks";
 import { getHotel } from "@/content/hotels";
+import { isListedHotelId } from "@/content/best-hotels";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,10 +28,10 @@ export async function POST(req: Request) {
 
   const hotel = String(body.hotel ?? "").slice(0, 80);
 
-  // Only count slugs we actually publish. Without this the endpoint is an
+  // Only count hotels we actually publish, as a review or on a ranked list. Without this the endpoint is an
   // open write into our own revenue reporting, and a single scripted loop
   // could make one property look like the best performer on the site.
-  if (!hotel || !getHotel(hotel)) {
+  if (!hotel || !(getHotel(hotel) || isListedHotelId(hotel))) {
     return new NextResponse(null, { status: 204 });
   }
 

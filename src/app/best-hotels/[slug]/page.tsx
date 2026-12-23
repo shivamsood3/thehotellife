@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bestHotelsLists, getBestHotelsList } from "@/content/best-hotels";
+import { bestHotelsLists, getBestHotelsList, listedHotelId } from "@/content/best-hotels";
 import { getHotel } from "@/content/hotels";
 import { authorPath } from "@/content/authors";
 import { hotelsComAffiliateLink, primaryBookingLink, type BookingLink as BookingDestination } from "@/lib/affiliate";
@@ -240,7 +240,7 @@ export default async function BestHotelsPage({
                     )}
                     {review?.status === "restoration" ? <p className="text-sm font-semibold">Closed for restoration</p> : <BookingLink
                       href={booking.url}
-                      hotel={hotel.name}
+                      hotel={listedHotelId(hotel)}
                       network={booking.network}
                       tracked={booking.tracked}
                       placement="best-hotels-list"
