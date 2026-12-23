@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-hotel-life-shell-v1";
+const CACHE_NAME = "the-hotel-life-shell-v2";
 const APP_SHELL = [
   "/",
   "/site.webmanifest",
@@ -51,6 +51,10 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+
+  // Keep only files whose address changes when their content does. Page data
+  // must always come from the network, or readers are shown old pages.
+  if (!/^\/(_next\/static|resized)\//.test(url.pathname)) return;
 
   event.respondWith(
     caches.match(request).then(

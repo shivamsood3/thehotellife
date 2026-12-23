@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import imageSizes from "./src/lib/image-sizes.json";
 
 /**
  * Content-Security-Policy
@@ -68,32 +69,12 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    // Photo addresses never change their picture, so keep each resized copy for 31 days.
-    // If a photo in /public is replaced, give the new file a new name.
-    // The four-hour default would ask Wikimedia again and again, and it refuses bursts.
-    minimumCacheTTL: 2678400,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-      ...[
-        "media.sixsenses.com",
-        "www.aman.com",
-        "www.passalacqua.it",
-        "dam.kerzner.com",
-        "thebrando.com",
-        "picasso.rosewoodhotelgroup.com",
-        "www.thejohrijaipur.com",
-        "tablecells.com",
-        "thelodhi.com",
-        "www.theleela.com",
-        "live.staticflickr.com",
-        "www.oberoihotels.com",
-        "upload.wikimedia.org",
-      ].map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**" })),
-    ],
+    // Vercel's resizing service is metered and fails once its limit is used up,
+    // so photos are resized at build time. See src/lib/image-loader.ts.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: imageSizes.device,
+    imageSizes: imageSizes.small,
   },
 
   async headers() {
@@ -108,6 +89,11 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        // If a photo in /public is replaced, give the new file a new name.
+        source: "/resized/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2678400" }],
       },
     ];
   },

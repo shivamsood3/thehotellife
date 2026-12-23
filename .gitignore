@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# resized photos, made by every build
+/public/resized/
+
 # production
 /build
 
