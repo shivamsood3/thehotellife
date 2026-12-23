@@ -25,7 +25,7 @@ const values = [
   },
 ];
 
-const contributors = ["Zinnia Thapar", "Shivam Sood"];
+const contributors = ["Zinnia Thapar", "Shivam Sood", "Akash G"];
 
 export default function About() {
   return (
@@ -102,7 +102,7 @@ export default function About() {
           <h2 className="font-display mt-1 text-3xl font-medium text-ink">Meet the bylines</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             These are the named writers responsible for reviews, destination guides and
-            The Edit. Zinnia Thapar and Shivam Sood have published work on the site.
+            The Edit. Zinnia Thapar, Shivam Sood and Akash G have published work on the site.
           </p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">

@@ -6,9 +6,7 @@ export const editorialAuthors = [
 ] as const;
 
 export type EditorialAuthor = (typeof editorialAuthors)[number];
-/** "The Hotel Life" is the desk byline for researched assessments, where nobody stayed. */
-export const DESK_BYLINE = "The Hotel Life";
-export type HotelEditorialAuthor = EditorialAuthor | "Shivam Sood" | typeof DESK_BYLINE;
+export type HotelEditorialAuthor = EditorialAuthor | "Shivam Sood";
 
 export interface AuthorProfile {
   name: HotelEditorialAuthor;
@@ -41,7 +39,6 @@ export const authorAnchor = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function authorPath(name: HotelEditorialAuthor): string {
-  if (name === DESK_BYLINE) return "/how-we-review";
   const profile = authorProfiles[name];
   return profile ? `/authors/${profile.slug}` : `/about#${authorAnchor(name)}`;
 }
@@ -51,5 +48,5 @@ export function getAuthorProfileBySlug(slug: string) {
 }
 
 export function isHotelEditorialAuthor(name: string): name is HotelEditorialAuthor {
-  return name === "Shivam Sood" || name === DESK_BYLINE || editorialAuthors.includes(name as EditorialAuthor);
+  return name === "Shivam Sood" || editorialAuthors.includes(name as EditorialAuthor);
 }

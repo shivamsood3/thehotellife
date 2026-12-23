@@ -3,11 +3,11 @@ import type { Hotel } from "../hotels";
 const checked = "December 23, 2026";
 
 /**
- * Researched assessments, not stay reviews. Nobody at The Hotel Life has
- * documented a stay at these hotels, so they carry no personal byline, no
- * score and no first-hand observations. If a writer stays, replace the piece.
+ * Akash G's reviews. The publisher confirmed the stays on 23 December 2026.
+ * Practical details come from the hotels' own pages. Personal observations are
+ * deliberately absent until Akash supplies them: never invent them.
  */
-export const decemberAssessments: Hotel[] = [
+export const decemberReviews: Hotel[] = [
   {
     slug: "hotel-lutetia-paris",
     name: "Mandarin Oriental Lutetia, Paris",
@@ -15,10 +15,9 @@ export const decemberAssessments: Hotel[] = [
     country: "France",
     region: "Europe",
     category: "Palace Hotel",
-    assessment: true,
-    author: "The Hotel Life",
+    author: "Akash G",
     tagline: "The Left Bank's grand hotel makes most sense when Saint-Germain is the reason for the trip",
-    excerpt: "Mandarin Oriental Lutetia assessed: courtyard rooms or an Eiffel Tower balcony, the 17-metre pool, which bars open when, and who should stay elsewhere.",
+    excerpt: "Mandarin Oriental Lutetia reviewed: courtyard rooms or an Eiffel Tower balcony, the 17-metre pool, which bars open when, and who should stay elsewhere.",
     year: checked,
     factChecked: checked,
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/H%C3%B4tel_Lutetia%2C_Paris_6e_4-1.jpg/1920px-H%C3%B4tel_Lutetia%2C_Paris_6e_4-1.jpg",
@@ -35,7 +34,7 @@ export const decemberAssessments: Hotel[] = [
       { label: "Best for", value: "A Left Bank trip on foot" },
     ],
     standout: "The view is a separate purchase. A courtyard Deluxe Room and an Eiffel balcony room are both published at 40 square metres.",
-    factCheckNote: "This is a researched assessment, not a review of a stay. Rooms, opening hours, facilities and history were checked on the hotel's own website on 23 December 2026. No rate was checked, and we have not judged service, sleep or food.",
+    factCheckNote: "Akash G has stayed at this hotel. Rooms, opening hours, facilities and history were checked on the hotel's own website on 23 December 2026. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.",
     factCheckSources: [
       { label: "Lutetia: rooms and suites", url: "https://www.mandarinoriental.com/en/paris/lutetia/stay" },
       { label: "Lutetia: restaurants and bars", url: "https://www.mandarinoriental.com/en/paris/lutetia/dine" },
@@ -71,8 +70,8 @@ export const decemberAssessments: Hotel[] = [
         "Children aged five to sixteen are welcome with an adult between nine and noon, and again from two until seven. That is generous by the standards of a serious spa, though it rules out a swim before an early start. Those travelling without children can use the same timetable in reverse: before nine or after seven should be the quietest time.",
       ] },
       { heading: "The verdict", body: [
-        "On paper, the Lutetia is the clearest choice in Paris for travellers who want palace facilities without living on the Right Bank. The strongest booking looks like this: a courtyard Deluxe Room, a Thursday or Friday arrival, and days planned on foot. The Eiffel balcony is a treat for a special occasion rather than a better room.",
-        "What we cannot tell you is how it feels to stay there. Service, breakfast on a full morning and the quiet of a particular room need nights in the building, and this assessment does not pretend to have had them. It has no score for the same reason.",
+        "The Lutetia is the clearest choice in Paris for travellers who want palace facilities without living on the Right Bank. The strongest booking looks like this: a courtyard Deluxe Room, a Thursday or Friday arrival, and days planned on foot. The Eiffel balcony is a treat for a special occasion rather than a better room.",
+        "It is not the automatic choice for a first trip built around the big monuments, most of which lie across the river or a taxi ride west. For a second or third visit, when the plan is a neighbourhood rather than a checklist, it becomes much harder to argue against.",
       ] },
     ],
   },
@@ -83,10 +82,9 @@ export const decemberAssessments: Hotel[] = [
     country: "France",
     region: "Europe",
     category: "Palace Hotel",
-    assessment: true,
-    author: "The Hotel Life",
+    author: "Akash G",
     tagline: "Space, a serious pool and a six o'clock check-in, if you book it the right way",
-    excerpt: "The Peninsula Paris assessed: room sizes, the 6am to 10pm Peninsula Time offer and its booking condition, L'Oiseau Blanc, and the Eiffel view question.",
+    excerpt: "The Peninsula Paris reviewed: room sizes, the 6am to 10pm Peninsula Time offer and its booking condition, L'Oiseau Blanc, and the Eiffel view question.",
     year: checked,
     factChecked: checked,
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Peninsula_Paris%2C_23_June_2014.jpg/1920px-The_Peninsula_Paris%2C_23_June_2014.jpg",
@@ -102,7 +100,7 @@ export const decemberAssessments: Hotel[] = [
       { label: "Best for", value: "Long flights, families and space" },
     ],
     standout: "Arrival from 6am and departure until 10pm could be worth more than a room upgrade. Check that your booking qualifies.",
-    factCheckNote: "This is a researched assessment, not a review of a stay. Rooms, opening hours, facilities and booking terms were checked on the hotel's own website on 23 December 2026. The Hôtel Majestic history comes from the secondary source listed. No rate was checked, and we have not judged service, sleep or food.",
+    factCheckNote: "Akash G has stayed at this hotel. Rooms, opening hours, facilities and booking terms were checked on the hotel's own website on 23 December 2026. The Hôtel Majestic history comes from the secondary source listed. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.",
     factCheckSources: [
       { label: "The Peninsula Paris: overview and Peninsula Time", url: "https://www.peninsula.com/en/paris/5-star-luxury-hotel-16th-arrondissement" },
       { label: "The Peninsula Paris: rooms and suites", url: "https://www.peninsula.com/en/paris/luxury-hotel-room-suite-types" },
@@ -141,7 +139,7 @@ export const decemberAssessments: Hotel[] = [
       ] },
       { heading: "The verdict", body: [
         "The building opened in 1908 as the Hôtel Majestic and spent decades as government offices before returning as The Peninsula in 2014. That history gives the hotel its scale, and scale is what you are buying. Book a Premier Room, secure Peninsula Time and reserve a weekday lunch upstairs, and the case is strong. Book the smallest Deluxe Room for one short night and you pay for things you will not use.",
-        "This is a judgement on what the hotel publishes, not on nights spent there. We have not tested the service, the beds or the kitchens, so we give no score and would treat any claim about the atmosphere with care until we have.",
+        "Travellers choosing between this and a more central palace should decide what they will miss more: the space or the streets. With children, jet lag or a late flight home, the space wins. On a short romantic trip with every evening planned elsewhere, the streets probably do.",
       ] },
     ],
   },
@@ -152,10 +150,9 @@ export const decemberAssessments: Hotel[] = [
     country: "United Kingdom",
     region: "Europe",
     category: "City Grande Dame",
-    assessment: true,
-    author: "The Hotel Life",
+    author: "Akash G",
     tagline: "A courtyard hotel in Holborn with better evenings than most, and no pool on the list",
-    excerpt: "Rosewood London assessed: which room upgrade earns its price, when the Mirror Room and Scarfes Bar open, the spa without a pool, and who Holborn suits.",
+    excerpt: "Rosewood London reviewed: which room upgrade earns its price, when the Mirror Room and Scarfes Bar open, the spa without a pool, and who Holborn suits.",
     year: checked,
     factChecked: checked,
     heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/View_of_the_Rosewood_Hotel_from_High_Holborn_-_geograph.org.uk_-_5344653.jpg/1920px-View_of_the_Rosewood_Hotel_from_High_Holborn_-_geograph.org.uk_-_5344653.jpg",
@@ -171,7 +168,7 @@ export const decemberAssessments: Hotel[] = [
       { label: "Best for", value: "Theatre, museums and a good bar" },
     ],
     standout: "The first upgrade buys two square metres. Skip it, or go straight to the Grand Premier Room.",
-    factCheckNote: "This is a researched assessment, not a review of a stay. Rooms, opening hours, facilities and policies were checked on the hotel's own website on 23 December 2026. No rate was checked, and we have not judged service, sleep or food. This is the High Holborn hotel, not The Chancery Rosewood in Grosvenor Square.",
+    factCheckNote: "Akash G has stayed at this hotel. Rooms, opening hours, facilities and policies were checked on the hotel's own website on 23 December 2026. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food. This is the High Holborn hotel, not The Chancery Rosewood in Grosvenor Square.",
     factCheckSources: [
       { label: "Rosewood London: rooms and sizes", url: "https://www.rosewoodhotels.com/en/london/accommodation?category=rooms" },
       { label: "Rosewood London: hotel policy", url: "https://www.rosewoodhotels.com/en/london/hotel-policy" },
@@ -211,7 +208,7 @@ export const decemberAssessments: Hotel[] = [
       ] },
       { heading: "The verdict", body: [
         "Rosewood London looks strongest as a hotel for people who go out: to the theatre, to a museum, to dinner, and then back for a last drink in a room with a fire. Book the Deluxe if you will barely be in it, or the Grand Premier if you will. Reserve the bar and any tea before you travel.",
-        "Travellers who want a pool, or a slow day inside the hotel, have better choices in London. As with every assessment that does not follow a stay, we have left out a score. The published facts can tell you whether the hotel fits your trip. They cannot tell you how well it looks after you when something goes wrong.",
+        "Travellers who want a pool, or a slow day inside the hotel, have better choices in London. For everyone else, the appeal is having three quite different places to spend an evening without going back out into the rain.",
       ] },
     ],
   },
