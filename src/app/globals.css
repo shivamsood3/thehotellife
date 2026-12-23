@@ -17,6 +17,10 @@
   --orange: #F58220;
   --orange-deep: #B85C0E; /* for small type where orange is needed */
   --linen: #F7F5F4;
+  /* Section tints of the brand cyan, orange and plum. Plum type on all. */
+  --sky: #CDE9F4;
+  --apricot: #FAD8B6;
+  --rose: #E9D3DD;
 
   /* Semantic tokens. Names kept from the previous system so every existing
      utility class re-skins to the new brand without markup changes. */
@@ -53,10 +57,13 @@
   --color-orange: var(--orange);
   --color-orange-deep: var(--orange-deep);
   --color-linen: var(--linen);
+  --color-sky: var(--sky);
+  --color-apricot: var(--apricot);
+  --color-rose: var(--rose);
 
   --font-brand: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
   --font-sans: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
 }
 
 * {
@@ -73,6 +80,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 /* Installed PWA launch frame. Browsers own the native splash screen; this
@@ -119,24 +127,36 @@ body {
   to { opacity: 0; visibility: hidden; }
 }
 
-/* Utility: fine uppercase eyebrow label */
-.eyebrow {
-  font-family: var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--brass-deep);
-}
+/* Components sit in a layer so weight, size and tracking utilities can
+   override them at the point of use. */
+@layer components {
+  .eyebrow {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
 
-/* Display helper: the editorial serif. Regular weight, because the size and
-   the optical cut carry the emphasis. */
-.font-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  letter-spacing: -0.018em;
-  text-wrap: balance;
+  .font-display {
+    font-family: var(--font-brand);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* Edge-to-edge band inside the centred page column. */
+  .bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  .bleed-pad {
+    padding-inline: max(1rem, calc((100vw - 1400px) / 2 + 1rem));
+  }
+  @media (min-width: 40rem) {
+    .bleed-pad { padding-inline: max(1.5rem, calc((100vw - 1400px) / 2 + 1.5rem)); }
+  }
+  @media (min-width: 64rem) {
+    .bleed-pad { padding-inline: max(2.5rem, calc((100vw - 1400px) / 2 + 2.5rem)); }
+  }
 }
 
 /* Explicit brand-face helper for the logo lockup */
@@ -156,44 +176,29 @@ body {
   font-optical-sizing: auto;
 }
 
-/* Hero scrim: keeps white overlay text readable on any photograph.
-   Two stacked gradients - a strong bottom-up wash where the headline sits,
-   plus a gentle left-side darkening for left-aligned text - and a soft
-   text shadow so type stays legible even over bright, busy images. */
-.hero-scrim {
-  background:
-    linear-gradient(
-      to top,
-      rgb(0 0 0 / 0.88) 0%,
-      rgb(0 0 0 / 0.72) 22%,
-      rgb(0 0 0 / 0.45) 45%,
-      rgb(0 0 0 / 0.18) 68%,
-      rgb(0 0 0 / 0.28) 100%
-    ),
-    linear-gradient(
-      to right,
-      rgb(0 0 0 / 0.45) 0%,
-      rgb(0 0 0 / 0.12) 55%,
-      rgb(0 0 0 / 0) 100%
-    );
-}
-
-.hero-text {
-  text-shadow: 0 1px 24px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
-}
-
-/* Eyebrow sitting on a photograph: signal cyan is too dark to read against
-   an image, so lift it to a pale tint and add the same shadow. */
-.eyebrow-hero {
-  color: #7FD8F5;
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.65);
-}
-
-/* Thin cyan divider */
 .rule-brass {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan) 20%, var(--cyan) 80%, transparent);
-  opacity: 0.5;
+  background: var(--line);
+}
+
+/* The logo's door hanger as a photo frame. The path is the brand artwork
+   (120 x 190), so the aspect ratio must stay fixed. */
+.hanger {
+  aspect-ratio: 120 / 190;
+  -webkit-mask: var(--hanger) center / 100% 100% no-repeat;
+  mask: var(--hanger) center / 100% 100% no-repeat;
+  --hanger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 190' preserveAspectRatio='none'%3E%3Cpath d='M84 0A36 36 0 0 1 120 36V154A36 36 0 0 1 84 190H36A36 36 0 0 1 0 154V36A36 36 0 0 1 36 0H43V35.67A25 25 0 1 0 77 35.67V0Z'/%3E%3C/svg%3E");
+}
+.hanger-swing { transform-origin: 50% 17%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .hanger-swing { animation: hanger-swing 1.5s ease-in-out; }
+}
+@keyframes hanger-swing {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(5deg); }
+  42% { transform: rotate(-3.5deg); }
+  66% { transform: rotate(2deg); }
+  84% { transform: rotate(-0.8deg); }
 }
 
 /* Ad slot chrome */
@@ -221,43 +226,40 @@ body {
 
 /* Editorial article typography */
 .prose-editorial {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
   color: #4B2A3A;
-  font-size: 1.25rem;
-  line-height: 1.65;
+  font-size: 1.15rem;
+  line-height: 1.7;
 }
-.prose-editorial p { margin-bottom: 1.15em; text-wrap: pretty; }
+.prose-editorial p { margin-bottom: 1.2em; text-wrap: pretty; }
 .prose-editorial h2 {
-  font-weight: 500;
-  letter-spacing: -0.018em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: var(--ink);
-  font-size: 2rem;
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.35rem);
+  line-height: 1.08;
   text-wrap: balance;
-  margin: 1.7em 0 0.5em;
+  margin: 1.7em 0 0.6em;
+  scroll-margin-top: 2rem;
 }
+.prose-editorial > div:first-child > h2:first-child { margin-top: 0; }
 .prose-editorial h3 {
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-size: 1.4rem;
+  line-height: 1.2;
   margin: 1.4em 0 0.4em;
 }
 .prose-editorial blockquote {
-  font-style: italic;
-  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.15rem);
-  line-height: 1.28;
-  letter-spacing: -0.012em;
+  font-weight: 300;
+  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   color: var(--ink);
-  margin: 1.5em 0;
+  margin: 1.4em 0;
 }
 .prose-editorial strong { color: var(--ink); font-weight: 600; }
-/* Notes, sources and captions inside an article stay in the UI face. */
-.prose-editorial .not-prose,
-.prose-editorial .text-sm,
-.prose-editorial .text-xs { font-family: var(--font-sans); }
 
 :where(a, button, summary):focus-visible {
   outline: 2px solid var(--cyan-deep);
@@ -281,7 +283,11 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
 }
 
+.city-fade { animation: city-fade 0.35s ease-out; }
+@keyframes city-fade { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .city-fade { animation: none; }
   html { scroll-behavior: auto; }
   .card-zoom img { transition: none; }
   .card-zoom:hover img { transform: none; }

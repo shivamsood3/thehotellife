@@ -64,7 +64,7 @@ export default function Advertise() {
   return (
     <div className="pb-8">
       {/* Hero */}
-      <section className="mt-6 rounded-md bg-ink px-6 py-16 text-paper sm:px-12">
+      <section className="mt-6 bg-ink px-6 py-16 text-paper sm:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">Partner With Us</span>
           <h1 className="font-display mt-3 text-4xl font-medium leading-tight sm:text-5xl">
@@ -82,7 +82,7 @@ export default function Advertise() {
               <div className="font-display text-3xl font-medium text-brass-deep sm:text-4xl">
                 {s.value}
               </div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-paper/50">
+              <div className="mt-1 text-sm text-paper/50">
                 {s.label}
               </div>
             </div>
@@ -107,11 +107,11 @@ export default function Advertise() {
           {formats.map((f) => (
             <div
               key={f.name}
-              className="grid gap-4 rounded-md border border-line bg-white p-6 sm:grid-cols-[1.4fr_2fr_auto] sm:items-center sm:gap-8 sm:p-8"
+              className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-[1.4fr_2fr_auto] sm:items-center sm:gap-8 sm:p-8"
             >
               <div>
                 <h3 className="font-display text-xl font-medium text-ink">{f.name}</h3>
-                <p className="mt-1 text-xs uppercase tracking-widest text-brass-deep">
+                <p className="mt-1 text-sm text-brass-deep">
                   {f.partner}
                 </p>
                 <p className="mt-2 text-xs text-ink-muted">{f.spec}</p>
@@ -124,7 +124,7 @@ export default function Advertise() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto mt-16 max-w-2xl rounded-md border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
+      <section className="mx-auto mt-16 max-w-2xl border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
         <span className="eyebrow">Let&apos;s talk</span>
         <h2 className="font-display mt-3 text-3xl font-medium text-ink">
           Request the full media kit
@@ -135,7 +135,7 @@ export default function Advertise() {
         </p>
         <a
           href="mailto:shiv@hacococapital.com?subject=The%20Hotel%20Life%20media%20kit"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3 text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brass-deep"
         >
           Email shiv@hacococapital.com
         </a>

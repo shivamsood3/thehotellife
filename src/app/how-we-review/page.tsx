@@ -40,7 +40,7 @@ export default function HowWeReview() {
     <div className="pb-8">
       <header className="mt-10 max-w-2xl">
         <span className="eyebrow">Our Methodology</span>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           How We Review
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -95,7 +95,7 @@ export default function HowWeReview() {
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {criteria.map((c) => (
-            <div key={c.title} className="rounded-md border border-line bg-white p-6">
+            <div key={c.title} className="border border-line bg-white p-6">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-display text-xl font-medium text-ink">{c.title}</h3>
               </div>
@@ -112,7 +112,7 @@ export default function HowWeReview() {
         </p>
         <Link
           href="/hotels"
-          className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep"
+          className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brass-deep"
         >
           See the reviews →
         </Link>

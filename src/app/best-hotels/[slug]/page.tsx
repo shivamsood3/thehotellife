@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bestHotelsLists, getBestHotelsList } from "@/content/best-hotels";
 import { getHotel } from "@/content/hotels";
 import { authorPath } from "@/content/authors";
 import { hotelsComAffiliateLink, primaryBookingLink, type BookingLink as BookingDestination } from "@/lib/affiliate";
+import SplitHero from "@/components/SplitHero";
 import BookingLink from "@/components/BookingLink";
 import JsonLd, {
   bestHotelsListSchema,
@@ -90,28 +90,13 @@ export default async function BestHotelsPage({
         ])}
       />
 
-      <header className="mt-8">
-        <div className="relative h-[34rem] w-full overflow-hidden rounded-md sm:h-auto sm:min-h-[28rem] sm:aspect-[16/8]">
-          <Image
-            src={list.heroImage}
-            alt={list.heroAlt ?? `The best hotels in ${list.destination}, ${list.country}`}
-            fill
-            preload
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 text-white sm:p-10 lg:p-14">
-            <span className="eyebrow eyebrow-hero">The Hotel Life Shortlist · Updated {list.updated}</span>
-            <h1 className="font-display mt-3 max-w-4xl text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">
-              {list.title}
-            </h1>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {list.dek}
-            </p>
-          </div>
-        </div>
-      </header>
+      <SplitHero tone="rose" image={list.heroImage} alt={list.heroAlt ?? `The best hotels in ${list.destination}, ${list.country}`}>
+        <p className="font-medium text-ink-soft">Updated {list.updated}</p>
+        <h1 className="font-display mt-3 text-4xl font-semibold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          {list.title}
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-snug text-ink-soft">{list.dek}</p>
+      </SplitHero>
 
       {list.heroCredit && list.heroCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -147,7 +132,7 @@ export default async function BestHotelsPage({
           </p>
         )}
 
-        <aside className="mt-10 rounded-md border border-line bg-paper-2 p-6 sm:p-8">
+        <aside className="mt-10 border border-line bg-paper-2 p-6 sm:p-8">
           <h2 className="eyebrow">The list at a glance</h2>
           <ol className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {list.hotels.map((hotel) => (
@@ -171,7 +156,7 @@ export default async function BestHotelsPage({
           </h2>
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             {list.planning.map((item) => (
-              <div key={item.heading} className="rounded-md border border-line bg-white p-6">
+              <div key={item.heading} className="border border-line bg-white p-6">
                 <h3 className="font-display text-xl font-medium leading-snug text-ink">
                   {item.heading}
                 </h3>
@@ -201,15 +186,15 @@ export default async function BestHotelsPage({
               className="scroll-mt-28 border-b border-line py-12"
             >
               <div className="grid gap-5 sm:grid-cols-[4.5rem_1fr]">
-                <div className="font-display text-5xl font-medium text-brass/70">
-                  {String(hotel.rank).padStart(2, "0")}
+                <div className="font-display text-6xl font-light leading-none tracking-[-0.05em] text-ink">
+                  {hotel.rank}
                 </div>
                 <div>
                   <span className="eyebrow">{hotel.location}</span>
                   <h2 className="font-display mt-2 text-3xl font-medium text-ink sm:text-4xl">
                     {hotel.name}
                   </h2>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs uppercase tracking-widest text-ink-muted">
+                  <div className="mt-4 flex flex-wrap gap-2 text-sm text-ink-muted">
                     <span className="rounded-full border border-line px-3 py-1.5">
                       Best for: {hotel.bestFor}
                     </span>
@@ -230,7 +215,7 @@ export default async function BestHotelsPage({
                     {hotel.reviewSlug && (
                       <Link
                         href={`/hotels/${hotel.reviewSlug}`}
-                        className="rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-paper hover:bg-brass-deep"
+                        className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:bg-brass-deep"
                       >
                         Read The Hotel Life review
                       </Link>
@@ -239,7 +224,7 @@ export default async function BestHotelsPage({
                       href={hotel.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-ink hover:bg-ink hover:text-paper"
+                      className="rounded-full border border-ink px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper"
                     >
                       Visit official site ↗
                     </a>}
@@ -248,7 +233,7 @@ export default async function BestHotelsPage({
                         href={hotel.eventUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full border border-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-ink hover:bg-ink hover:text-paper"
+                        className="rounded-full border border-ink px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper"
                       >
                         Enquire about events ↗
                       </a>
@@ -259,7 +244,7 @@ export default async function BestHotelsPage({
                       network={booking.network}
                       tracked={booking.tracked}
                       placement="best-hotels-list"
-                      className="rounded-full border border-brass-deep px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-brass-deep hover:bg-brass-deep hover:text-white"
+                      className="rounded-full border border-brass-deep px-5 py-2.5 text-sm font-semibold text-brass-deep hover:bg-brass-deep hover:text-white"
                     >
                       {hotel.affiliateBooking ? `Book with ${hotel.affiliateBooking.network}` : booking.destinationType === "search" ? "Search partner availability" : booking.destinationType === "official" ? "Check direct availability" : "Compare rates"} ↗
                     </BookingLink>}
@@ -303,7 +288,7 @@ export default async function BestHotelsPage({
           </nav>
         )}
 
-        <div className="mt-12 rounded-md bg-ink p-7 text-paper sm:p-9">
+        <div className="mt-12 bg-ink p-7 text-paper sm:p-9">
           <p className="eyebrow text-paper/50">Editorial note</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-paper/70">
             This list is independently selected and contains no paid placements.

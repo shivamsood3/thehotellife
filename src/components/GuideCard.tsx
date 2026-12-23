@@ -5,7 +5,7 @@ import type { Guide } from "@/content/guides";
 export default function GuideCard({ guide }: { guide: Guide }) {
   return (
     <Link href={`/guides/${guide.slug}`} className="card-zoom group block">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-paper-2">
+      <div className="relative aspect-[3/2] overflow-hidden bg-paper-2">
         <Image
           src={guide.cardImage}
           alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`}
@@ -13,10 +13,6 @@ export default function GuideCard({ guide }: { guide: Guide }) {
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/60 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-widest text-ink-soft backdrop-blur">
-          Guide
-        </span>
       </div>
       <div className="pt-4">
         <span className="eyebrow text-ink-muted">{guide.destination}</span>

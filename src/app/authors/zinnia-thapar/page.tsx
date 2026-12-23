@@ -58,10 +58,10 @@ export default function ZinniaThaparProfile() {
           />
         </div>
         <span className="eyebrow mt-7 inline-block">Editorial profile</span>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           {profile.name}
         </h1>
-        <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-brass-deep">
+        <p className="mt-3 text-sm font-semibold text-brass-deep">
           {profile.role}
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">

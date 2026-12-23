@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Title from "@/components/Title";
 import type { Hotel } from "@/content/hotels";
 
 export function Stars({ rating }: { rating?: number }) {
@@ -38,7 +39,7 @@ export default function HotelCard({
 
   return (
     <Link href={`/hotels/${hotel.slug}`} className="card-zoom group block">
-      <div className={`relative ${aspect} overflow-hidden rounded-sm bg-paper-2`}>
+      <div className={`relative ${aspect} overflow-hidden bg-paper-2`}>
         <Image
           src={hotel.cardImage}
           alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
@@ -54,8 +55,8 @@ export default function HotelCard({
           </span>
           <Stars rating={hotel.rating} />
         </div>
-        <h3 className="font-display mt-1 text-2xl leading-tight text-ink transition-colors group-hover:text-brass-deep">
-          {hotel.name}
+        <h3 className="font-display mt-1 text-2xl leading-[1.08] text-ink transition-colors group-hover:text-brass-deep">
+          <Title>{hotel.name}</Title>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">{hotel.excerpt}</p>
         {(hotel.status === "restoration" || hotel.priceFrom !== undefined) && (

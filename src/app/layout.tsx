@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, Newsreader, Outfit } from "next/font/google";
+import { Fraunces, Inter, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -11,22 +11,13 @@ import PWARegistration from "@/components/PWARegistration";
 
 
 
-// Outfit is the brand typeface: wordmark, navigation, labels and UI copy.
+// Outfit is the only site typeface. Display lines pair Light with SemiBold,
+// the same contrast that makes up the wordmark.
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
   weight: ["300", "400", "500", "600", "700"],
-});
-
-// Newsreader is the editorial voice: headlines and long-form reading. Its
-// optical-size axis gives fine display cuts and sturdy text cuts in one family.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
 });
 
 // Partner creatives keep their own typography instead of inheriting The
@@ -132,7 +123,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${newsreader.variable} ${adFraunces.variable} ${adInter.variable} h-full`}
+      className={`${outfit.variable} ${adFraunces.variable} ${adInter.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <JsonLd data={organizationSchema} />

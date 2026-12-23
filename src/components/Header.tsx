@@ -112,7 +112,7 @@ export default function Header() {
             </Link>
             <Link
               href="/newsletter"
-              className="hidden rounded-full border border-ink px-5 py-2 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-block"
+              className="hidden rounded-full border border-ink px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-block"
             >
               Subscribe
             </Link>
@@ -152,7 +152,7 @@ export default function Header() {
               <Link
                 href="/newsletter"
                 onClick={() => setOpen(false)}
-                className="mt-4 block rounded-full bg-ink py-3 text-center text-xs font-semibold uppercase tracking-widest text-paper"
+                className="mt-4 block rounded-full bg-ink py-3 text-center text-sm font-semibold text-paper"
               >
                 Subscribe
               </Link>
@@ -160,7 +160,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={installApp}
-                  className="block w-full rounded-full border border-ink py-3 text-center text-xs font-semibold uppercase tracking-widest text-ink"
+                  className="block w-full rounded-full border border-ink py-3 text-center text-sm font-semibold text-ink"
                 >
                   Install The Hotel Life app
                 </button>

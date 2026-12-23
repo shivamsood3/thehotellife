@@ -88,7 +88,7 @@ export default function NewsletterForm({
         <button
           type="submit"
           disabled={status === "loading"}
-          className={`shrink-0 px-6 text-xs font-semibold uppercase tracking-widest transition-colors disabled:opacity-60 ${
+          className={`shrink-0 px-6 text-sm font-semibold transition-colors disabled:opacity-60 ${
             dark ? "bg-brass text-ink hover:bg-paper" : "bg-ink text-paper hover:bg-brass-deep"
           }`}
         >

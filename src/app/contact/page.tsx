@@ -42,7 +42,7 @@ export default function Contact() {
     <div className="pb-8">
       <header className="mt-10 max-w-2xl">
         <span className="eyebrow">Say Hello</span>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           Contact
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -55,7 +55,7 @@ export default function Contact() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {channels.map((c) => (
-          <div key={c.title} className="rounded-md border border-line bg-white p-7">
+          <div key={c.title} className="border border-line bg-white p-7">
             <h2 className="font-display text-xl font-medium text-ink">{c.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.body}</p>
             <a
@@ -69,7 +69,7 @@ export default function Contact() {
       </div>
 
       {/* WhatsApp CTA */}
-      <section className="mx-auto mt-16 max-w-2xl rounded-md border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
+      <section className="mx-auto mt-16 max-w-2xl border border-line bg-paper-2 px-6 py-12 text-center sm:px-12">
         <span className="eyebrow">One tap away</span>
         <h2 className="font-display mt-3 text-3xl font-medium text-ink">
           Prefer to send a quick message?
@@ -82,7 +82,7 @@ export default function Contact() {
           href={wa("Hi, I'd like to get in touch with The Hotel Life.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3 text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brass-deep"
         >
           <WhatsAppIcon />
           Chat on WhatsApp

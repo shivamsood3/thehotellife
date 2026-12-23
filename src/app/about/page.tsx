@@ -31,7 +31,7 @@ export default function About() {
   return (
     <div className="pb-8">
       {/* Hero */}
-      <div className="relative mt-6 overflow-hidden rounded-md">
+      <div className="relative mt-6 overflow-hidden">
         <div className="relative aspect-[16/9] w-full sm:aspect-[16/6]">
           <Image
             src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=80"
@@ -81,7 +81,7 @@ export default function About() {
       </div>
 
       {/* Values */}
-      <section className="mt-16 rounded-md bg-ink px-6 py-14 text-paper sm:px-12">
+      <section className="mt-16 bg-ink px-6 py-14 text-paper sm:px-12">
         <div className="mx-auto max-w-4xl">
           <span className="eyebrow">What we stand for</span>
           <div className="mt-8 grid gap-10 sm:grid-cols-3">
@@ -107,9 +107,9 @@ export default function About() {
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {contributors.map((name, index) => (
-            <div id={authorAnchor(name)} key={name} className="scroll-mt-8 rounded-md border border-line bg-white p-5">
+            <div id={authorAnchor(name)} key={name} className="scroll-mt-8 border border-line bg-white p-5">
               <div className="flex items-start justify-between gap-3">
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brass-deep">
+                <span className="text-sm font-semibold text-brass-deep">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {name === "Zinnia Thapar" && authorProfiles[name]?.image && (
@@ -148,7 +148,7 @@ export default function About() {
         </p>
         <Link
           href="/how-we-review"
-          className="mt-6 inline-block rounded-full border border-ink px-6 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-paper"
+          className="mt-6 inline-block rounded-full border border-ink px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
         >
           How We Review →
         </Link>

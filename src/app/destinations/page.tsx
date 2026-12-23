@@ -33,7 +33,7 @@ export default function DestinationsIndex() {
     <div className="pb-8">
       <header className="mt-10 max-w-2xl">
         <span className="eyebrow">Around the World</span>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           Destinations
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -51,7 +51,7 @@ export default function DestinationsIndex() {
             <Link
               key={d.slug}
               href={`/destinations/${d.slug}`}
-              className="card-zoom group grid overflow-hidden rounded-md bg-white md:grid-cols-[1.1fr_1fr]"
+              className="card-zoom group grid overflow-hidden bg-white md:grid-cols-[1.1fr_1fr]"
             >
               <div className="relative min-h-[240px] overflow-hidden md:min-h-[300px]">
                 <Image
@@ -61,7 +61,6 @@ export default function DestinationsIndex() {
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:bg-gradient-to-r" />
               </div>
               <div className="flex flex-col justify-center gap-4 p-8 lg:p-12">
                 <span className="eyebrow">

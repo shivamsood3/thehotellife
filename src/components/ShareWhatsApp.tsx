@@ -24,7 +24,7 @@ export default function ShareWhatsApp({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Share ${title} on WhatsApp`}
-      className={`inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:border-ink ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink ${className}`}
     >
       <svg
         viewBox="0 0 24 24"

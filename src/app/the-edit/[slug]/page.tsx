@@ -6,6 +6,7 @@ import { articles, getArticle } from "@/content/articles";
 import { getHotel } from "@/content/hotels";
 import HotelCard from "@/components/HotelCard";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
+import SplitHero from "@/components/SplitHero";
 import EditorialReferences from "@/components/EditorialReferences";
 import JsonLd, { articleSchema, breadcrumbSchema, editorialDateToISO } from "@/components/JsonLd";
 
@@ -77,25 +78,13 @@ export default async function ArticlePage({
         ])}
       />
       {/* Hero */}
-      <div className="relative mt-6 overflow-hidden rounded-md">
-        <div className="relative aspect-[4/5] w-full sm:aspect-[16/7]">
-          <Image
-            src={article.heroImage}
-            alt={article.imageAlt ?? article.title}
-            fill
-            preload
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="eyebrow eyebrow-hero">{article.kicker}</span>
-            <h1 className="hero-text font-display mt-3 max-w-4xl text-3xl font-medium leading-[1.1] text-white sm:text-5xl">
-              {article.title}
-            </h1>
-          </div>
-        </div>
-      </div>
+      <SplitHero contained tone="apricot" image={article.heroImage} alt={article.imageAlt ?? article.title}>
+        <p className="font-medium text-ink-soft">{article.kicker}</p>
+        <h1 className="font-display mt-3 text-4xl font-semibold leading-[1] tracking-[-0.03em] sm:text-5xl">
+          {article.title}
+        </h1>
+        <p className="mt-5 text-lg leading-snug">{article.dek}</p>
+      </SplitHero>
 
       {article.imageCredit && article.imageCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -117,9 +106,6 @@ export default async function ArticlePage({
 
       {/* Body */}
       <div className="mx-auto mt-10 max-w-2xl">
-        <p className="font-display text-2xl font-medium leading-snug text-ink">
-          {article.dek}
-        </p>
 
         <div className="prose-editorial mt-8">
           {article.sections.map((section, i) => (
@@ -160,7 +146,7 @@ export default async function ArticlePage({
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           {more.map((a) => (
             <Link key={a.slug} href={`/the-edit/${a.slug}`} className="card-zoom group">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-sm">
+              <div className="relative aspect-[3/2] overflow-hidden">
                 <Image
                   src={a.cardImage}
                   alt={a.imageAlt ?? a.title}

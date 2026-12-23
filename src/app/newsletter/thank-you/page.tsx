@@ -17,7 +17,7 @@ export default async function NewsletterThankYou({
 
   return (
     <div className="flex min-h-[62vh] items-center justify-center py-14 sm:py-20">
-      <section className="w-full max-w-2xl overflow-hidden rounded-md border border-line bg-white text-center shadow-[0_24px_80px_rgba(74,29,52,0.08)]">
+      <section className="w-full max-w-2xl overflow-hidden border border-line bg-white text-center shadow-[0_24px_80px_rgba(74,29,52,0.08)]">
         <div className="h-2 bg-gradient-to-r from-cyan via-plum to-orange" />
         <div className="px-6 py-12 sm:px-12 sm:py-16">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cyan/10 text-cyan-deep" aria-hidden="true">
@@ -37,10 +37,10 @@ export default async function NewsletterThankYou({
                 : "Thank you for joining. We’ll email you when the first edition of The Concierge is ready."}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/hotels" className="rounded-full bg-ink px-7 py-3 text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep">
+            <Link href="/hotels" className="rounded-full bg-ink px-7 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brass-deep">
               Explore hotels
             </Link>
-            <Link href="/guides" className="rounded-full border border-ink px-7 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-paper">
+            <Link href="/guides" className="rounded-full border border-ink px-7 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
               Read the guides
             </Link>
           </div>

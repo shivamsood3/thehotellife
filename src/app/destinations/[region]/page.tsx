@@ -1,10 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { destinations, getDestination } from "@/content/destinations";
 import { hotels } from "@/content/hotels";
 import { getGuidesByRegion } from "@/content/guides";
+import SplitHero from "@/components/SplitHero";
+import Title from "@/components/Title";
 import HotelCard from "@/components/HotelCard";
 import GuideCard from "@/components/GuideCard";
 
@@ -43,22 +44,15 @@ export default async function RegionPage({
   return (
     <div className="pb-8">
       {/* Hero */}
-      <div className="relative mt-6 overflow-hidden rounded-md">
-        <div className="relative aspect-[3/4] w-full sm:aspect-[16/6]">
-          <Image src={dest.heroImage} alt={`Hotels and places to stay across ${dest.name}`} fill preload className="object-cover" sizes="100vw" />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="eyebrow eyebrow-hero">Destinations</span>
-            <h1 className="hero-text font-display mt-2 text-4xl font-medium leading-tight text-white sm:text-6xl">
-              {dest.name}
-            </h1>
-          </div>
-        </div>
-      </div>
+      <SplitHero tone="rose" image={dest.heroImage} alt={`Hotels and places to stay across ${dest.name}`}>
+        <h1 className="font-display text-5xl leading-[0.94] tracking-[-0.035em] sm:text-7xl">
+          <Title>{dest.name}</Title>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">{dest.dek}</p>
+      </SplitHero>
 
       {/* Intro */}
       <div className="mx-auto mt-10 max-w-2xl">
-        <p className="font-display text-2xl font-medium leading-snug text-ink">{dest.dek}</p>
         <div className="prose-editorial mt-6">
           {dest.intro.map((p, i) => (
             <p key={i}>{p}</p>
@@ -68,7 +62,7 @@ export default async function RegionPage({
 
 
       {/* Hotels in region */}
-      <section>
+      <section className="mt-16">
         <div className="border-b border-line pb-4">
           <span className="eyebrow">The Collection</span>
           <h2 className="font-display mt-1 text-3xl font-medium text-ink">

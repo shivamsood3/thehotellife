@@ -31,7 +31,7 @@ const perks = [
 export default function Newsletter() {
   return (
     <div className="pb-8">
-      <section className="mt-6 grid overflow-hidden rounded-md bg-ink text-paper lg:grid-cols-2">
+      <section className="mt-6 grid overflow-hidden bg-ink text-paper lg:grid-cols-2">
         <div className="relative min-h-[280px] lg:min-h-full">
           <Image
             src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80"

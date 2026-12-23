@@ -17,7 +17,7 @@ export default function GuidesIndex() {
     <div className="pb-8">
       <header className="mt-10 max-w-2xl">
         <span className="eyebrow">Field Notes</span>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl">
           Travel Guides
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -29,7 +29,7 @@ export default function GuidesIndex() {
       <div className="rule-brass mt-8 w-full" />
 
       {/* Featured lead guide */}
-      <a href={`/guides/${lead.slug}`} className="card-zoom group mt-10 grid gap-8 overflow-hidden rounded-md bg-white lg:grid-cols-2">
+      <a href={`/guides/${lead.slug}`} className="card-zoom group mt-10 grid gap-8 overflow-hidden bg-white lg:grid-cols-2">
         <div className="relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
           <Image src={lead.cardImage} alt={lead.imageAlt ?? `Travel guide to ${lead.destination}`} fill preload className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
         </div>
@@ -45,8 +45,7 @@ export default function GuidesIndex() {
         </div>
       </a>
 
-
-      <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         {rest.map((g) => (
           <GuideCard key={g.slug} guide={g} />
         ))}

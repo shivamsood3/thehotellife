@@ -8,6 +8,7 @@ import { Stars } from "@/components/HotelCard";
 import { primaryBookingLink } from "@/lib/affiliate";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
 import BookingLink from "@/components/BookingLink";
+import SplitHero from "@/components/SplitHero";
 import EditorialReferences from "@/components/EditorialReferences";
 import JsonLd, { articleSchema, breadcrumbSchema, editorialDateToISO } from "@/components/JsonLd";
 
@@ -71,18 +72,13 @@ export default async function GuidePage({
         ])}
       />
       {/* Hero */}
-      <div className="relative mt-6 overflow-hidden rounded-md">
-        <div className="relative aspect-[4/5] w-full sm:aspect-[16/7]">
-          <Image src={guide.heroImage} alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`} fill preload className="object-cover" sizes="100vw" />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="eyebrow eyebrow-hero">{guide.destination}</span>
-            <h1 className="hero-text font-display mt-3 max-w-4xl text-3xl font-medium leading-[1.1] text-white sm:text-5xl">
-              {guide.title}
-            </h1>
-          </div>
-        </div>
-      </div>
+      <SplitHero contained tone="sky" image={guide.heroImage} alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`}>
+        <p className="font-medium text-ink-soft">{guide.destination}</p>
+        <h1 className="font-display mt-3 text-4xl font-semibold leading-[1] tracking-[-0.03em] sm:text-5xl">
+          {guide.title}
+        </h1>
+        <p className="mt-5 text-lg leading-snug">{guide.dek}</p>
+      </SplitHero>
 
       {guide.imageCredit && guide.imageCreditUrl && (
         <p className="mt-2 text-xs text-ink-muted">
@@ -104,7 +100,6 @@ export default async function GuidePage({
 
       {/* Body */}
       <div className="mx-auto mt-10 max-w-2xl">
-        <p className="font-display text-2xl font-medium leading-snug text-ink">{guide.dek}</p>
 
         {guide.slug === "where-to-stay-in-singapore" && (
           <p className="mt-5 text-sm leading-relaxed text-ink-soft">
@@ -126,7 +121,7 @@ export default async function GuidePage({
         <EditorialReferences sources={guide.sources} relatedReading={guide.relatedReading} />
         {/* Where to stay - links into hotel reviews */}
         {stayHotels.length > 0 && (
-          <div className="mt-14 rounded-md border border-line bg-white p-6 sm:p-8">
+          <div className="mt-14 border border-line bg-white p-6 sm:p-8">
             <span className="eyebrow">Where to Stay</span>
             <div className="mt-5 space-y-5">
               {stayHotels.map(
@@ -140,7 +135,7 @@ export default async function GuidePage({
                         href={`/hotels/${h.slug}`}
                         className="group flex min-w-0 flex-1 gap-4"
                       >
-                        <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-sm">
+                        <div className="relative h-20 w-24 shrink-0 overflow-hidden">
                           <Image src={h.cardImage} alt={h.imageAlt ?? `${h.name} in ${h.city}`} fill className="object-cover" sizes="96px" />
                         </div>
                         <div className="min-w-0">
@@ -164,7 +159,7 @@ export default async function GuidePage({
                         network={primaryBookingLink(h).network}
                         tracked={primaryBookingLink(h).tracked}
                         placement="guide-list"
-                        className="shrink-0 rounded-full border border-ink px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-paper"
+                        className="shrink-0 rounded-full border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
                       >
                         Check availability
                       </BookingLink>}
@@ -172,7 +167,7 @@ export default async function GuidePage({
                   )
               )}
             </div>
-            <p className="mt-5 text-[0.65rem] text-ink-muted">
+            <p className="mt-5 text-sm text-ink-muted">
               Some booking links are affiliate links. We may earn a commission,
               at no cost to you. It never affects our reviews.
             </p>

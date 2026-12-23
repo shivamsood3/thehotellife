@@ -5,15 +5,15 @@ import Link from "next/link";
 import { hotels } from "@/content/hotels";
 import { guides } from "@/content/guides";
 
-interface Item {
-  type: "Hotel" | "Guide";
+export interface SearchItem {
+  type: "Ranking" | "Hotel" | "Guide";
   title: string;
   sub: string;
   href: string;
   haystack: string;
 }
 
-const INDEX: Item[] = [
+const INDEX: SearchItem[] = [
   ...hotels.map((h) => ({
     type: "Hotel" as const,
     title: h.name,
@@ -30,15 +30,22 @@ const INDEX: Item[] = [
   })),
 ];
 
-export default function Search({ initialQuery = "" }: { initialQuery?: string }) {
+export default function Search({
+  initialQuery = "",
+  rankings = [],
+}: {
+  initialQuery?: string;
+  /** City rankings, passed in slim so their full text stays out of the browser bundle. */
+  rankings?: SearchItem[];
+}) {
   const [query, setQuery] = useState(initialQuery);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q.length < 2) return [];
     const terms = q.split(/\s+/);
-    return INDEX.filter((item) => terms.every((t) => item.haystack.includes(t))).slice(0, 40);
-  }, [query]);
+    return [...rankings, ...INDEX].filter((item) => terms.every((t) => item.haystack.includes(t))).slice(0, 40);
+  }, [query, rankings]);
 
   const q = query.trim();
 
@@ -86,7 +93,7 @@ export default function Search({ initialQuery = "" }: { initialQuery?: string })
                   </h3>
                   <p className="truncate text-sm text-ink-soft">{item.sub}</p>
                 </div>
-                <span className="shrink-0 rounded-full border border-line px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-widest text-ink-muted">
+                <span className="shrink-0 rounded-full border border-line px-3 py-1 text-sm font-semibold text-ink-muted">
                   {item.type}
                 </span>
               </Link>
