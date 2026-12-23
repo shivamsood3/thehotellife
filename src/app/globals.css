@@ -37,7 +37,7 @@
   --nav-height: 4.5rem;
   /* Room the nav bar takes at the top right now; Header sets it to 0 while hidden. */
   --nav-offset: var(--nav-height);
-  /* How far a photograph runs up beneath the bar (version B only). */
+  /* How far a photograph runs up beneath the clear nav bar. */
   --nav-over: 0px;
 
   --background: var(--paper);
@@ -197,15 +197,15 @@ body {
 .nav-dialog[open] { animation: city-fade 0.2s ease-out; }
 html:has(.nav-dialog[open]) { overflow: hidden; }
 
-/* Version B: the bar is clear while it rests on a photograph. */
-html[data-nav="b"]:has([data-nav-hero]) { --nav-over: var(--nav-height); }
-html[data-nav="b"]:has([data-nav-hero]) .site-nav { margin-bottom: calc(-1 * var(--nav-height)); }
-html[data-nav="b"]:has([data-nav-hero]) .site-nav[data-top]:not([data-open]) .site-nav-bar {
+/* The bar is clear while it rests on a photograph, and solid once you scroll. */
+html:has([data-nav-hero]) { --nav-over: var(--nav-height); }
+html:has([data-nav-hero]) .site-nav { margin-bottom: calc(-1 * var(--nav-height)); }
+html:has([data-nav-hero]) .site-nav[data-top]:not([data-open]) .site-nav-bar {
   background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
   box-shadow: none;
   color: #fff;
 }
-html[data-nav="b"]:has([data-nav-hero]) .site-nav[data-top]:not([data-open]) .nav-subscribe:hover { background: #fff; color: var(--ink); }
+html:has([data-nav-hero]) .site-nav[data-top]:not([data-open]) .nav-subscribe:hover { background: #fff; color: var(--ink); }
 
 /* Explicit brand-face helper for the logo lockup */
 .font-brand {

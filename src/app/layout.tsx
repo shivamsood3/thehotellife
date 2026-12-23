@@ -3,7 +3,6 @@ import { Fraunces, Inter, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
-import NavCompare from "@/components/NavCompare";
 import { navMenu } from "@/lib/nav-menu";
 import Footer from "@/components/Footer";
 import PageAdvertising from "@/components/PageAdvertising";
@@ -39,9 +38,6 @@ const adInter = Inter({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thehotellife.com";
-
-/** "a" is a solid bar; "b" is clear over a photograph. Styles: globals.css. */
-const NAV_VERSION: "a" | "b" = "b";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -128,7 +124,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-nav={NAV_VERSION}
       className={`${outfit.variable} ${adFraunces.variable} ${adInter.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
@@ -139,7 +134,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header menu={navMenu} />
         <PageAdvertising>{children}</PageAdvertising>
         <Footer />
-        {process.env.VERCEL_ENV !== "production" && <NavCompare initial={NAV_VERSION} />}
         <Analytics />
       </body>
     </html>
