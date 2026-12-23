@@ -86,7 +86,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-8 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
@@ -120,7 +120,7 @@ export default function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="flex h-9 w-9 items-center justify-center md:hidden"
+              className="flex h-9 w-9 items-center justify-center lg:hidden"
             >
               <div className="space-y-1.5">
                 <span
@@ -137,7 +137,7 @@ export default function Header() {
 
         {/* Mobile menu */}
         {open && (
-          <nav className="border-t border-line bg-paper md:hidden">
+          <nav className="border-t border-line bg-paper lg:hidden">
             <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
               {NAV.map((item) => (
                 <Link

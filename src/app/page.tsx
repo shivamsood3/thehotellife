@@ -93,23 +93,26 @@ export default function Home() {
       <JsonLd data={faqSchema(HOME_FAQ)} />
 
       {/* ============ OPENING ============ */}
-      {/* The film runs edge to edge at full strength. Words sit on a solid
-          plum panel, so the picture never needs darkening. */}
-      <section className="bleed relative lg:h-[min(54rem,calc(100svh-4.5rem))] lg:min-h-[38rem]">
-        <div className="relative aspect-[5/4] overflow-hidden bg-paper-2 sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-          <HeroBackgroundVideo />
-        </div>
-        <div className="relative bg-ink px-4 py-9 text-paper sm:px-6 sm:py-12 lg:absolute lg:bottom-0 lg:left-0 lg:w-[min(54rem,62vw)] lg:py-12 lg:pr-14 lg:pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]">
-          <p className="font-display text-[2.6rem] leading-[0.96] tracking-[-0.035em] sm:text-6xl xl:text-7xl">
+      {/* Words sit directly on the film. The shade is neutral black, never a
+          brand colour, and only strong enough to keep white text readable
+          when the film cuts to bright sky. */}
+      <section className="bleed relative flex h-[calc(100svh-4.5rem)] max-h-[54rem] min-h-[34rem] items-center justify-center overflow-hidden bg-black lg:min-h-[38rem]">
+        <HeroBackgroundVideo />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-black/30 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.4),transparent_72%)]"
+        />
+        <div className="relative w-full max-w-6xl px-5 py-12 text-center text-white">
+          <p className="font-display text-[2.6rem] leading-[0.98] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             <span className="block font-light">The places we go.</span>
             <span className="block font-semibold">The hotels we remember.</span>
           </p>
-          <h1 className="mt-5 max-w-xl leading-relaxed text-paper/80 sm:text-lg">
+          <h1 className="mx-auto mt-6 max-w-xl leading-relaxed text-white sm:text-lg">
             The Hotel Life is an independent guide to extraordinary hotels:
             detailed reviews, useful drawbacks and the stays worth crossing a
             continent for.
           </h1>
-          <form action="/search" role="search" className="mt-7 flex max-w-xl rounded-full bg-white p-1.5">
+          <form action="/search" role="search" className="mx-auto mt-8 flex max-w-xl rounded-full bg-white p-1.5 text-left">
             <input
               type="search"
               name="q"
