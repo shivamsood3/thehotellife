@@ -8,13 +8,16 @@
  * ad furniture was undercutting the editorial tone that earns the booking.
  *
  * Direct banners use code-native creatives. Override their click-through
- * URLs with the corresponding NEXT_PUBLIC_* environment variables.
+ * URLs with the corresponding NEXT_PUBLIC_* environment variables (Hacoco
+ * excepted: its address is fixed below).
  */
 import Link from "next/link";
 import { AiWiseCreative, AntialiasCreative, AntialiasLeaderboardCreative, AntialiasSquareCreative, HacocoCreative, HacocoRailCreative, HacocoSquareCreative, NikhaarCreative, NikhaarSquareCreative } from "@/components/HouseBanners";
 import { AccorPlusRail, AccorPlusSquare } from "@/components/AffiliateBanner";
 
-const HACOCO_URL = process.env.NEXT_PUBLIC_HACOCO_URL ?? "https://www.hacococapital.com";
+// Fixed in code, not read from NEXT_PUBLIC_HACOCO_URL: a stale value of that
+// variable in the hosting environment kept this banner on the old domain.
+const HACOCO_URL = "https://www.hacococapital.com";
 const ANTIALIAS_URL = process.env.NEXT_PUBLIC_ANTIALIAS_URL ?? "https://theantialias.com";
 const NIKHAAR_URL = process.env.NEXT_PUBLIC_NIKHAAR_URL ?? "https://www.nikhaarfoundation.org";
 const AI_WISE_URL = process.env.NEXT_PUBLIC_AI_WISE_URL ?? "https://www.youtube.com/@the.aiwise";

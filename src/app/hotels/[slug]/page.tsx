@@ -165,9 +165,11 @@ export default async function HotelPage({
       {/* ===== META BAR ===== */}
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line pb-6">
         <Stars rating={hotel.rating} />
-        <span className="text-sm text-ink-soft">
-          {hotel.priceFrom !== undefined ? <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</> : hotel.status === "restoration" ? "Closed for restoration" : "Check rates for your dates"}
-        </span>
+        {(hotel.priceFrom !== undefined || hotel.status === "restoration") && (
+          <span className="text-sm text-ink-soft">
+            {hotel.status === "restoration" ? "Closed for restoration" : <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom!.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</>}
+          </span>
+        )}
         <span className="text-sm text-ink-muted">
           By <Link href={authorPath(hotel.author!)} className="font-medium text-ink hover:text-brass-deep hover:underline">{hotel.author}</Link> · Published {hotel.year}
         </span>
@@ -177,6 +179,24 @@ export default async function HotelPage({
           className="sm:ml-auto"
         />
       </div>
+
+      {hotel.status !== "restoration" && (
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 lg:hidden">
+          <BookingLink
+            href={booking.url}
+            hotel={hotel.slug}
+            network={booking.network}
+            tracked={booking.tracked}
+            placement="review-header"
+            className="block w-full rounded-full bg-ink px-7 py-3.5 text-center text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep sm:w-auto"
+          >
+            {booking.destinationType === "search" ? "Search partner availability" : "Check Availability"}
+          </BookingLink>
+          <p className="w-full text-center text-xs text-ink-muted sm:w-auto">
+            {booking.tracked ? `${booking.network} partner link. We may earn a commission.` : `Opens ${booking.network === "the hotel" ? "the hotel's own site" : booking.network}.`}
+          </p>
+        </div>
+      )}
 
       {/* ===== BODY + SIDEBAR ===== */}
       <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_300px]">

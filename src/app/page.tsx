@@ -128,8 +128,7 @@ export default function Home() {
           ))}
         </div>
 
-
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {collection.slice(3, 6).map((h) => (
             <HotelCard key={h.slug} hotel={h} />
           ))}
