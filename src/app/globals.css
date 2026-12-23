@@ -267,6 +267,42 @@ body {
 }
 .prose-editorial strong { color: var(--ink); font-weight: 600; }
 
+/* The first paragraph of a review or story sets the pace. */
+.prose-story > div:first-child > p:first-of-type {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.prose-story h2 { scroll-margin-top: 2rem; }
+
+/* A photo tile inside running text keeps its own white lettering. */
+.prose-editorial .photo-tile { color: #fff; text-decoration: none; }
+.prose-editorial .photo-tile h3 {
+  color: inherit;
+  margin: 0;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1;
+}
+
+/* How far through the story you are. Browsers without scroll timelines skip it. */
+.reading-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: 3px;
+    background: var(--orange);
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 :where(a, button, summary):focus-visible {
   outline: 2px solid var(--cyan-deep);
   outline-offset: 3px;

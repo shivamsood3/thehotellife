@@ -294,7 +294,8 @@ export function hotelReviewSchema(hotel: Hotel) {
         description: hotel.excerpt,
         url: pageUrl,
         ...(officialUrl ? { sameAs: [officialUrl] } : {}),
-        image: { "@id": `${pageUrl}#primaryimage` },
+        // A photo of the surroundings illustrates the page; it is not a picture of the hotel.
+        ...(hotel.imageCredit?.prefix === "Photograph of the area, not the hotel" ? {} : { image: { "@id": `${pageUrl}#primaryimage` } }),
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
         address: {
           "@type": "PostalAddress",

@@ -6,7 +6,7 @@ import { guides, getGuide } from "@/content/guides";
 import { getHotel } from "@/content/hotels";
 import { Stars } from "@/components/HotelCard";
 import { primaryBookingLink } from "@/lib/affiliate";
-import ShareWhatsApp from "@/components/ShareWhatsApp";
+import StoryPage from "@/components/StoryPage";
 import BookingLink from "@/components/BookingLink";
 import EditorialReferences from "@/components/EditorialReferences";
 import JsonLd, { articleSchema, breadcrumbSchema, editorialDateToISO } from "@/components/JsonLd";
@@ -46,7 +46,8 @@ export default async function GuidePage({
   const guide = getGuide(slug);
   if (!guide) notFound();
 
-  const stayHotels = guide.hotelSlugs.map(getHotel).filter(Boolean);
+  const stayHotels = guide.hotelSlugs.map(getHotel).filter((hotel) => hotel !== undefined);
+  const next = guides[(guides.findIndex((g) => g.slug === slug) + 1) % guides.length];
 
   return (
     <article className="pb-8">
@@ -70,54 +71,20 @@ export default async function GuidePage({
           { name: guide.title, path: `/guides/${guide.slug}` },
         ])}
       />
-      {/* Hero */}
-      <header className="pt-10 text-center lg:pt-16">
-        <p className="text-lg text-ink-soft">{guide.destination}</p>
-        <h1 className="font-display mx-auto mt-3 max-w-4xl text-4xl leading-[1] font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
-          {guide.title}
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance text-ink-soft sm:text-xl">{guide.dek}</p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm text-ink-soft">
-          <span>
-            By <span className="font-semibold text-ink">{guide.author}</span>
-          </span>
-          <span>{guide.updated ? `Updated ${guide.updated}` : guide.date}</span>
-          <span>{guide.readTime} min read</span>
-          <ShareWhatsApp url={`${SITE_URL}/guides/${guide.slug}`} title={guide.title} />
-        </div>
-      </header>
-      <div className="relative -mx-4 mt-8 aspect-[4/3] overflow-hidden bg-paper-2 sm:-mx-6 sm:aspect-[16/9] lg:mx-0 lg:mt-12">
-        <Image src={guide.heroImage} alt={guide.imageAlt ?? `Travel guide to ${guide.destination}`} fill preload className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" />
-      </div>
-
-      {guide.imageCredit && guide.imageCreditUrl && (
-        <p className="mt-2 text-xs text-ink-muted">
-          Image: <a href={guide.imageCreditUrl} target="_blank" rel="noopener noreferrer" className="underline">{guide.imageCredit}</a>
-        </p>
-      )}
-
-
-      {/* Body */}
-      <div className="mx-auto mt-8 max-w-2xl">
-
-        {guide.slug === "where-to-stay-in-singapore" && (
-          <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-            Already chosen your neighbourhood? Compare <Link href="/best-hotels/singapore" className="font-semibold text-brass-deep hover:underline">our ten best hotels in Singapore</Link>, with a reason to book—and a caveat—for each.
+      <StoryPage
+        story={guide}
+        label={guide.destination}
+        path={`/guides/${guide.slug}`}
+        siteUrl={SITE_URL}
+        sponsor="hacoco"
+        hotels={stayHotels}
+        next={{ href: `/guides/${next.slug}`, title: next.title, image: next.heroImage, alt: next.imageAlt ?? `Travel guide to ${next.destination}`, kind: "Next guide" }}
+        intro={guide.slug === "where-to-stay-in-singapore" ? (
+          <p className="mb-8 leading-relaxed text-ink-soft">
+            Already chosen your neighbourhood? Compare <Link href="/best-hotels/singapore" className="font-semibold text-brass-deep hover:underline">our ten best hotels in Singapore</Link>, with a reason to book and a caveat for each.
           </p>
-        )}
-
-        <div className="prose-editorial mt-8">
-          {guide.sections.map((section, i) => (
-            <div key={i}>
-              {section.heading && <h2>{section.heading}</h2>}
-              {section.body.map((p, j) => (
-                <p key={j}>{p}</p>
-              ))}
-            </div>
-          ))}
-        </div>
-
-        <EditorialReferences sources={guide.sources} relatedReading={guide.relatedReading} />
+        ) : undefined}
+      >
         {/* Where to stay - links into hotel reviews */}
         {stayHotels.length > 0 && (
           <div className="mt-16">
@@ -172,8 +139,8 @@ export default async function GuidePage({
             </p>
           </div>
         )}
-      </div>
-
+        <EditorialReferences sources={guide.sources} relatedReading={guide.relatedReading} />
+      </StoryPage>
     </article>
   );
 }

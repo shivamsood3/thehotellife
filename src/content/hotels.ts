@@ -19,6 +19,7 @@ import { novemberEuropeReviews } from "./editorial/november-europe-reviews";
 import { novemberMiddleEastReviews } from "./editorial/november-middle-east-reviews";
 import { novemberEuropeAmericasReviews } from "./editorial/november-europe-americas-reviews";
 import { decemberReviews } from "./editorial/december-reviews";
+import { shortlistReviews } from "./editorial/shortlist";
 import { reviewVoice } from "./editorial/review-voice";
 import { priorityReviewRewrites } from "./editorial/priority-review-rewrites";
 
@@ -58,7 +59,7 @@ export interface Hotel extends EditorialReferences {
   cardImage: string;
   /** Human-readable description of the photograph, shared by page and card images. */
   imageAlt?: string;
-  imageCredit?: { label: string; url?: string; kind?: "Photograph" | "Illustration"; prefix?: "Credits" };
+  imageCredit?: { label: string; url?: string; kind?: "Photograph" | "Illustration"; prefix?: "Credits" | "Photograph of the area, not the hotel" };
   heroObjectPosition?: string;
   quickFacts: { label: string; value: string }[];
   standout: string;
@@ -2337,7 +2338,7 @@ const existingHotels: Hotel[] = hotelCatalogue.map((hotel) => {
 // Do not manufacture personal observations during catalogue assembly.
 const applyArchiveVoicePass = (hotel: Hotel): Hotel => hotel;
 
-export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEuropeReviews, ...novemberMiddleEastReviews, ...octoberCommissionedHotels, ...septemberCommissionedHotels, ...decemberReviews, ...existingHotels].map((hotel) => {
+export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEuropeReviews, ...novemberMiddleEastReviews, ...octoberCommissionedHotels, ...septemberCommissionedHotels, ...decemberReviews, ...shortlistReviews, ...existingHotels].map((hotel) => {
   const priority = priorityReviewRewrites[hotel.slug];
   if (priority) return applyArchiveVoicePass({ ...hotel, sections: priority, updated: "November 17, 2026" });
   const voice = reviewVoice[hotel.slug];

@@ -68,6 +68,10 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // Photo addresses never change their picture, so keep each resized copy for 31 days.
+    // If a photo in /public is replaced, give the new file a new name.
+    // The four-hour default would ask Wikimedia again and again, and it refuses bursts.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

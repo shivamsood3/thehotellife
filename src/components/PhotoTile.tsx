@@ -27,7 +27,7 @@ export default function PhotoTile({
   sizes?: string;
 }) {
   return (
-    <Link href={href} className={`card-zoom group relative flex items-center justify-center overflow-hidden bg-[#6a605d] text-center text-white ${className}`}>
+    <Link href={href} className={`photo-tile card-zoom group relative flex items-center justify-center overflow-hidden bg-[#6a605d] text-center text-white ${className}`}>
       <Image src={image} alt={alt} fill className="object-cover" sizes={sizes} />
       <span
         aria-hidden="true"

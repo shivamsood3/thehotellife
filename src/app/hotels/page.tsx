@@ -15,7 +15,7 @@ const cards: BrowserHotel[] = hotels.map(({ slug, name, city, country, region, c
   slug, name, city, country, region, cardImage, imageAlt, rating, excerpt, status, priceFrom,
 }));
 
-const cover = hotels.find((hotel) => hotel.slug === "amangiri-utah") ?? hotels[0];
+const cover = hotels.find((hotel) => hotel.slug === "post-ranch-inn-big-sur") ?? hotels[0];
 
 export default function HotelsIndex() {
   return (

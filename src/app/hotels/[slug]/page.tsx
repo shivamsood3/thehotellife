@@ -234,7 +234,7 @@ export default async function HotelPage({
             )}
           </div>
 
-          <div className="prose-editorial mt-8 [&>*:not(:has(figure))]:max-w-[44rem] [&>div>*:not(figure)]:max-w-[44rem]">
+          <div className="prose-editorial prose-story mt-8 [&>*:not(:has(figure))]:max-w-[44rem] [&>div>*:not(figure)]:max-w-[44rem]">
             {hotel.sections.map((section, i) => (
               <div key={i}>
                 {section.heading && <h2 id={`section-${i}`}>{section.heading}</h2>}
