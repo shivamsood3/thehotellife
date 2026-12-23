@@ -24,6 +24,7 @@ const EDITORIAL_IMAGE_HOSTS = [
   "https://www.theleela.com",
   "https://live.staticflickr.com",
   "https://www.oberoihotels.com",
+  "https://upload.wikimedia.org",
 ].join(" ");
 
 const csp = [
@@ -86,6 +87,7 @@ const nextConfig: NextConfig = {
         "www.theleela.com",
         "live.staticflickr.com",
         "www.oberoihotels.com",
+        "upload.wikimedia.org",
       ].map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**" })),
     ],
   },

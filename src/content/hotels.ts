@@ -18,6 +18,7 @@ import { octoberCommissionedHotels } from "./editorial/october-commissioned-hote
 import { novemberEuropeReviews } from "./editorial/november-europe-reviews";
 import { novemberMiddleEastReviews } from "./editorial/november-middle-east-reviews";
 import { novemberEuropeAmericasReviews } from "./editorial/november-europe-americas-reviews";
+import { decemberAssessments } from "./editorial/december-assessments";
 import { reviewVoice } from "./editorial/review-voice";
 import { priorityReviewRewrites } from "./editorial/priority-review-rewrites";
 
@@ -2336,7 +2337,7 @@ const existingHotels: Hotel[] = hotelCatalogue.map((hotel) => {
 // Do not manufacture personal observations during catalogue assembly.
 const applyArchiveVoicePass = (hotel: Hotel): Hotel => hotel;
 
-export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEuropeReviews, ...novemberMiddleEastReviews, ...octoberCommissionedHotels, ...septemberCommissionedHotels, ...existingHotels].map((hotel) => {
+export const hotels: Hotel[] = [...novemberEuropeAmericasReviews, ...novemberEuropeReviews, ...novemberMiddleEastReviews, ...octoberCommissionedHotels, ...septemberCommissionedHotels, ...decemberAssessments, ...existingHotels].map((hotel) => {
   const priority = priorityReviewRewrites[hotel.slug];
   if (priority) return applyArchiveVoicePass({ ...hotel, sections: priority, updated: "November 17, 2026" });
   const voice = reviewVoice[hotel.slug];

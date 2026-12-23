@@ -10,6 +10,7 @@ import type { Hotel } from "@/content/hotels";
 import {
   authorPath,
   authorProfiles,
+  DESK_BYLINE,
   isHotelEditorialAuthor,
   type HotelEditorialAuthor,
 } from "@/content/authors";
@@ -90,6 +91,7 @@ export const websiteSchema = {
 };
 
 function personId(name: HotelEditorialAuthor) {
+  if (name === DESK_BYLINE) return `${SITE_URL}/#organization`;
   const url = `${SITE_URL}${authorPath(name)}`;
   return url.includes("#") ? url : `${url}#person`;
 }
@@ -340,7 +342,7 @@ export function hotelReviewSchema(hotel: Hotel) {
         } } : {}),
         itemReviewed: { "@id": hotelId },
       },
-      personSchema(author),
+      ...(author === DESK_BYLINE ? [] : [personSchema(author)]),
     ],
   };
 }

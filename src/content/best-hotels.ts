@@ -323,6 +323,7 @@ export const bestHotelsLists: BestHotelsList[] = [
         description: "W Goa is the extrovert of this list, occupying a dramatic position above Vagator Beach with bold art, villas, a lively pool and sunsets designed to roll directly into dinner and music. The resort's work by Goan artist Subodh Kerkar gives its visual language more local intelligence than the brand's usual neon shorthand. Rooms are large, the Away Spa provides a necessary counterpoint and the location suits travellers with Assagao reservations and North Goa plans. Book a villa for greater privacy or embrace the shared energy. When the brief is a celebratory weekend rather than contemplative withdrawal, W understands the assignment better than most.",
         caveat: "Music, events and a fashionable crowd are features, not accidents. Guests seeking silence should avoid pool-adjacent rooms and confirm the entertainment calendar.",
         officialUrl: "https://www.marriott.com/en-us/hotels/goiwh-w-goa/overview/",
+        reviewSlug: "w-goa",
       },
       {
         rank: 10,
