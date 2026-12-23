@@ -111,6 +111,7 @@ export default async function HotelPage({
     list.hotels.some((entry) => entry.reviewSlug === hotel.slug),
   );
   const booking = primaryBookingLink(hotel);
+  const bookingLabel = booking.destinationType === "search" ? "Search partner availability" : "Check availability";
   const bestFor = hotel.quickFacts.find((fact) => fact.label.toLowerCase() === "best for")?.value;
   const locationDetail = hotel.quickFacts.find((fact) => ["address", "location", "setting"].includes(fact.label.toLowerCase()))?.value;
   const hotelFaq = [
@@ -137,78 +138,75 @@ export default async function HotelPage({
           { name: hotel.name, path: `/hotels/${hotel.slug}` },
         ])}
       />
-      {/* ===== HERO ===== */}
-      <div className="relative mt-6 overflow-hidden rounded-md">
-        <div className="relative aspect-[4/5] w-full sm:aspect-[16/7]">
-          <Image
-            src={hotel.heroImage}
-            alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
-            fill
-            preload
-            className="object-cover"
-            style={hotel.heroObjectPosition ? { objectPosition: hotel.heroObjectPosition } : undefined}
-            sizes="100vw"
-          />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <span className="eyebrow eyebrow-hero">{hotel.category}</span>
-            <h1 className="hero-text font-display mt-2 max-w-3xl text-4xl font-medium leading-[1.05] text-white sm:text-5xl">
+      {/* ===== TITLE ===== */}
+      <header className="pt-8 sm:pt-12 lg:pt-14">
+        <p className="text-sm text-ink-soft">
+          {hotel.city}, {hotel.country} · {hotel.category}
+        </p>
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1.9fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <h1 className="font-display text-[2.75rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-7xl">
               {hotel.name}
             </h1>
-            <p className="mt-3 text-sm uppercase tracking-widest text-white/80">
-              {hotel.city}, {hotel.country}
+            <p className="font-display mt-4 max-w-3xl text-[1.4rem] italic leading-snug text-ink-soft sm:text-[1.75rem]">
+              {hotel.tagline}.
             </p>
           </div>
+          {hotel.status !== "restoration" && (
+            <div className="lg:justify-self-end lg:text-right">
+              <BookingLink
+                href={booking.url}
+                hotel={hotel.slug}
+                network={booking.network}
+                tracked={booking.tracked}
+                placement="review-header"
+                className="block rounded-full bg-ink px-8 py-4 text-center text-sm font-semibold text-paper transition-colors hover:bg-brass-deep sm:inline-block"
+              >
+                {bookingLabel}
+              </BookingLink>
+              <p className="mt-2 text-center text-xs text-ink-muted sm:text-left lg:text-right">
+                {booking.tracked ? `${booking.network} partner link. We may earn a commission.` : `Opens ${booking.network === "the hotel" ? "the hotel\u2019s own site" : booking.network}.`}
+              </p>
+            </div>
+          )}
         </div>
-      </div>
-
-      {/* ===== META BAR ===== */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line pb-6">
-        <Stars rating={hotel.rating} />
-        {(hotel.priceFrom !== undefined || hotel.status === "restoration") && (
-          <span className="text-sm text-ink-soft">
-            {hotel.status === "restoration" ? "Closed for restoration" : <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom!.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</>}
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4 text-sm text-ink-muted">
+          <Stars rating={hotel.rating} />
+          <span>
+            {hotel.assessment ? "Assessed by " : "Reviewed by "}
+            <Link href={authorPath(hotel.author!)} className="font-medium text-ink hover:text-brass-deep hover:underline">{hotel.author}</Link>, {hotel.year}
           </span>
-        )}
-        <span className="text-sm text-ink-muted">
-          By <Link href={authorPath(hotel.author!)} className="font-medium text-ink hover:text-brass-deep hover:underline">{hotel.author}</Link> · Published {hotel.year}
-        </span>
-        <ShareWhatsApp
-          url={`${SITE_URL}/hotels/${hotel.slug}`}
-          title={`${hotel.name}, ${hotel.city}`}
-          className="sm:ml-auto"
+          {(hotel.priceFrom !== undefined || hotel.status === "restoration") && (
+            <span>
+              {hotel.status === "restoration" ? "Closed for restoration" : <>Indicative from <span className="font-semibold text-ink">${hotel.priceFrom!.toLocaleString()}</span>{hotel.priceNote ? ` / night · ${hotel.priceNote}` : " / night"}</>}
+            </span>
+          )}
+          <ShareWhatsApp
+            url={`${SITE_URL}/hotels/${hotel.slug}`}
+            title={`${hotel.name}, ${hotel.city}`}
+            className="sm:ml-auto"
+          />
+        </div>
+      </header>
+
+      {/* ===== LEAD PHOTOGRAPH ===== */}
+      <div className="relative mt-5 aspect-[4/5] overflow-hidden rounded-sm bg-paper-2 sm:aspect-[16/8]">
+        <Image
+          src={hotel.heroImage}
+          alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}, ${hotel.country}`}
+          fill
+          preload
+          className="object-cover"
+          style={hotel.heroObjectPosition ? { objectPosition: hotel.heroObjectPosition } : undefined}
+          sizes="100vw"
         />
       </div>
 
-      {hotel.status !== "restoration" && (
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 lg:hidden">
-          <BookingLink
-            href={booking.url}
-            hotel={hotel.slug}
-            network={booking.network}
-            tracked={booking.tracked}
-            placement="review-header"
-            className="block w-full rounded-full bg-ink px-7 py-3.5 text-center text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep sm:w-auto"
-          >
-            {booking.destinationType === "search" ? "Search partner availability" : "Check Availability"}
-          </BookingLink>
-          <p className="w-full text-center text-xs text-ink-muted sm:w-auto">
-            {booking.tracked ? `${booking.network} partner link. We may earn a commission.` : `Opens ${booking.network === "the hotel" ? "the hotel's own site" : booking.network}.`}
-          </p>
-        </div>
-      )}
-
       {/* ===== BODY + SIDEBAR ===== */}
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_300px]">
+      <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,44rem)_320px] lg:justify-between">
         {/* Article */}
         <div className="min-w-0">
-          <p className="font-display text-2xl font-medium leading-snug text-ink">
-            {hotel.tagline}.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-3 text-xs text-ink-muted">
-            <span>{hotel.assessment ? "Editorial assessment by " : "Editorial review by "}<Link href={authorPath(hotel.author!)} className="font-semibold text-brass-deep hover:underline">{hotel.author}</Link></span>
-            <span aria-hidden="true">·</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-3 text-xs text-ink-muted">
             <Link href="/how-we-review" className="font-semibold text-brass-deep hover:underline">
               Read our review methodology
             </Link>
@@ -242,7 +240,7 @@ export default async function HotelPage({
                       />
                     </div>
                     {section.image.caption && (
-                      <figcaption className="mt-3 text-center text-xs uppercase tracking-widest text-ink-muted">
+                      <figcaption className="mt-3 text-sm text-ink-muted">
                         {section.image.caption}
                       </figcaption>
                     )}
@@ -283,16 +281,37 @@ export default async function HotelPage({
               </p>
             )}
           </div>
+
+          {/* Phones only: follows the reader through the article, then comes to
+              rest above the essentials. Plain CSS, no scroll listener. */}
+          {hotel.status !== "restoration" && (
+            <div className="sticky bottom-0 z-20 -mx-4 mt-8 flex items-center justify-between gap-4 border-t border-line bg-paper px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:hidden">
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-ink">{hotel.name}</span>
+                <span className="block text-xs text-ink-muted">{booking.tracked ? `${booking.network} partner link` : booking.network === "the hotel" ? "Hotel\u2019s own site" : booking.network}</span>
+              </span>
+              <BookingLink
+                href={booking.url}
+                hotel={hotel.slug}
+                network={booking.network}
+                tracked={booking.tracked}
+                placement="review-sticky"
+                className="shrink-0 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper"
+              >
+                {booking.destinationType === "search" ? "Search rates" : "Check availability"}
+              </BookingLink>
+            </div>
+          )}
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-8">
-          <div className="rounded-md border border-line bg-white p-6">
-            <h3 className="eyebrow">The Essentials</h3>
+        <aside className="lg:sticky lg:top-8 lg:self-start">
+          <div className="border-t border-ink pt-5">
+            <h2 className="font-display text-2xl text-ink">The essentials</h2>
             <dl className="mt-4 space-y-3">
               {hotel.quickFacts.map((fact) => (
                 <div key={fact.label} className="flex justify-between gap-4 border-b border-line pb-3 last:border-0 last:pb-0">
-                  <dt className="text-xs uppercase tracking-widest text-ink-muted">{fact.label}</dt>
+                  <dt className="shrink-0 text-sm text-ink-muted">{fact.label}</dt>
                   <dd className="text-right text-sm font-medium text-ink">{fact.value}</dd>
                 </div>
               ))}
@@ -304,11 +323,11 @@ export default async function HotelPage({
               network={booking.network}
               tracked={booking.tracked}
               placement="review-sidebar"
-              className="mt-6 block w-full rounded-full bg-ink py-3 text-center text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-brass-deep"
+              className="mt-6 block w-full rounded-full bg-ink py-3.5 text-center text-sm font-semibold text-paper transition-colors hover:bg-brass-deep"
             >
-              {booking.destinationType === "search" ? "Search partner availability" : "Check Availability"}
+              {bookingLabel}
             </BookingLink>
-            <p className="mt-3 text-center text-[0.65rem] text-ink-muted">
+            <p className="mt-3 text-center text-xs text-ink-muted">
               {booking.tracked ? (
                 <>
                   {booking.network} partner link. We may earn a commission, at
@@ -320,8 +339,8 @@ export default async function HotelPage({
                 <>{booking.network} link. The Hotel Life does not currently earn a commission from this booking.</>
               )}
             </p>
-            {booking.destinationType === "search" && <p className="mt-2 text-center text-[0.65rem] leading-relaxed text-ink-muted">This opens a partner search. The reviewed property may not be listed or available; confirm the hotel name before booking.</p>}
-            <p className="mt-2 text-center text-[0.65rem] leading-relaxed text-ink-muted">
+            {booking.destinationType === "search" && <p className="mt-2 text-center text-xs leading-relaxed text-ink-muted">This opens a partner search. The reviewed property may not be listed or available; confirm the hotel name before booking.</p>}
+            <p className="mt-2 text-center text-xs leading-relaxed text-ink-muted">
               {hotel.priceFrom !== undefined ? "Displayed prices are editorial indications, not live quotes. Your dates, room and taxes may change the final rate." : "Check the total for your dates, including taxes and any meal or transfer charges."}
             </p>
             </>}
@@ -337,12 +356,11 @@ export default async function HotelPage({
       </div>
 
       <section className="mx-auto mt-16 max-w-3xl border-t border-line pt-12">
-        <span className="eyebrow">The essentials, answered</span>
-        <h2 className="font-display mt-2 text-3xl font-medium text-ink">Planning a stay at {hotel.name}</h2>
+        <h2 className="font-display text-3xl text-ink sm:text-4xl">Planning a stay at {hotel.name}</h2>
         <dl className="mt-6 divide-y divide-line border-y border-line">
           {hotelFaq.map((item) => (
             <div key={item.question} className="py-6">
-              <dt className="font-display text-xl font-medium text-ink">{item.question}</dt>
+              <dt className="text-lg font-semibold text-ink">{item.question}</dt>
               <dd className="mt-2 leading-relaxed text-ink-soft">{item.answer}</dd>
             </div>
           ))}
@@ -351,8 +369,7 @@ export default async function HotelPage({
 
       {shortlist && (
         <aside className="mx-auto mt-12 max-w-3xl rounded-md border border-line bg-paper-2 p-6 sm:p-8">
-          <span className="eyebrow">Compare the alternatives</span>
-          <h2 className="font-display mt-2 text-2xl font-medium text-ink">
+          <h2 className="font-display text-3xl text-ink">
             Is {hotel.name} the right stay for your trip?
           </h2>
           <p className="mt-3 leading-relaxed text-ink-soft">
@@ -367,9 +384,8 @@ export default async function HotelPage({
 
       {/* ===== RELATED ===== */}
       <section className="mt-20">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Keep Exploring</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">You May Also Like</h2>
+        <div className="border-b border-ink pb-4">
+          <h2 className="font-display text-3xl text-ink sm:text-[2.75rem]">You may also like</h2>
         </div>
         <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((h) => (

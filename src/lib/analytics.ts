@@ -38,7 +38,7 @@ export function trackAffiliateClick(params: {
   /** False for direct hotel links, which earn nothing but still inform. */
   tracked: boolean;
   /** Where in the site the click came from, to compare placements. */
-  placement: "review-header" | "review-sidebar" | "guide-list" | "best-hotels-list";
+  placement: "review-header" | "review-sticky" | "review-sidebar" | "guide-list" | "best-hotels-list";
 }) {
   emit("affiliate_click", { ...params });
 }

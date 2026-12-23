@@ -56,7 +56,7 @@
 
   --font-brand: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
   --font-sans: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
-  --font-serif: var(--font-outfit), "Helvetica Neue", Helvetica, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -129,11 +129,14 @@ body {
   color: var(--brass-deep);
 }
 
-/* Display helper: the brand face, tight and semibold */
+/* Display helper: the editorial serif. Regular weight, because the size and
+   the optical cut carry the emphasis. */
 .font-display {
-  font-family: var(--font-brand);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 /* Explicit brand-face helper for the logo lockup */
@@ -218,40 +221,48 @@ body {
 
 /* Editorial article typography */
 .prose-editorial {
-  font-family: var(--font-sans);
-  color: var(--ink-soft);
-  font-size: 1.125rem;
-  line-height: 1.85;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  color: #4B2A3A;
+  font-size: 1.25rem;
+  line-height: 1.65;
 }
-.prose-editorial p { margin-bottom: 1.4em; }
+.prose-editorial p { margin-bottom: 1.15em; text-wrap: pretty; }
 .prose-editorial h2 {
-  font-family: var(--font-brand);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.018em;
   color: var(--ink);
-  font-size: 1.85rem;
-  line-height: 1.2;
-  margin: 1.8em 0 0.5em;
+  font-size: 2rem;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 1.7em 0 0.5em;
 }
 .prose-editorial h3 {
-  font-family: var(--font-brand);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
   margin: 1.4em 0 0.4em;
 }
 .prose-editorial blockquote {
-  font-family: var(--font-brand);
-  font-weight: 300;
-  font-size: 1.5rem;
-  line-height: 1.4;
+  font-style: italic;
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.15rem);
+  line-height: 1.28;
+  letter-spacing: -0.012em;
   color: var(--ink);
-  border-left: 3px solid var(--cyan);
-  padding-left: 1.5rem;
-  margin: 1.6em 0;
+  margin: 1.5em 0;
 }
 .prose-editorial strong { color: var(--ink); font-weight: 600; }
+/* Notes, sources and captions inside an article stay in the UI face. */
+.prose-editorial .not-prose,
+.prose-editorial .text-sm,
+.prose-editorial .text-xs { font-family: var(--font-sans); }
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--cyan-deep);
+  outline-offset: 3px;
+}
 
 /* Subtle image zoom on card hover */
 .card-zoom img {
@@ -268,4 +279,10 @@ body {
    AdSense marks these itself with data-ad-status="unfilled". */
 ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-zoom img { transition: none; }
+  .card-zoom:hover img { transform: none; }
 }

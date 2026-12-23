@@ -21,7 +21,7 @@ export default function BookingLink({
   hotel: string;
   network: string;
   tracked: boolean;
-  placement: "review-header" | "review-sidebar" | "guide-list" | "best-hotels-list";
+  placement: "review-header" | "review-sticky" | "review-sidebar" | "guide-list" | "best-hotels-list";
   className?: string;
   children: React.ReactNode;
 }) {

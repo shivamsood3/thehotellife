@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
 import { hotels, getFeatured, regions, type Region } from "@/content/hotels";
-import HotelCard from "@/components/HotelCard";
 import JsonLd, { faqSchema } from "@/components/JsonLd";
 import { bestHotelsLists } from "@/content/best-hotels";
+import { articles } from "@/content/articles";
 
 import type { Metadata } from "next";
 
@@ -61,230 +61,255 @@ const CITY_RANKING_IMAGES: Record<string, string> = {
 };
 
 export default function Home() {
-  const featured = getFeatured();
-  const collection = hotels.slice(1, 7);
-  const editorPick = featured[3] ?? hotels[4];
+  const [leadHotel, ...moreHotels] = hotels.slice(1, 6);
+  const editorPick = getFeatured()[3] ?? hotels[6];
+  const [leadStory, ...moreStories] = articles.slice(0, 4);
 
   return (
     <div className="pb-8">
       <JsonLd data={faqSchema(HOME_FAQ)} />
-      {/* ============ HERO ============ */}
-      <section className="relative mt-6 overflow-hidden rounded-md">
-        <div className="relative aspect-[3/4] min-h-[30rem] w-full sm:aspect-[16/8] sm:min-h-[26rem] lg:aspect-[16/7] lg:min-h-[34rem]">
-          <HeroBackgroundVideo />
-          <div className="absolute inset-0 bg-[rgba(74,29,52,0.35)]" aria-hidden="true" />
-          <div className="hero-scrim absolute inset-0" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 lg:p-14">
-            <h2 className="hero-text font-display max-w-3xl text-4xl font-medium leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              The places we go. The hotels we remember.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base text-white/90 sm:text-lg">
-              The details a photograph can&apos;t tell you.
-            </p>
+
+      {/* ============ OPENING ============ */}
+      {/* Type sits on the page, not on the film, so neither needs a scrim. */}
+      <section className="pt-8 sm:pt-12 lg:pt-16">
+        <div className="grid gap-6 lg:grid-cols-[2.3fr_1fr] lg:items-end lg:gap-12">
+          <p className="font-display text-[2.75rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-6xl xl:text-[5.25rem]">
+            <span className="block">The places we go.</span>
+            <span className="block">The hotels <em>we remember.</em></span>
+          </p>
+          <div className="lg:pb-2">
+            <h1 className="text-base leading-relaxed text-ink-soft sm:text-lg">
+              The Hotel Life is an independent guide to extraordinary hotels:
+              detailed reviews, useful drawbacks and the stays worth crossing a
+              continent for.
+            </h1>
             <Link
               href="/hotels"
-              className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:translate-x-0.5"
+              className="mt-5 inline-block border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-brass-deep hover:text-brass-deep"
             >
-              Explore the hotels →
+              Explore the hotels
             </Link>
           </div>
         </div>
+        <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-sm bg-paper-2 sm:mt-12 sm:aspect-[16/8]">
+          <HeroBackgroundVideo />
+        </div>
       </section>
 
-      {/* ============ INTRO STRIP ============ */}
-      <section className="mx-auto mt-14 max-w-3xl text-center">
-        <span className="eyebrow">An honest guide to extraordinary hotels</span>
-        <h1 className="font-display mt-4 text-2xl font-medium leading-snug text-ink sm:text-[1.75rem]">
-          The Hotel Life is an independent guide to extraordinary hotels.
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
-          We stay so you don&apos;t have to guess: detailed reviews, useful drawbacks
-          and the hotels worth crossing a continent for, written the way we&apos;d
-          brief a well-travelled friend.
-        </p>
-        <div className="rule-brass mx-auto mt-8 w-40" />
-      </section>
-
-      {/* ============ FEATURED COLLECTION ============ */}
-      <section className="mt-16">
-        <div className="flex items-end justify-between border-b border-line pb-4">
-          <div>
-            <span className="eyebrow">The Collection</span>
-            <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-              Hotels Around the World
-            </h2>
-          </div>
-          <Link
-            href="/hotels"
-            className="hidden text-sm font-semibold text-brass-deep hover:underline sm:block"
-          >
-            View all →
+      {/* ============ THE EDIT ============ */}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading title="Latest from The Edit" href="/the-edit" link="All stories" />
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1.55fr_1fr] lg:gap-16">
+          <Link href={`/the-edit/${leadStory.slug}`} className="card-zoom group block">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-paper-2">
+              <Image
+                src={leadStory.cardImage}
+                alt={leadStory.imageAlt ?? leadStory.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 60vw"
+              />
+            </div>
+            <h3 className="font-display mt-5 text-3xl leading-[1.08] text-ink group-hover:text-brass-deep sm:text-[2.75rem]">
+              {leadStory.title}
+            </h3>
+            <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{leadStory.excerpt}</p>
+            <p className="mt-3 text-sm text-ink-muted">
+              {leadStory.author} · {leadStory.date}
+            </p>
           </Link>
-        </div>
-
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {collection.slice(0, 3).map((h) => (
-            <HotelCard key={h.slug} hotel={h} />
-          ))}
-        </div>
-
-        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {collection.slice(3, 6).map((h) => (
-            <HotelCard key={h.slug} hotel={h} />
-          ))}
+          <ul className="divide-y divide-line border-y border-line lg:border-t-0">
+            {moreStories.map((story) => (
+              <li key={story.slug}>
+                <Link
+                  href={`/the-edit/${story.slug}`}
+                  className="card-zoom group grid grid-cols-[1fr_6.5rem] gap-5 py-6 sm:grid-cols-[1fr_8.5rem] lg:py-7"
+                >
+                  <div>
+                    <h3 className="font-display text-[1.45rem] leading-[1.15] text-ink group-hover:text-brass-deep">
+                      {story.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink-muted">
+                      {story.author} · {story.date}
+                    </p>
+                  </div>
+                  <div className="relative aspect-square overflow-hidden rounded-sm bg-paper-2">
+                    <Image src={story.cardImage} alt="" fill className="object-cover" sizes="136px" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ============ EDITOR'S PICK (full-bleed feature) ============ */}
-      <section className="mt-20 overflow-hidden rounded-md bg-ink text-paper">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[320px] lg:min-h-[480px]">
+      {/* ============ REVIEWS ============ */}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading title="Hotels, reviewed" href="/hotels" link={`All ${hotels.length} reviews`} />
+        <Link
+          href={`/hotels/${leadHotel.slug}`}
+          className="card-zoom group mt-8 grid gap-6 lg:grid-cols-[1fr_1.9fr] lg:items-end lg:gap-12"
+        >
+          <div className="order-2 lg:order-1 lg:pb-2">
+            <p className="text-sm text-ink-soft">
+              {leadHotel.city}, {leadHotel.country}
+            </p>
+            <h3 className="font-display mt-2 text-4xl leading-[1.02] text-ink group-hover:text-brass-deep sm:text-5xl">
+              {leadHotel.name}
+            </h3>
+            <p className="mt-4 leading-relaxed text-ink-soft">{leadHotel.excerpt}</p>
+          </div>
+          <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-sm bg-paper-2 lg:order-2 lg:aspect-[16/9]">
             <Image
-              src={editorPick.heroImage}
-              alt={`${editorPick.name}, ${editorPick.city}, ${editorPick.country}`}
+              src={leadHotel.heroImage}
+              alt={leadHotel.imageAlt ?? `${leadHotel.name} in ${leadHotel.city}`}
               fill
               className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 65vw"
             />
           </div>
-          <div className="flex flex-col justify-center gap-5 p-8 sm:p-12 lg:p-16">
-            <span className="eyebrow eyebrow-hero">Editor&apos;s Pick</span>
-            <h2 className="font-display text-3xl font-medium leading-tight sm:text-4xl">
-              {editorPick.name}
-            </h2>
-            <p className="text-sm uppercase tracking-widest text-paper/50">
-              {editorPick.city}, {editorPick.country}
-            </p>
-            <p className="text-lg leading-relaxed text-paper/80">
-              &ldquo;{editorPick.standout}&rdquo;
-            </p>
-            <Link
-              href={`/hotels/${editorPick.slug}`}
-              className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-paper/40 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:bg-paper hover:text-ink"
-            >
-              Why we love it →
+        </Link>
+        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+          {moreHotels.map((hotel) => (
+            <Link key={hotel.slug} href={`/hotels/${hotel.slug}`} className="card-zoom group block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-paper-2">
+                <Image
+                  src={hotel.cardImage}
+                  alt={hotel.imageAlt ?? `${hotel.name} in ${hotel.city}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                />
+              </div>
+              <p className="mt-4 text-sm text-ink-soft">{hotel.city}</p>
+              <h3 className="font-display mt-1 text-xl leading-[1.12] text-ink group-hover:text-brass-deep sm:text-2xl">
+                {hotel.name}
+              </h3>
             </Link>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* ============ DESTINATIONS ============ */}
-      <section className="mt-20">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">Start Somewhere</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Explore by Region
-          </h2>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {regions.map((region, i) => {
-            const regionHotels: Record<Region, string> = { Europe: "le-bristol-paris", Asia: "oberoi-udaivilas-udaipur", "The Americas": "amangiri-utah", "Middle East & Africa": "royal-mansour-marrakech" };
-            const rHotel = hotels.find((h) => h.slug === regionHotels[region]) ?? hotels[i];
-            const count = hotels.filter((h) => h.region === region).length;
-            return (
-              <Link
-                key={region}
-                href={REGION_PATHS[region]}
-                className="card-zoom group relative aspect-[3/4] overflow-hidden rounded-sm"
-              >
-                <Image
-                  src={rHotel.cardImage}
-                  alt={`Luxury hotels in ${region}`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-                <div className="hero-scrim absolute inset-0" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-display text-xl font-medium text-white">{region}</h3>
-                  <p className="text-xs uppercase tracking-widest text-white/70">
-                    {count} {count === 1 ? "stay" : "stays"}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+      {/* ============ EDITOR'S PICK ============ */}
+      <section className="mt-20 overflow-hidden rounded-sm bg-ink text-paper lg:mt-28">
+        <Link href={`/hotels/${editorPick.slug}`} className="card-zoom group grid lg:grid-cols-[1.35fr_1fr]">
+          <div className="relative min-h-[320px] overflow-hidden lg:min-h-[600px]">
+            <Image
+              src={editorPick.heroImage}
+              alt={editorPick.imageAlt ?? `${editorPick.name}, ${editorPick.city}, ${editorPick.country}`}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 58vw"
+            />
+          </div>
+          <div className="flex flex-col justify-between gap-12 p-7 sm:p-12">
+            <p className="text-sm text-paper/75">Editor&apos;s pick</p>
+            <div>
+              <p className="font-display text-[1.75rem] italic leading-[1.2] sm:text-4xl">
+                &ldquo;{editorPick.standout}&rdquo;
+              </p>
+              <h2 className="mt-8 text-lg font-semibold">{editorPick.name}</h2>
+              <p className="mt-1 text-sm text-paper/75">
+                {editorPick.city}, {editorPick.country}
+              </p>
+              <span className="mt-6 inline-block border-b border-paper/50 pb-1 text-sm font-semibold group-hover:border-paper">
+                {editorPick.assessment ? "Read the assessment" : "Read the review"}
+              </span>
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* ============ RANKED CITY LISTS ============ */}
-      {/* These are the strongest commercial pages on the site and were
-          previously reachable only through the /best-hotels index, which
-          left them two clicks from home and starved of internal links.
-          Surfacing them here shortens the crawl path and passes homepage
-          authority to the pages most likely to rank. */}
-      <section className="mt-20">
-        <div className="border-b border-line pb-4">
-          <span className="eyebrow">The Rankings</span>
-          <h2 className="font-display mt-1 text-3xl font-medium text-ink">
-            Best Hotels, City by City
-          </h2>
-        </div>
-        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {/* The strongest commercial pages on the site. Linking them from here
+          shortens the crawl path and passes them homepage authority. */}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading title="Best hotels, city by city" href="/best-hotels" link="All rankings" />
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
           {bestHotelsLists.filter((list) => !list.theme).map((list) => (
-            <Link
-              key={list.slug}
-              href={`/best-hotels/${list.slug}`}
-              className="group block"
-            >
+            <Link key={list.slug} href={`/best-hotels/${list.slug}`} className="card-zoom group block">
               <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-paper-2">
                 <Image
                   src={CITY_RANKING_IMAGES[list.slug] ?? list.heroImage}
                   alt={list.heroAlt ?? `${list.destination}, ${list.country}`}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>
-              <span className="eyebrow mt-4 block text-ink-muted">{list.country}</span>
-              <h3 className="font-display mt-1 text-xl font-medium text-ink group-hover:text-brass-deep">
-                10 Best Hotels in {list.destination}
+              <h3 className="font-display mt-3 text-xl leading-tight text-ink group-hover:text-brass-deep sm:text-2xl">
+                <span className="sr-only">10 best hotels in </span>
+                {list.destination}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {list.hotels.length} ranked stays · updated {list.updated}
-              </p>
+              <p className="mt-1 text-sm text-ink-muted">{list.hotels.length} ranked hotels</p>
             </Link>
           ))}
         </div>
-      </section>
-
-      <section className="mt-10 rounded-md border border-line bg-paper-2 p-7 sm:p-9">
-        <span className="eyebrow">The occasion edit</span>
-        <h2 className="font-display mt-2 text-2xl font-medium text-ink">
-          Where to celebrate in India
-        </h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">
-          From a palace above Jodhpur to Kerala&apos;s quieter coast, our wedding-hotel
-          shortlist weighs the setting against the guest rooms, transfers and
-          weather plan that make a celebration work.
-        </p>
-        <Link href="/best-hotels/destination-wedding-hotels-india" className="mt-5 inline-block text-sm font-semibold text-brass-deep hover:underline">
-          Explore the best destination wedding hotels in India →
+        <Link
+          href="/best-hotels/destination-wedding-hotels-india"
+          className="group mt-12 grid gap-2 border-y border-line py-7 sm:grid-cols-[1fr_1.3fr] sm:gap-12"
+        >
+          <h3 className="font-display text-2xl leading-tight text-ink group-hover:text-brass-deep sm:text-3xl">
+            Destination wedding hotels in India
+          </h3>
+          <p className="leading-relaxed text-ink-soft">
+            From a palace above Jodhpur to Kerala&apos;s quieter coast: the setting
+            weighed against the guest rooms, transfers and weather plan that make a
+            celebration work.
+          </p>
         </Link>
       </section>
 
-      {/* ============ EDITORIAL FAQ ============ */}
-      <section className="mt-20 border-y border-line py-12">
-        <div className="max-w-3xl">
-          <span className="eyebrow">About The Hotel Life</span>
-          <h2 className="font-display mt-2 text-3xl font-medium text-ink">
-            Independent answers for better hotel decisions
-          </h2>
-        </div>
-        <dl className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {HOME_FAQ.map((item) => (
-            <div key={item.question}>
-              <dt className="font-display text-xl font-medium text-ink">
-                {item.question}
-              </dt>
-              <dd className="mt-3 text-sm leading-relaxed text-ink-soft">
-                {item.answer}
-              </dd>
-            </div>
+      {/* ============ DESTINATIONS ============ */}
+      <section className="mt-20 lg:mt-28">
+        <SectionHeading title="Explore by region" href="/destinations" link="All destinations" />
+        <ul className="mt-2 divide-y divide-line border-b border-line">
+          {regions.map((region) => (
+            <li key={region}>
+              <Link
+                href={REGION_PATHS[region]}
+                className="group flex items-baseline justify-between gap-6 py-5 sm:py-7"
+              >
+                <span className="font-display text-3xl leading-none text-ink transition-colors group-hover:text-brass-deep sm:text-5xl">
+                  {region}
+                </span>
+                <span className="shrink-0 text-sm text-ink-muted">
+                  {hotels.filter((hotel) => hotel.region === region).length} hotels
+                </span>
+              </Link>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
+      {/* ============ EDITORIAL FAQ ============ */}
+      <section className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 className="font-display text-3xl leading-[1.08] text-ink sm:text-[2.75rem]">
+          About The Hotel Life
+        </h2>
+        <div className="divide-y divide-line border-y border-line">
+          {HOME_FAQ.map((item) => (
+            <details key={item.question} className="group">
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-lg font-medium text-ink hover:text-brass-deep [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span aria-hidden="true" className="text-xl font-light transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-2xl pb-6 leading-relaxed text-ink-soft">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function SectionHeading({ title, href, link }: { title: string; href: string; link: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-6 border-b border-ink pb-4">
+      <h2 className="font-display text-3xl leading-[1.08] text-ink sm:text-[2.75rem]">{title}</h2>
+      <Link href={href} className="shrink-0 text-sm font-semibold text-brass-deep hover:underline">
+        {link}
+      </Link>
     </div>
   );
 }
