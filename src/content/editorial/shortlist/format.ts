@@ -96,7 +96,7 @@ export const shortlistReview = (entry: ShortlistReview): Hotel => {
       return { label: fact.slice(0, at), value: fact.slice(at + 2) };
     }),
     standout: entry.standout,
-    factCheckNote: `${author} has stayed at this hotel. The main practical details were checked against ${entry.published ? "the published sources listed below" : "the hotel's own website"} on ${day} ${months[month - 1]} ${year}. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.`,
+    factCheckNote: `${author} has stayed at this hotel. The main practical details were checked against ${entry.published ? "published sources, including those listed below," : "the hotel's own website"} on ${day} ${months[month - 1]} ${year}. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.`,
     factCheckSources: entry.sources.map(([label, url]) => ({ label, url })),
     relatedReading: [
       { label: `The best hotels in ${place.list}`, url: `/best-hotels/${entry.list}` },
