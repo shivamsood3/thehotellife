@@ -1,7 +1,8 @@
 import type { Hotel, Region } from "../../hotels";
 import { shortlistPhotos } from "./photos";
 
-const checked = "December 23, 2026";
+const reviewed = "2026-12-23";
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 interface City { city: string; country: string; region: Region; list: string; guide?: { label: string; url: string } }
 
@@ -37,6 +38,8 @@ export interface ShortlistReview {
   url: string;
   /** Pages the facts were checked against, as [label, address]. */
   sources: [string, string][];
+  /** ISO date of the latest fact check, when later than the original batch. */
+  checked?: string;
   /** True when the hotel's own site could not be read and published sources were used. */
   published?: true;
   chain?: Hotel["chain"];
@@ -62,6 +65,8 @@ const parse = (text: string) =>
 export const shortlistReview = (entry: ShortlistReview): Hotel => {
   const place: City = cities[entry.list];
   const author = entry.shivam ? "Shivam Sood" : "Zinnia Thapar";
+  const [year, month, day] = (entry.checked ?? reviewed).split("-").map(Number);
+  const checked = `${months[month - 1]} ${day}, ${year}`;
   const photo = shortlistPhotos[entry.slug];
   if (!photo) throw new Error(`No photograph listed for ${entry.slug}`);
   return {
@@ -74,7 +79,7 @@ export const shortlistReview = (entry: ShortlistReview): Hotel => {
     author,
     tagline: entry.tagline,
     excerpt: entry.excerpt,
-    year: checked,
+    year: "December 23, 2026",
     factChecked: checked,
     heroImage: photo.src,
     cardImage: photo.src,
@@ -91,7 +96,7 @@ export const shortlistReview = (entry: ShortlistReview): Hotel => {
       return { label: fact.slice(0, at), value: fact.slice(at + 2) };
     }),
     standout: entry.standout,
-    factCheckNote: `${author} has stayed at this hotel. The main practical details were checked against ${entry.published ? "the published sources listed below" : "the hotel's own website"} on 23 December 2026. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.`,
+    factCheckNote: `${author} has stayed at this hotel. The main practical details were checked against ${entry.published ? "the published sources listed below" : "the hotel's own website"} on ${day} ${months[month - 1]} ${year}. No rate was checked. This review covers choosing and booking the hotel; it does not score service or food.`,
     factCheckSources: entry.sources.map(([label, url]) => ({ label, url })),
     relatedReading: [
       { label: `The best hotels in ${place.list}`, url: `/best-hotels/${entry.list}` },

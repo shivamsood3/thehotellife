@@ -33,10 +33,11 @@ It is not the best value for someone who will be out from eight until midnight, 
     slug: "the-fifth-avenue-hotel-new-york", name: "The Fifth Avenue Hotel", list: "new-york", category: "Gilded Age Revival",
     tagline: "One address, two buildings: choose the mansion or the tower before you choose the room",
     excerpt: "The Fifth Avenue Hotel reviewed: how the 1907 Mansion differs from the glass Tower, which room sizes to expect, and what the butler and maxibar really include.",
+    checked: "2026-12-27",
     facts: ["Address: 250 Fifth Avenue, NoMad", "Rooms: 103 rooms and 45 suites", "Buildings: 1907 Mansion and 24-storey Tower", "Best for: Design with a sense of humour"],
     standout: "The Mansion and the Tower are run as two different stays. The word 'Mansion' in the room name is the one to look for.",
     url: "https://www.thefifthavenuehotel.com/", hotelsUrl: "https://www.hotels.com/ho3088124960/",
-    sources: [["The Fifth Avenue Hotel: home page", "https://www.thefifthavenuehotel.com/"]],
+    sources: [["The Fifth Avenue Hotel: home page", "https://www.thefifthavenuehotel.com/"], ["The Fifth Avenue Hotel: rooms and suites", "https://www.thefifthavenuehotel.com/accommodations/"], ["The Fifth Avenue Hotel: frequently asked questions", "https://www.thefifthavenuehotel.com/faq/"]],
     text: `
 ## The short answer
 This is the New York hotel for anyone tired of beige. Martin Brudnizki filled a restored 1907 mansion and the glass tower beside it with colour, pattern and cabinets of curiosities, and the result has more personality than most of midtown put together. Choose it for a trip built around restaurants, design and walking.
@@ -45,14 +46,15 @@ Choose something else if you want visual silence. The rooms are rich in colour a
 The hotel is candid that it offers two experiences. The Mansion is a Renaissance-style palazzo designed by McKim, Mead & White as a bank, on the site of a Gilded Age hostess's home. It holds 21 suites and a penthouse. Guests there get a planning call before arrival, butlers assigned to their floor and a complimentary maxibar that includes spirits.
 The Tower rises 24 storeys next door and holds most of the rooms. You check in at a front desk, the butler team is shared, and the maxibar is a simpler version. It also has the wider views of Manhattan. Neither is a mistake, but they are not the same purchase, and a rate that looks surprisingly good for this hotel is almost certainly a Tower rate.
 ## What size of room to expect
-The entry rooms are published at 280 to 285 square feet. That is normal for Manhattan and small for two large suitcases. The next useful step is about 360 square feet, and suites begin around 485. If you are staying four nights or more, the jump to 360 is likely to matter more than a higher floor.
-At the other end, two of the suites come with real terraces, one of 750 square feet planted as a garden. They are for people who intend to spend an afternoon at home. The Flâneur Penthouse takes the whole seventh floor of the Mansion.
+The smallest room, the NoMad Queen, is published at 225 square feet, which is tight for two people with luggage. The City King is 285 and the NoMad King 300, both normal for Manhattan. The next useful step is 375 square feet, for a Corner King or a Grand King. If you are staying four nights or more, that jump is likely to matter more than a higher floor.
+Suites begin at 450 square feet with the Parlour Suite, which has a sofa bed in a separate living room. The Mansion Suite is 575.
+At the other end, some suites come with real terraces. They are for people who intend to spend an afternoon at home. The Flâneur Penthouse takes the whole seventh floor of the Mansion.
 ## Food, drink and the neighbourhood
 Andrew Carmellini, who also runs Locanda Verde at The Greenwich, is in charge of the food here. Café Carmellini is the serious dinner and the Portrait Bar is the reason to come down early. Both draw New Yorkers, so book the restaurant when you book the room.
 NoMad is one of the more practical bases in the city. Madison Square Park is steps away, the Village and midtown are both a reasonable walk, and the area has enough good restaurants that you need not cross town for dinner. It is less convenient for the Upper East Side museums.
 ## The small print worth knowing
 Check-in is from three and checkout is at noon. The gym is open all day and night on a lower level. There is no pool, so do not assume one at this price.
-Trained dogs under 50 pounds are accepted, two to a room, for a non-refundable fee that the hotel publishes as $250 a stay. Overnight parking was listed at $105 for a standard car with no in-and-out privileges when we checked. If you are driving into Manhattan, leave the car elsewhere.
+Trained dogs under 50 pounds are accepted, two to a room, for a non-refundable fee that the hotel publishes as $250 a stay. Overnight parking was listed at $105 for a standard car and $125 for a large one, with no in-and-out privileges when we checked. If you are driving into Manhattan, leave the car elsewhere.
 ## The verdict
 The Fifth Avenue Hotel deserves its reputation because it has a point of view and follows it through. For a special occasion, stretch to the Mansion, where the building and the attention both change. For a lively long weekend, take a mid-sized Tower room and spend the difference at dinner.
 The one unhappy outcome is booking a small Tower room while picturing the palazzo. Read the category name twice and that problem disappears. If you are still unsure, ring and ask what the difference would be on your dates. In a quiet week, it can be smaller than you fear. Then pack something colourful, because beige will look lost here.`,
