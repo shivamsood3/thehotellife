@@ -4,6 +4,14 @@ import { indiaOccasionLists } from "./editorial/india-occasion-lists";
 import { newBestHotelsLists } from "./editorial/new-best-hotels";
 import { novemberBestHotelsLists } from "./editorial/november-best-hotels";
 
+export interface BestHotelFacts {
+  area: string;
+  station: string;
+  rooms: string;
+  smallest: string;
+  pool: string;
+}
+
 export interface BestHotelEntry {
   rank: number;
   name: string;
@@ -17,6 +25,8 @@ export interface BestHotelEntry {
   affiliateBooking?: { url: string; network: string };
   eventUrl?: string;
   reviewSlug?: string;
+  /** Checked against published sources. Shown in the comparison table. */
+  facts?: BestHotelFacts;
 }
 
 export interface BestHotelsList {
@@ -37,6 +47,8 @@ export interface BestHotelsList {
   heroCredit?: string;
   heroCreditUrl?: string;
   intro: string[];
+  /** Quick picks by type of trip, each pointing at a hotel by rank. */
+  shortcuts?: { label: string; rank: number; why: string }[];
   planning: { heading: string; body: string }[];
   hotels: BestHotelEntry[];
   faq: { question: string; answer: string }[];

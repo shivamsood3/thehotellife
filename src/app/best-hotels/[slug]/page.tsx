@@ -9,6 +9,7 @@ import Image from "next/image";
 import PhotoHero from "@/components/PhotoHero";
 import Title from "@/components/Title";
 import BookingLink from "@/components/BookingLink";
+import HotelComparison from "@/components/HotelComparison";
 import JsonLd, {
   bestHotelsListSchema,
   breadcrumbSchema,
@@ -127,6 +128,26 @@ export default async function BestHotelsPage({
           </section>
         )}
 
+        {list.shortcuts && (
+          <section className="mt-12">
+            <h2 className="font-display text-3xl font-semibold text-ink">Best for your trip</h2>
+            <dl className="mt-6 divide-y divide-line border-y border-line">
+              {list.shortcuts.map((shortcut) => {
+                const pick = list.hotels.find((hotel) => hotel.rank === shortcut.rank);
+                return pick ? (
+                  <div key={shortcut.label} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_1fr]">
+                    <dt className="text-ink-soft">{shortcut.label}</dt>
+                    <dd className="leading-snug text-ink-soft">
+                      <a href={`#hotel-${pick.rank}`} className="text-lg font-semibold text-ink hover:text-brass-deep">{pick.name}</a>
+                      <span className="mt-1 block">{shortcut.why}</span>
+                    </dd>
+                  </div>
+                ) : null;
+              })}
+            </dl>
+          </section>
+        )}
+
         {areaGuide && (
           <p className="mt-8 text-sm leading-relaxed text-ink-soft">
             Still deciding which part of {list.destination} suits your trip? Read our guide to <Link href={areaGuide.href} className="font-semibold text-brass-deep hover:underline">{areaGuide.label}</Link> before choosing a hotel.
@@ -134,6 +155,11 @@ export default async function BestHotelsPage({
         )}
 
 
+      </div>
+
+      <HotelComparison list={list} />
+
+      <div className="mx-auto max-w-3xl">
         <section className="mt-14">
           <h2 className="font-display text-3xl font-semibold text-ink">
             {list.theme ? "Before choosing your wedding hotel" : "Before choosing your hotel"}
