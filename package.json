@@ -7,6 +7,7 @@
     "build": "node scripts/resize-images.cjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "clicks": "node --env-file=.env.local scripts/click-report.mjs",
     "audit:review-voice": "node scripts/audit-review-voice.cjs"
   },
   "dependencies": {

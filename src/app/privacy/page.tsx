@@ -59,6 +59,8 @@ export default function Privacy() {
           network and the advertiser, not by us, and it typically expires
           within days. We never receive your payment details or booking
           information: we only see aggregate click and commission reporting.
+          We also count clicks on our booking buttons by hotel, page and time,
+          without recording who clicked.
         </p>
         <p>
           Commission never influences our reviews, ratings or which hotels we

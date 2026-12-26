@@ -49,6 +49,8 @@ export interface ClickRecord {
   network: string;
   tracked: boolean;
   placement: string;
+  /** Path of the page the button was on. */
+  page: string;
   ts: string;
 }
 
@@ -56,6 +58,9 @@ export async function recordClick(click: ClickRecord): Promise<void> {
   // Always emit a structured line. It is the only record that needs no
   // provisioning, and it keeps the data useful while a store is being set up.
   console.log("[affiliate-click]", JSON.stringify(click));
+
+  // Local and preview builds share the live store, so their test clicks stop here.
+  if (process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview") return;
 
   if (redisConfigured()) {
     await Promise.all([

@@ -35,11 +35,14 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
 
+  const page = String(body.page ?? "");
   const click = {
     hotel,
     network: String(body.network ?? "unknown").slice(0, 40),
     tracked: body.tracked === true,
     placement: String(body.placement ?? "unknown").slice(0, 40),
+    // Path only, never a query string, so nothing personal can be stored.
+    page: /^\/[a-z0-9/-]{0,120}$/.test(page) ? page : "unknown",
     ts: new Date().toISOString(),
   };
 

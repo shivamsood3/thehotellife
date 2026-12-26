@@ -37,7 +37,7 @@ export default function BookingLink({
     // owns the request once queued, so it survives the page being left for
     // the partner, and it never delays the navigation.
     try {
-      const body = JSON.stringify(payload);
+      const body = JSON.stringify({ ...payload, page: window.location.pathname });
       const sent =
         typeof navigator !== "undefined" &&
         typeof navigator.sendBeacon === "function" &&
