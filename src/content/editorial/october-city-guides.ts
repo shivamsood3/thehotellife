@@ -17,7 +17,7 @@ export const octoberCityGuides: Guide[] = [
     imageCreditUrl: "https://unsplash.com/photos/hong-kong-skyline-across-victoria-harbour-jGwbrrfXJL0",
     hotelSlugs: ["jw-marriott-hotel-hong-kong", "upper-house-hong-kong", "peninsula-hong-kong", "hopewell-hotel-hong-kong"],
     sources: [{ label: "Hong Kong Tourism Board: getting around", url: "https://www.discoverhongkong.com/eng/travel-guide/traveller-essentials/getting-around.html" }, { label: "JW Marriott Hong Kong: Admiralty address", url: "https://www.marriott.com/en-us/hotels/hkgdt-jw-marriott-hotel-hong-kong/overview/" }],
-    relatedReading: [{ label: "Ten best hotels in Hong Kong", url: "/best-hotels/hong-kong" }],
+    relatedReading: [{ label: "Which rooms overlook Victoria Harbour?", url: "/guides/hong-kong-hotels-victoria-harbour-view-rooms" }, { label: "Ten best hotels in Hong Kong", url: "/best-hotels/hong-kong" }],
     sections: [
       { heading: "First, decide which Hong Kong you want at the door", body: [
         "I would never choose a Hong Kong hotel from its harbour photograph alone. A room over Victoria Harbour can be magnificent, but it can distract from a more consequential choice: where will you step out each morning? Hong Kong is a city of crossings, levels and neighbourhoods with distinct rhythms. A hotel that looks central on a small map may still require a detour to reach the places you actually intend to spend time. I start by pinning one or two daily priorities, not by collecting the most dramatic room photographs.",

@@ -3,6 +3,10 @@
  * sentence that appears word for word in the story, so it moves with the text.
  */
 const PULL_QUOTES: Record<string, string> = {
+  "is-marriott-m-club-worth-it": "The executive room might still have a terrace. By all means buy the terrace.",
+  "hong-kong-hotels-victoria-harbour-view-rooms": "If the new confirmation has lost the words “Harbour View”, I’d leave my luggage with the porter for another minute and ask to see the outlook.",
+  "where-to-stay-in-new-york-first-visit": "The great extravagance of an Upper East Side room is being able to give the museum two visits.",
+  "south-goa-hotels-direct-beach-access": "A lagoon can be beautiful and tell you very little about the walk to the sea.",
   "should-you-book-a-hotel-direct": "The argument for booking direct weakens when another channel includes something I need.",
   "when-is-an-all-inclusive-hotel-worth-it": "The small print I care about most is often not the price.",
   "is-hotel-club-lounge-access-worth-it": "The food is easy to price and sometimes the least interesting part.",

@@ -14,6 +14,9 @@ import { newCityGuides } from "./editorial/new-city-guides";
 import { septemberGuideRewrites } from "./editorial/september-guide-rewrites";
 import { priorityGuideRewrites } from "./editorial/priority-guide-rewrites";
 import { guideEditorialEnrichments } from "./editorial/guide-editorial-enrichments";
+import { harbourRooms } from "./editorial/hong-kong-hotels-victoria-harbour-view-rooms";
+import { firstNewYork } from "./editorial/where-to-stay-in-new-york-first-visit";
+import { southGoa } from "./editorial/south-goa-hotels-direct-beach-access";
 import { novemberCityGuides } from "./editorial/november-city-guides";
 
 export interface GuideSection {
@@ -579,6 +582,7 @@ const guideCatalogue: Guide[] = [
   },
   {
     slug: "london-in-a-long-weekend",
+    relatedReading: [{ label: "Ten London hotels for the weekend, from the Strand to Belgravia", url: "/best-hotels/london" }],
     title: "London in a Long Weekend",
     destination: "London",
     region: "Europe",
@@ -845,6 +849,9 @@ const existingGuides: Guide[] = guideCatalogue.map((guide) => {
 });
 
 export const guides: Guide[] = [
+  harbourRooms,
+  firstNewYork,
+  southGoa,
   ...novemberCityGuides.map((guide) => ({
     ...guide,
     readTime: Math.ceil(guide.sections.flatMap((section) => section.body).join(" ").split(/\s+/).length / 200),

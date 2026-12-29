@@ -10,7 +10,7 @@ export const septemberDecisionGuides: Guide[] = [
     heroImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=2000&q=85", cardImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85", imageAlt: "A broad Goa beach with palms and late afternoon light",
     hotelSlugs: ["ahilya-by-the-sea", "the-postcard-cuelim", "w-goa"],
     sources: [{ label: "Goa's beaches", url: "https://www.goa.gov.in/what_to_see/beaches/" }, { label: "Goa Tourism", url: "https://goa-tourism.com/" }],
-    relatedReading: [{ label: "Our ten Goa hotel picks", url: "/best-hotels/goa" }],
+    relatedReading: [{ label: "South Goa hotels with direct beach access", url: "/guides/south-goa-hotels-direct-beach-access" }, { label: "Our ten Goa hotel picks", url: "/best-hotels/goa" }],
     sections: [
       { heading: "Begin with the day you want", body: [
         "The wrong way to book Goa is to find a beautiful pool, assume everything else is nearby and discover the geography after paying. The right starting point is more personal. Do you want a morning on the sand, a long lunch in a village, or a late night with no ambitious plans afterwards? Each has a good address. They do not all have the same one.",

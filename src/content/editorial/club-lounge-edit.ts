@@ -26,6 +26,7 @@ export const clubLoungeEdit: Article[] = [
       { label: "JW Marriott Hotel Hong Kong: property facilities", url: "https://www.marriott.com/en-us/hotels/hkgdt-jw-marriott-hotel-hong-kong/overview/" },
     ],
     relatedReading: [
+      { label: "Marriott M Club for one, two or a family", url: "/the-edit/is-marriott-m-club-worth-it" },
       { label: "When is a refundable hotel rate worth paying for?", url: "/the-edit/when-is-a-refundable-hotel-rate-worth-it" },
       { label: "The room upgrade worth paying for", url: "/the-edit/room-category-worth-paying-for" },
       { label: "Our review of JW Marriott Hotel Hong Kong", url: "/hotels/jw-marriott-hotel-hong-kong" },

@@ -17,6 +17,8 @@ import JsonLd, {
 } from "@/components/JsonLd";
 
 const areaGuides: Record<string, { href: string; label: string }> = {
+  london: { href: "/guides/where-to-stay-in-london", label: "where to stay in London" },
+  "new-york": { href: "/guides/where-to-stay-in-new-york-first-visit", label: "where to stay in New York on a first visit" },
   singapore: { href: "/guides/where-to-stay-in-singapore", label: "where to stay in Singapore" },
   bangkok: { href: "/guides/where-to-stay-in-bangkok-river-or-city", label: "where to stay in Bangkok" },
   "hong-kong": { href: "/guides/where-to-stay-in-hong-kong", label: "where to stay in Hong Kong" },
