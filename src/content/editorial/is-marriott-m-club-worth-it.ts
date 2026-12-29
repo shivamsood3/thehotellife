@@ -12,13 +12,15 @@ export const marriottClub: Article = {
     "Marriott Bonvoy Platinum Elite",
     "M Club children"
   ],
-  imageAlt: "Illustration of armchairs beside a hotel lounge window at dusk",
+  imageAlt: "Deep green armchairs and small round tables beside tall lounge windows overlooking a stone façade",
+  imageCredit: "Franco Debartolo / Unsplash (illustrative photograph)",
+  imageCreditUrl: "https://unsplash.com/photos/elegant-lounge-area-with-plush-chairs-and-city-view-3zj0izXiui4",
   hotelSlugs: [],
   author: "Zinnia Thapar",
   date: "December 29, 2026",
   readTime: 4,
-  heroImage: "/editorial/hotel-club-lounge.svg",
-  cardImage: "/editorial/hotel-club-lounge.svg",
+  heroImage: "/editorial/hotel-lounge-windows.jpg",
+  cardImage: "/editorial/hotel-lounge-windows.jpg",
   sources: [
     {
       label: "Marriott Bonvoy’s M Club eligibility and guest rules",

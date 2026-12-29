@@ -21,8 +21,8 @@ interface Story {
   sections: { heading?: string; body: string[] }[];
 }
 
-/** Pictures drawn as diagrams, or too small to fill a screen. */
-const FRAMED = new Set(["/editorial/hotel-booking-channels.png", "/guides/doha-corniche-zairon-cc-by-4.jpg"]);
+/** Photographs too small to fill a screen. */
+const FRAMED = new Set(["/guides/doha-corniche-zairon-cc-by-4.jpg"]);
 
 const large = (src: string) => (src.includes("images.unsplash.com") ? src.replace(/([?&]w=)\d+/, "$12400") : src);
 

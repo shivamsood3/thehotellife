@@ -16,11 +16,11 @@ export const weeklyEditDecember14: Article[] = [
     "author": "Zinnia Thapar",
     "readTime": 7,
     "date": "December 14, 2026",
-    "heroImage": "/editorial/hotel-booking-channels.png",
-    "cardImage": "/editorial/hotel-booking-channels.png",
-    "imageAlt": "Editorial illustration of three booking confirmations leading to one hotel room key",
-    "imageCredit": "The Hotel Life, editorial illustration",
-    "imageCreditUrl": "/about",
+    "heroImage": "/editorial/hotel-reception-desk.jpg",
+    "cardImage": "/editorial/hotel-reception-desk.jpg",
+    "imageAlt": "Warm lamps above a hotel reception desk with a woven panel and a single pink flower",
+    "imageCredit": "Declan Sun / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/photos/a-beautifully-decorated-hotel-reception-desk-r_LcFhnZAd0",
     "hotelSlugs": [],
     "sources": [
       {

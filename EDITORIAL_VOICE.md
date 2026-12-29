@@ -19,3 +19,17 @@ piece should have an identifiable narrator throughout. Avoid repeating the
 same first-person formula across properties. Before publication, read the full
 article aloud for unexplained switches between **I**, **we**, impersonal advice
 and third-person references to its own author.
+
+## Photography
+
+Use high-end, royalty-free stock photography or photographs from the featured
+hotel’s official website cleared for editorial reuse. For official photography,
+always display the hotel or photographer credit and link to the original source.
+Record the source and photographer for stock photographs as well.
+
+Choose real still photographs for every editorial image, including home page
+features, thumbnails and social previews. Never use animated images, drawings,
+illustrations, renderings or AI-generated substitutes. Review the actual picture
+and its crop before publishing. Identify a generic stock scene as such if the
+reader might mistake it for a specific hotel. If a suitable photograph cannot
+be verified, leave the piece in draft.
