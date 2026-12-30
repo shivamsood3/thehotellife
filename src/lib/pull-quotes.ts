@@ -3,6 +3,10 @@
  * sentence that appears word for word in the story, so it moves with the text.
  */
 const PULL_QUOTES: Record<string, string> = {
+  "udaipur-taj-lake-palace-udaivilas-or-leela": "The cost of moving falls squarely on the only day you wake up in Udaipur and have nowhere else to be.",
+  "udaipur-wedding-venues-rain-plan": "A pillar can do almost as good a job of dividing a family as a wall.",
+  "crosby-street-hotel-or-the-greenwich": "If your household is up at six, Tribeca wins by a length.",
+  "where-to-stay-in-tokyo-first-visit": "The flight gets one vote and there are three evenings.",
   "is-marriott-m-club-worth-it": "The executive room might still have a terrace. By all means buy the terrace.",
   "hong-kong-hotels-victoria-harbour-view-rooms": "If the new confirmation has lost the words “Harbour View”, I’d leave my luggage with the porter for another minute and ask to see the outlook.",
   "where-to-stay-in-new-york-first-visit": "The great extravagance of an Upper East Side room is being able to give the museum two visits.",

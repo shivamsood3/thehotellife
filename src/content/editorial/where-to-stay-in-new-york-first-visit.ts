@@ -61,6 +61,7 @@ export const firstNewYork: Guide = {
     }
   ],
   relatedReading: [
+    { label: "Crosby Street Hotel or The Greenwich for a weekend?", url: "/the-edit/crosby-street-hotel-or-the-greenwich" },
     {
       label: "The ten best hotels in New York",
       url: "/best-hotels/new-york"

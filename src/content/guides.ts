@@ -14,6 +14,8 @@ import { newCityGuides } from "./editorial/new-city-guides";
 import { septemberGuideRewrites } from "./editorial/september-guide-rewrites";
 import { priorityGuideRewrites } from "./editorial/priority-guide-rewrites";
 import { guideEditorialEnrichments } from "./editorial/guide-editorial-enrichments";
+import { udaipurPair } from "./editorial/udaipur-taj-lake-palace-udaivilas-or-leela";
+import { tokyoBase } from "./editorial/where-to-stay-in-tokyo-first-visit";
 import { harbourRooms } from "./editorial/hong-kong-hotels-victoria-harbour-view-rooms";
 import { firstNewYork } from "./editorial/where-to-stay-in-new-york-first-visit";
 import { southGoa } from "./editorial/south-goa-hotels-direct-beach-access";
@@ -52,6 +54,7 @@ const guideCatalogue: Guide[] = [
   ...septemberGuides,
   {
     slug: "48-hours-in-tokyo",
+    relatedReading: [{ label: "Where to stay in Tokyo on a first visit", url: "/guides/where-to-stay-in-tokyo-first-visit" }],
     title: "48 Hours in Tokyo, the Hotel Insider's Way",
     destination: "Tokyo, Japan",
     region: "Asia",
@@ -849,6 +852,8 @@ const existingGuides: Guide[] = guideCatalogue.map((guide) => {
 });
 
 export const guides: Guide[] = [
+  tokyoBase,
+  udaipurPair,
   harbourRooms,
   firstNewYork,
   southGoa,

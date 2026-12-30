@@ -150,6 +150,16 @@ export default async function BestHotelsPage({
           </section>
         )}
 
+        {list.slug === "udaipur" && (
+          <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+            Two nights on Lake Pichola? <Link href="/guides/udaipur-taj-lake-palace-udaivilas-or-leela" className="font-semibold text-brass-deep hover:underline">Compare Taj Lake Palace, Udaivilas and The Leela Palace</Link> before choosing a room.
+          </p>
+        )}
+        {list.slug === "destination-wedding-hotels-india" && (
+          <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+            <Link href="/the-edit/udaipur-wedding-venues-rain-plan" className="font-semibold text-brass-deep hover:underline">Can you seat 150 guests indoors in Udaipur?</Link> We checked the banquet charts for a rainy wedding night.
+          </p>
+        )}
         {areaGuide && (
           <p className="mt-8 text-sm leading-relaxed text-ink-soft">
             Still deciding which part of {list.destination} suits your trip? Read our guide to <Link href={areaGuide.href} className="font-semibold text-brass-deep hover:underline">{areaGuide.label}</Link> before choosing a hotel.
