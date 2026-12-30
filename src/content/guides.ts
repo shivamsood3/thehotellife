@@ -54,7 +54,6 @@ const guideCatalogue: Guide[] = [
   ...septemberGuides,
   {
     slug: "48-hours-in-tokyo",
-    relatedReading: [{ label: "Where to stay in Tokyo on a first visit", url: "/guides/where-to-stay-in-tokyo-first-visit" }],
     title: "48 Hours in Tokyo, the Hotel Insider's Way",
     destination: "Tokyo, Japan",
     region: "Asia",

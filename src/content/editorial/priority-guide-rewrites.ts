@@ -15,6 +15,7 @@ export const priorityGuideRewrites: Record<string, Revision> = {
       { label: "Shibuya Scramble Square: SHIBUYA SKY admission and hours", url: "https://www.shibuya-scramble-square.com/en/index.html" },
     ],
     relatedReading: [
+      { label: "Where to stay in Tokyo on a first visit", url: "/guides/where-to-stay-in-tokyo-first-visit" },
       { label: "Our Aman Tokyo review", url: "/hotels/aman-tokyo" },
       { label: "Our Park Hyatt Tokyo review", url: "/hotels/park-hyatt-tokyo" },
     ],
